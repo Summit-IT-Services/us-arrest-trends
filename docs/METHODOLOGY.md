@@ -30,6 +30,7 @@ For each agency and offense, the drug, gambling and prostitution total is the la
   This assumes the reporting agencies serve a population with the state's racial mix.
 - **American Indian or Alaska Native:** only non-Hispanic residents are counted in the population. The Census estimates count a fast-growing number of Hispanic people of Indigenous Latin American origin in this group: 0.6 million in 2000, 4.7 million in 2025, now two thirds of it. Police rarely record them as American Indian, so including them made the group's arrest rate look about three times lower than it is, and falling.
 - **Hispanic rates:** only state-years where ethnicity was recorded for at least 80% of arrests, mostly 2017 and later.
+- **Sex and age rates** (`src/export_people.py`): arrests of men, women or an age group / (Census residents of that group x k) x 100,000, with the same coverage k and the same state-by-state US sums. Age groups use the bands the FBI and the Census share (under 15, 15–19, 20–24, then ten-year groups, 65 and over), so nothing is estimated. The FBI counts sex and age separately from race, so they cannot be combined with a race.
 - **Quality flags:**
   - `cov_ok`: k ≥ 0.60;
   - `race_ok`: race recorded for ≥ 90% of arrests;

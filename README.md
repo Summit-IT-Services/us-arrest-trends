@@ -2,7 +2,7 @@
 
 **Live dashboard: https://summit-it-services.github.io/us-arrest-trends/**
 
-Twenty-six years of FBI arrest counts for every US state, joined to Census population, cleaned and turned into arrest rates by offense, race and ethnicity. The dashboard shows them on a 3D map you can play through time. It also checks 13 common claims about race and arrests against the data, forecasts rates to 2030 with a backtested model, and tests whether a full moon brings more crime, using 17 million daily city records.
+Twenty-six years of FBI arrest counts for every US state, joined to Census population, cleaned and turned into arrest rates by offense, race and ethnicity, sex and age group. The dashboard shows them on a 3D map you can play through time. It also checks 13 common claims about race and arrests against the data, forecasts rates to 2030 with a backtested model, and tests whether a full moon brings more crime, using 17 million daily city records.
 
 Every figure is a count of arrests, not of people or of crimes, and no record names a person.
 
@@ -62,6 +62,7 @@ python src/race_analysis.py      # claims, group profiles, first forecasts -> re
 python src/forecast_model.py     # forecast model backtest and 2030 forecast -> reports/forecast/
 python src/export_forecast.py    # forecast -> reports/dashboard/forecast.js
 python src/export_dashboard.py   # dashboard data -> reports/dashboard/
+python src/export_people.py      # sex and age filters -> reports/dashboard/people.js
 ```
 
 Rebuilding everything from the original sources downloads about 1.1 GB:
@@ -70,7 +71,7 @@ Rebuilding everything from the original sources downloads about 1.1 GB:
 python src/collect_fbi.py && python src/collect_census.py
 python src/parse_asr.py && python src/build_dataset.py && python src/metrics.py
 python src/validate_cde.py       # state totals match the FBI's own figures within about 1%
-python src/export_dashboard.py && python src/race_analysis.py
+python src/export_dashboard.py && python src/export_people.py && python src/race_analysis.py
 python src/forecast_model.py && python src/export_forecast.py
 python src/collect_daily_cities.py && python src/full_moon.py
 ```

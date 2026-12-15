@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US arrests by state, 2000 to 2025</title>
-<meta name="description" content="How often people in every US state were arrested from 2000 to 2025, by offense and race, on a 3D map you can play through time, with 13 common claims about race and arrests checked against FBI data.">
-<meta name="claude:search" content="Interactive 3D map of FBI arrest data for every US state from 2000 to 2025: each state is a block whose height and colour show how often residents were arrested (arrests a year for every 1,000, 10,000 or 100,000 residents, by offense), a ratio to the white rate or a share of arrests. Filter by offense and race, split blocks into race layers, turn and tilt the camera, and play a timeline to animate 26 years. Includes a flat choropleth view, state trend chart, full table, thirteen common claims about race and arrests checked against the data, and a tested forecast to 2030, and a full-moon test on daily city data.">
+<meta name="description" content="How often people in every US state were arrested from 2000 to 2025, by offense, race, sex and age group, on a 3D map you can play through time, with 13 common claims about race and arrests checked against FBI data.">
+<meta name="claude:search" content="Interactive 3D map of FBI arrest data for every US state from 2000 to 2025: each state is a block whose height and colour show how often residents were arrested (arrests a year for every 1,000, 10,000 or 100,000 residents, by offense), a ratio to the white rate or a share of arrests. Filter by offense, race, sex or age group, split blocks into race layers, turn and tilt the camera, and play a timeline to animate 26 years. Includes a flat choropleth view, state trend chart, full table, thirteen common claims about race and arrests checked against the data, and a tested forecast to 2030, and a full-moon test on daily city data.">
 <link rel="canonical" href="https://summit-it-services.github.io/us-arrest-trends/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#06222e">
@@ -180,6 +180,8 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
  <div class="wrap ctl">
   <div><label for="off">Offense</label><select id="off"></select></div>
   <div><span class="lab" id="racel">People</span><div class="seg" id="race" role="group" aria-labelledby="racel"></div></div>
+  <div><span class="lab" id="sexl">Sex</span><div class="seg" id="sex" role="group" aria-labelledby="sexl"></div></div>
+  <div><span class="lab" id="agel">Age</span><div class="seg" id="age" role="group" aria-labelledby="agel"></div></div>
   <div><span class="lab" id="measl">Show</span><div class="seg" id="meas" role="group" aria-labelledby="measl"></div></div>
  </div>
 </div>
@@ -313,6 +315,16 @@ const RACES = [
  {k:'aian', label:'American Indian or Alaska Native', short:'Am. Indian / Alaska Native', c:'--s3'},
  {k:'api', label:'Asian or Pacific Islander', short:'Asian / Pacific Isl.', c:'--s4'},
  {k:'hisp', label:'Hispanic (any race)', short:'Hispanic', c:'--s5'}];
+// sex and age: counted by the FBI separately from race, so one of race, sex or age is chosen at a time.
+// Their counts load after the page (people.js) and become rate_<k> / share_<k> like the race columns.
+const PEOPLE = [
+ {k:'male', label:'Men', who:'men', dim:'sex'}, {k:'female', label:'Women', who:'women', dim:'sex'},
+ {k:'u15', label:'Under 15', who:'children under 15', dim:'age'}, {k:'a15_19', label:'15–19', who:'people aged 15 to 19', dim:'age'},
+ {k:'a20_24', label:'20–24', who:'people aged 20 to 24', dim:'age'}, {k:'a25_34', label:'25–34', who:'people aged 25 to 34', dim:'age'},
+ {k:'a35_44', label:'35–44', who:'people aged 35 to 44', dim:'age'}, {k:'a45_54', label:'45–54', who:'people aged 45 to 54', dim:'age'},
+ {k:'a55_64', label:'55–64', who:'people aged 55 to 64', dim:'age'}, {k:'a65_up', label:'65+', who:'people aged 65 and over', dim:'age'}];
+const isP = k => PEOPLE.some(p => p.k === k), pOf = k => PEOPLE.find(p => p.k === k);
+let pplReady = false;
 const MEAS = [{k:'rate', label:'How often'},{k:'ratio', label:'Times the white rate'}, {k:'share', label:'Share of arrests'}];
 const st = {year:Y1, key:'ALL', race:'all', meas:'rate', sel:'US', view:'3d', lay:'value', ghost:false, spin:false, hs:1, speed:1, cam:'tilt'};
 const fmt = d3.format(',.0f'), pct = d3.format('.0%'), x1 = v => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
@@ -332,7 +344,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const keyOf = k => A.keys.find(d => d.k === k);
 const at = (s, y) => S.indexOf(s) * NY + (y - Y0);
-const raceLabel = k => RACES.find(r => r.k === k).label;
+const raceLabel = k => (RACES.find(r => r.k === k) || pOf(k)).label;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 
@@ -341,6 +353,14 @@ function value(s, y, o = st) {
  const D = A.data[o.key], i = at(s, y), cov = A.quality.cov[i];
  if (cov == null || cov < A.thresholds.cov) return {miss:'Too little reported'};
  if (o.race === 'all') return o.meas === 'rate' ? ok(D.rate[i]) : {miss:'Pick a group of people'};
+ if (isP(o.race)) {
+  if (!pplReady) return {miss:'Loading'};
+  const n = (D['share_' + o.race][i] || 0) * (D.arrests[i] || 0);
+  if (n < 10) return {miss:'Fewer than 10 arrests'};
+  if (o.meas === 'rate') return ok(D['rate_' + o.race][i]);
+  if (o.meas === 'share') return ok(D['share_' + o.race][i]);
+  return {miss:'Not compared'};
+ }
  const rq = o.race === 'hisp' ? A.quality.eth[i] : A.quality.race[i];
  const th = o.race === 'hisp' ? A.thresholds.eth : A.thresholds.race;
  if (rq == null || rq < th) return {miss: o.race === 'hisp' ? 'Ethnicity not recorded' : 'Race not recorded'};
@@ -373,8 +393,12 @@ const raceEl = $('race'), measEl = $('meas');
 raceEl.innerHTML = RACES.map(r => `<button type="button" data-k="${r.k}">${r.short || r.label}</button>`).join('');
 measEl.innerHTML = MEAS.map(m => `<button type="button" data-k="${m.k}">${m.label}</button>`).join('');
 const onSeg = (el, f) => el.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) f(b.dataset.k); };
-onSeg(raceEl, k => { st.race = k; if (k === 'all') st.meas = 'rate';
- if (st.meas === 'ratio' && (k === 'white' || k === 'hisp')) st.meas = 'rate'; render(); });
+const sexEl = $('sex'), ageEl = $('age');
+sexEl.innerHTML = PEOPLE.filter(p => p.dim === 'sex').map(p => `<button type="button" data-k="${p.k}" disabled>${p.label}</button>`).join('');
+ageEl.innerHTML = PEOPLE.filter(p => p.dim === 'age').map(p => `<button type="button" data-k="${p.k}" disabled>${p.label}</button>`).join('');
+const pickPeople = k => { st.race = k; if (k === 'all') st.meas = 'rate';
+ if (st.meas === 'ratio' && (k === 'white' || k === 'hisp' || isP(k))) st.meas = 'rate'; render(); };
+onSeg(raceEl, pickPeople); onSeg(sexEl, pickPeople); onSeg(ageEl, pickPeople);
 onSeg(measEl, k => { st.meas = k; render(); });
 onSeg($('view'), k => { st.view = k; render(); });
 onSeg($('cam'), k => { st.cam = k; preset(); render(); });
@@ -701,25 +725,29 @@ function drawLegend() {
  $('legend').innerHTML = (cls.length ?
   `<div><div class="ramp">${cls.map(c => `<i style="background:${c[0]}"></i>`).join('')}</div>
    <div class="ticks">${cls.map(c => `<span>${c[1] == null ? '' : st.meas === 'rate' ? whole(c[1]) : show(c[1])}</span>`).join('')}</div></div>` : '') + hatch;
- if (st.meas === 'rate' && cls.length) $('legend').insertAdjacentHTML('afterbegin', `<span class="lcap">Arrests a year for every ${fmt(baseOf())} residents</span>`);
+ if (st.meas === 'rate' && cls.length) $('legend').insertAdjacentHTML('afterbegin', `<span class="lcap">Arrests a year for every ${fmt(baseOf())} ${isP(st.race) ? pOf(st.race).who : 'residents'}</span>`);
 }
 function title() {
  const k = keyOf(st.key), o = k.level === 'all' ? 'All' : k.label, y = st.year;
  const r = st.race === 'all' ? '' : raceLabel(st.race).replace(' (any race)', '');
  const what = o === 'All' ? '' : ' for ' + o.charAt(0).toLowerCase() + o.slice(1);
+ if (isP(st.race)) { const who = pOf(st.race).who;
+  return st.meas === 'rate' ? `How often ${who} were arrested${what}, ${y}` : `Share of ${o === 'All' ? 'all' : o.toLowerCase()} arrests that were of ${who}, ${y}`; }
  if (st.meas === 'rate') return `How often ${r ? r + ' ' : ''}residents were arrested${what}, ${y}`;
  if (st.meas === 'ratio') return `${o} arrests: ${r} rate as a multiple of the white rate, ${y}`;
  return `${r} share of ${o === 'All' ? 'all' : o.toLowerCase()} arrests, ${y}`;
 }
 function mapNote() {
- const more = isDark() ? 'Brighter' : 'Darker', b = fmt(baseOf()), eg = `“20 in ${b}” means 20 arrests a year for every ${b} residents.`;
+ const who = isP(st.race) ? pOf(st.race).who : 'residents';
+ const more = isDark() ? 'Brighter' : 'Darker', b = fmt(baseOf()), eg = `“20 in ${b}” means 20 arrests a year for every ${b} ${who}.`;
  const n3 = st.view === '3d' ? (T && T.stack ? 'Block height: how often residents were arrested. Coloured layers on the sides of each block: the race of the people arrested, as a share of those whose race was recorded. Tilt or turn the map to read them.'
    : `${eg} Taller and ${more.toLowerCase()} means more often; height and colour use one scale for all years.`)
   : {rate: `${eg} ${more} means more often. Colours mean the same in every year, so play shows real change.`,
-     ratio: 'Blue: below the white rate. Grey: about the same. Red: above it.', share: 'Share of the arrests whose race or ethnicity was recorded.'}[st.meas];
+     ratio: 'Blue: below the white rate. Grey: about the same. Red: above it.', share: isP(st.race) ? 'Share of all arrests.' : 'Share of the arrests whose race or ethnicity was recorded.'}[st.meas];
  const r3 = st.view === '3d' && st.meas === 'ratio' && !(T && T.stack) ? ' Blue: below the white rate, grey: about the same, red: above it.' : '';
  const g3 = st.view === '3d' && st.ghost ? ' Pink outlines mark each state’s 2000 level.' : '';
- return n3 + r3 + g3 + (st.race === 'hisp' ? ' Hispanic origin is recorded widely only from 2017.' : '');
+ return n3 + r3 + g3 + (st.race === 'hisp' ? ' Hispanic origin is recorded widely only from 2017.' : '')
+  + (isP(st.race) ? ' The FBI counts sex and age separately from race, so they cannot be combined with a race.' : '');
 }
 
 // ---------- timeline: the US value for every year, click or drag to change year
@@ -755,7 +783,8 @@ function drawSide() {
   const k = all.findIndex(d => d[0] === s); if (k >= 0) rank = `Highest ${k + 1} of ${all.length} states with enough data. `;
  }
  const cov = A.quality.cov[i];
- $('smeta').textContent = `${rank}${D.arrests[i] != null ? fmt(D.arrests[i]) : 'No'} arrests counted in ${st.year}; agencies reporting all year serve ${cov != null ? pct(cov) : 'none'} of residents.` + (s === 'US' ? ' Click a state on the map to see it here.' : ' Click it again to go back to the US.');
+ const pn = isP(st.race) && pplReady && D.arrests[i] != null ? Math.round((D['share_' + st.race][i] || 0) * D.arrests[i]) : null;
+ $('smeta').textContent = `${rank}${pn != null ? `${fmt(pn)} arrests of ${pOf(st.race).who} (of ${fmt(D.arrests[i])} in all)` : D.arrests[i] != null ? fmt(D.arrests[i]) + ' arrests' : 'No arrests'} counted in ${st.year}; agencies reporting all year serve ${cov != null ? pct(cov) : 'none'} of residents.` + (s === 'US' ? ' Click a state on the map to see it here.' : ' Click it again to go back to the US.');
  drawTrend(); drawBars();
 }
 
@@ -787,19 +816,22 @@ function drawTrend() {
    showTip(e, `<b>${yy}</b><br>` + pts.map(p => `${esc(A.names[p.s])}: <b>${p.v[yy - Y0].v != null ? show(p.v[yy - Y0].v) : value(p.s, yy).miss}</b>`).join('<br>')); })
   .on('mouseleave', () => { hv.style('display', 'none'); hideTip(); });
  $('ttitle').textContent = (st.sel === 'US' ? 'United States, 2000 to 2025' : `${A.names[st.sel]} and the US, 2000 to 2025`)
-  + (st.meas === 'rate' ? `: arrests a year for every ${fmt(baseOf())} residents` : '');
+  + (st.meas === 'rate' ? `: arrests a year for every ${fmt(baseOf())} ${isP(st.race) ? pOf(st.race).who : 'residents'}` : '');
  el.setAttribute('aria-label', `${$('ttitle').textContent}. ${pts.map(p => { const a = p.v[0].v, z = p.v[NY - 1].v; return `${A.names[p.s]}: ${a != null ? show(a) : 'no data'} in ${Y0}, ${z != null ? show(z) : 'no data'} in ${Y1}`; }).join('. ')}.`);
 }
 
 function drawBars() {
  const s = st.sel, meas = st.meas === 'share' ? 'share' : 'rate';
- const rows = RACES.slice(1).map(r => ({r, res: value(s, st.year, {...st, race: r.k, meas})}));
+ const dim = isP(st.race) && pplReady ? pOf(st.race).dim : null;
+ const rows = (dim ? PEOPLE.filter(p => p.dim === dim).map(p => ({...p, c: '--s1'})) : RACES.slice(1)).map(r => ({r, res: value(s, st.year, {...st, race: r.k, meas})}));
  const mx = d3.max(rows, d => d.res.v) || 1;
- $('btitle').textContent = meas === 'share' ? `Share of arrests by race, ${st.year}` : `How often each group was arrested, ${st.year}`;
+ const by = dim === 'sex' ? 'sex' : dim === 'age' ? 'age' : 'race';
+ $('btitle').textContent = meas === 'share' ? `Share of arrests by ${by}, ${st.year}` : `How often each ${dim === 'age' ? 'age group' : 'group'} was arrested, ${st.year}`;
  $('bars').innerHTML = rows.map(d => `<div class="row"><span>${d.r.label}</span><span class="track">${
   d.res.v != null ? `<i class="fill" style="width:${Math.max(1, 74 * d.res.v / mx)}%;background:var(${d.r.c})"></i><span class="v">${show(d.res.v, meas)}</span>`
                   : `<span class="v" style="color:var(--soft)">${d.res.miss}</span>`}</span></div>`).join('');
  const i = at(s, st.year), Q = A.quality, p = k => Q[k][i] != null ? pct(Q[k][i]) : '–';
+ if (dim) { $('bnote').textContent = 'Each group is compared with the Census residents of that group in the areas of the agencies that reported all year.'; return; }
  $('bnote').textContent = `Residents: White ${p('popshare_white')}, Black ${p('popshare_black')}, American Indian or Alaska Native ${p('popshare_aian')}, Asian or Pacific Islander ${p('popshare_api')} of single-race residents; Hispanic ${p('pop_hisp_share')} of all residents.`;
 }
 
@@ -845,9 +877,9 @@ function tip(e, c) {
 // ---------- render
 function render(anim) {
  const press = (el, k) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k)));
- press(raceEl, st.race); press($('view'), st.view); press($('cam'), st.cam); press($('lay'), st.lay); press($('speed'), st.speed);
+ press(raceEl, st.race); press(sexEl, st.race); press(ageEl, st.race); press($('view'), st.view); press($('cam'), st.cam); press($('lay'), st.lay); press($('speed'), st.speed);
  measEl.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.k === st.meas);
-  b.disabled = (b.dataset.k !== 'rate' && st.race === 'all') || (b.dataset.k === 'ratio' && (st.race === 'white' || st.race === 'hisp')); });
+  b.disabled = (b.dataset.k !== 'rate' && st.race === 'all') || (b.dataset.k === 'ratio' && (st.race === 'white' || st.race === 'hisp' || isP(st.race))); });
  $('view').querySelector('[data-k="3d"]').disabled = !has3D;
  $('lay').querySelector('[data-k="race"]').disabled = !stackOK();
  $('spin').setAttribute('aria-pressed', st.spin); $('ghost').setAttribute('aria-pressed', st.ghost);
@@ -1033,6 +1065,22 @@ const ro = new ResizeObserver(() => { drawTrend(); drawTimeline(); }); ro.observ
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());
 new MutationObserver(() => render()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 render();
+// sex and age counts load after the first paint; until then their buttons stay off
+{
+ const sc = document.createElement('script'); sc.src = 'people.js';
+ sc.onload = () => {
+  const P = window.PPL_DATA, N = S.length * NY;
+  for (const k of Object.keys(P.n)) { const D = A.data[k]; if (!D) continue;
+   for (const g of P.groups) { const n = P.n[k][g], c = P.cpop[g], r = new Array(N), sh = new Array(N);
+    for (let i = 0; i < N; i++) { const x = n[i]; r[i] = x != null && c[i] ? x / c[i] * 1e5 : null; sh[i] = x != null && D.arrests[i] ? x / D.arrests[i] : null; }
+    D['rate_' + g] = r; D['share_' + g] = sh; } }
+  pplReady = true; window.PPL_DATA = null;
+  [sexEl, ageEl].forEach(el => el.querySelectorAll('button').forEach(b => b.disabled = false));
+  if (isP(st.race)) render();
+ };
+ sc.onerror = () => [sexEl, ageEl].forEach(el => el.title = 'Sex and age figures did not load. Reload the page to try again.');
+ (window.requestIdleCallback || setTimeout)(() => document.body.appendChild(sc));
+}
 }
 </script>
 </body>
