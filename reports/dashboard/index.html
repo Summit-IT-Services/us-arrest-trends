@@ -225,6 +225,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
   <div><span class="lab" id="sexl">Sex</span><div class="seg" id="sex" role="group" aria-labelledby="sexl"></div></div>
   <div><span class="lab" id="agel">Age</span><div class="seg" id="age" role="group" aria-labelledby="agel"></div></div>
   <div><span class="lab" id="measl">Show</span><div class="seg" id="meas" role="group" aria-labelledby="measl"></div></div>
+  <button type="button" class="tog" id="clear">Clear filters</button>
  </div>
  <p class="wrap" id="selnote" role="status" hidden></p>
 </div>
@@ -545,6 +546,8 @@ function explain(dim, k) {
 }
 onSeg(raceEl, k => choose('race', k)); onSeg(sexEl, k => choose('sex', k)); onSeg(ageEl, k => choose('age', k));
 onSeg(measEl, k => { st.meas = k; render(); });
+const dirty = () => st.key !== 'ALL' || !plain() || st.meas !== 'rate' || st.lay !== 'value';
+$('clear').onclick = () => { Object.assign(st, {key: 'ALL', race: 'all', sex: 'all', age: 'all', meas: 'rate', lay: 'value'}); $('selnote').hidden = true; render(); };
 onSeg($('view'), k => { st.view = k; render(); });
 onSeg($('cam'), k => { st.cam = k; preset(); render(); });
 onSeg($('lay'), k => { st.lay = k; render(); });
@@ -1143,6 +1146,7 @@ function render(anim) {
  $('view').querySelector('[data-k="3d"]').disabled = !has3D;
  $('lay').querySelectorAll('button').forEach(b => { if (b.dataset.k !== 'value') b.disabled = !splitOK(b.dataset.k); });
  press($('lay'), splitOK(st.lay) ? st.lay : 'value');
+ $('clear').disabled = !dirty();
  $('spin').setAttribute('aria-pressed', st.spin); $('ghost').setAttribute('aria-pressed', st.ghost);
  const v3 = st.view === '3d';
  $('tools3d').hidden = !v3; $('stage').hidden = !v3; $('map').toggleAttribute('hidden', v3);
