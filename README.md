@@ -62,7 +62,7 @@ python src/race_analysis.py      # claims, group profiles, first forecasts -> re
 python src/forecast_model.py     # forecast model backtest and 2030 forecast -> reports/forecast/
 python src/export_forecast.py    # forecast -> reports/dashboard/forecast.js
 python src/export_dashboard.py   # dashboard data -> reports/dashboard/
-python src/export_people.py      # sex and age filters -> reports/dashboard/people.js
+python src/export_people.py      # race, sex and age filters + offense breakdown -> reports/dashboard/people/
 ```
 
 Rebuilding everything from the original sources downloads about 1.1 GB:

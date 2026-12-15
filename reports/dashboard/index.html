@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US arrests by state, 2000 to 2025</title>
 <meta name="description" content="How often people in every US state were arrested from 2000 to 2025, by offense, race, sex and age group, on a 3D map you can play through time, with 13 common claims about race and arrests checked against FBI data.">
-<meta name="claude:search" content="Interactive 3D map of FBI arrest data for every US state from 2000 to 2025: each state is a block whose height and colour show how often residents were arrested (arrests a year for every 1,000, 10,000 or 100,000 residents, by offense), a ratio to the white rate or a share of arrests. Filter by offense, race, sex or age group, split blocks into race layers, turn and tilt the camera, and play a timeline to animate 26 years. Includes a flat choropleth view, state trend chart, full table, thirteen common claims about race and arrests checked against the data, and a tested forecast to 2030, and a full-moon test on daily city data.">
+<meta name="claude:search" content="Interactive 3D map of FBI arrest data for every US state from 2000 to 2025: each state is a block whose height and colour show how often residents were arrested (arrests a year for every 1,000, 10,000 or 100,000 residents, by offense), a ratio to the white rate or a share of arrests. Combine race, sex and age-group filters, switch between rates and whole numbers, split blocks into race, sex or age layers, see what each group was arrested for with offense groups that open to single offenses, turn and tilt the camera, and play a timeline to animate 26 years. Includes a flat choropleth view, state trend chart, full table, thirteen common claims about race and arrests checked against the data, and a tested forecast to 2030, and a full-moon test on daily city data.">
 <link rel="canonical" href="https://summit-it-services.github.io/us-arrest-trends/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#06222e">
@@ -32,7 +32,7 @@
  --line:light-dark(#b9dbe6,#18414f);--panel:light-dark(#eef8fb,#0b2c3a);--accent:#ff2e7e;
  --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
  --s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--gray:light-dark(#7d97a1,#5f7b86);
- --hatch:light-dark(#a9c4cd,#2f5361);--mid:light-dark(#e4eef1,#2c4550)}
+ --hatch:light-dark(#a9c4cd,#2f5361);--sm:light-dark(#2f7896,#5aa6c4);--sf:light-dark(#8cc6d9,#b9e0ec);--mid:light-dark(#e4eef1,#2c4550)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip}
@@ -44,7 +44,7 @@ h2{font-size:clamp(19px,2vw,24px);line-height:1.2}
 h3{font-size:16px;line-height:1.3}
 a{color:inherit;text-underline-offset:3px}
 [hidden]{display:none!important}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 20px}
 header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;align-items:end;padding-top:24px;padding-bottom:16px}
 @media(max-width:900px){header{grid-template-columns:minmax(0,1fr)}}
 .sub{color:var(--soft);max-width:62ch;margin:12px 0 0;font-size:15px}
@@ -61,10 +61,12 @@ select{min-height:44px;padding:8px 12px;border:1px solid var(--field);border-rad
 .seg button:hover:not(:disabled):not([aria-pressed=true]){background:var(--line)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:disabled,.tog:disabled{opacity:.36;cursor:not-allowed}
+.seg button[aria-disabled=true]:not([aria-pressed=true]){opacity:.4}
 .tog{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 12px;cursor:pointer;font-size:14px}
 .tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;padding-top:20px;padding-bottom:8px}
+@media(min-width:1400px){main{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:44px}#stage{max-height:700px}}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .note{color:var(--soft);font-size:14px;margin:4px 0 0;max-width:64ch}
 .tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 12px}
@@ -163,6 +165,46 @@ tr.us td{font-weight:600}
 #tip b{font-weight:600}
 #tip svg{display:block;margin-top:8px}
 footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
+#selnote{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px auto 0;font-size:14px}
+#selnote .tog{min-height:38px}
+.waf{margin:16px 0 0}
+.waf svg{display:block;width:100%}
+.waf figcaption{margin-top:8px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1.5fr);gap:28px 44px;margin-top:16px;align-items:start}
+@media(max-width:1150px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid>.otree{grid-column:1/-1}}
+@media(max-width:700px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bgrid h3{margin-bottom:8px}
+#pyr{margin-top:4px}
+#pyr .pb{cursor:pointer;outline:none}
+#pyr .pb.dim{opacity:.3}
+#pyr .pb:focus-visible .bar{stroke:var(--accent);stroke-width:2.5}
+#pyr .pb.on .bar{stroke:var(--ink);stroke-width:1.5}
+.rows .row.pick{cursor:pointer;border-radius:6px}
+.rows .row.pick:hover{background:var(--panel)}
+.rows .row.on>span:first-child{font-weight:600}
+.rows .row.on>span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+#rage{margin-bottom:20px}
+.tkey{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--soft);margin:-2px 0 8px}
+.tkey .tk{display:inline-block;width:2px;height:14px;background:var(--ink);vertical-align:-2px;margin-right:8px}
+.tkey .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:8px}
+.trow{display:grid;grid-template-columns:28px minmax(0,13rem) minmax(0,1fr) 3.6rem 6.6rem;row-gap:4px;align-items:center;font-size:14px;min-height:36px;line-height:1.25;column-gap:12px}
+.trow.on{background:var(--panel);border-radius:6px}
+.trow button{all:unset;cursor:pointer;box-sizing:border-box}
+.trow button:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-radius:4px}
+.trow .tx{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;color:var(--soft)}
+.trow .tx:hover{background:var(--line)}
+.trow .tx svg{transition:transform .15s}
+.trow .tx[aria-expanded=true] svg{transform:rotate(90deg)}
+.trow .tn{text-align:left;padding:4px 0}
+.trow .tn:hover{text-decoration:underline;text-underline-offset:3px}
+.trow.on .tn{font-weight:600}
+.kids .trow{font-size:13px;color:var(--soft);min-height:32px}
+.kids .trow .tn{padding-left:16px}
+.tb{position:relative;height:14px}
+.tb .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;min-width:2px}
+.tb .tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.trow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.trow{grid-template-columns:28px minmax(0,1fr) 3.6rem;grid-template-areas:"x n v" ". b b";row-gap:4px;padding-bottom:8px}.trow>:first-child{grid-area:x}.trow .tn{grid-area:n}.trow>.tn{white-space:nowrap}.trow .tb{grid-area:b}.trow .v{grid-area:v}.trow .n{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -179,11 +221,12 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
 <div class="bar">
  <div class="wrap ctl">
   <div><label for="off">Offense</label><select id="off"></select></div>
-  <div><span class="lab" id="racel">People</span><div class="seg" id="race" role="group" aria-labelledby="racel"></div></div>
+  <div><span class="lab" id="racel">Race or origin</span><div class="seg" id="race" role="group" aria-labelledby="racel"></div></div>
   <div><span class="lab" id="sexl">Sex</span><div class="seg" id="sex" role="group" aria-labelledby="sexl"></div></div>
   <div><span class="lab" id="agel">Age</span><div class="seg" id="age" role="group" aria-labelledby="agel"></div></div>
   <div><span class="lab" id="measl">Show</span><div class="seg" id="meas" role="group" aria-labelledby="measl"></div></div>
  </div>
+ <p class="wrap" id="selnote" role="status" hidden></p>
 </div>
 
 <main class="wrap">
@@ -195,7 +238,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
    <div class="grp" id="tools3d">
     <div class="seg" id="cam" role="group" aria-label="Camera angle"><button type="button" data-k="tilt">Tilt</button><button type="button" data-k="top">Top</button><button type="button" data-k="low">Low</button></div>
     <button type="button" class="tog" id="spin" aria-pressed="false">Spin</button>
-    <div class="seg" id="lay" role="group" aria-label="Blocks"><button type="button" data-k="value">Colour by value</button><button type="button" data-k="race">Split by race</button></div>
+    <div class="seg" id="lay" role="group" aria-label="Blocks"><button type="button" data-k="value">Colour by value</button><button type="button" data-k="race">Split by race</button><button type="button" data-k="sex">Split by sex</button><button type="button" data-k="age">Split by age</button></div>
     <button type="button" class="tog" id="ghost" aria-pressed="false">2000 level</button>
     <label class="hs">Height <input type="range" id="hs" min="0.4" max="2" step="0.1" value="1"></label>
    </div>
@@ -222,19 +265,29 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
    <div class="tlab" id="tlab"></div>
   </div>
  </section>
- <aside aria-live="polite">
+ <aside>
   <label class="lab" for="pick">State</label>
   <select id="pick"></select>
-  <h2 id="sname" style="margin-top:16px">United States</h2>
-  <div class="big" id="sval"></div>
-  <div class="meta" id="smeta"></div>
+  <div aria-live="polite">
+   <h2 id="sname" style="margin-top:16px">United States</h2>
+   <div class="big" id="sval"></div>
+   <div class="meta" id="smeta"></div>
+  </div>
+  <figure class="waf" id="waf" hidden><svg id="wsvg" role="img"></svg><figcaption class="note" id="wcap"></figcaption></figure>
   <h3 style="margin-top:20px" id="ttitle"></h3>
   <svg class="chart" id="trend" height="200" role="img" aria-label="Trend chart"></svg>
-  <h3 style="margin-top:16px" id="btitle"></h3>
-  <div class="rows" id="bars"></div>
-  <p class="note" id="bnote"></p>
  </aside>
 </main>
+
+<section class="wrap sec" id="brk" aria-labelledby="bh">
+ <h2 id="bh"></h2>
+ <p class="note" id="bkn">Click any bar or name to show that group or offense on the map. Everything here follows the state, year and filters above.</p>
+ <div class="bgrid">
+  <div><div id="rage"></div><h3 id="ptitle"></h3><svg class="chart" id="pyr" role="group" aria-labelledby="ptitle"></svg><p class="note" id="pnote"></p></div>
+  <div><h3 id="btitle"></h3><div class="rows" id="bars"></div><p class="note" id="bnote"></p></div>
+  <div class="otree"><h3 id="otitle"></h3><div class="tkey" id="tkey"></div><div id="tree"></div><p class="note" id="onote"></p></div>
+ </div>
+</section>
 
 
 <section class="wrap sec" id="race-claims" aria-labelledby="ch">
@@ -311,22 +364,33 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
 const A = window.ARR, G = window.GEO;
 const Y = A.years, S = A.states, NY = Y.length, Y0 = Y[0], Y1 = Y[NY - 1];
 const RACES = [
- {k:'all', label:'All people'}, {k:'white', label:'White', c:'--s1'}, {k:'black', label:'Black', c:'--s2'},
+ {k:'all', label:'All'}, {k:'white', label:'White', c:'--s1'}, {k:'black', label:'Black', c:'--s2'},
  {k:'aian', label:'American Indian or Alaska Native', short:'Am. Indian / Alaska Native', c:'--s3'},
  {k:'api', label:'Asian or Pacific Islander', short:'Asian / Pacific Isl.', c:'--s4'},
  {k:'hisp', label:'Hispanic (any race)', short:'Hispanic', c:'--s5'}];
-// sex and age: counted by the FBI separately from race, so one of race, sex or age is chosen at a time.
-// Their counts load after the page (people.js) and become rate_<k> / share_<k> like the race columns.
-const PEOPLE = [
- {k:'male', label:'Men', who:'men', dim:'sex'}, {k:'female', label:'Women', who:'women', dim:'sex'},
- {k:'u15', label:'Under 15', who:'children under 15', dim:'age'}, {k:'a15_19', label:'15–19', who:'people aged 15 to 19', dim:'age'},
- {k:'a20_24', label:'20–24', who:'people aged 20 to 24', dim:'age'}, {k:'a25_34', label:'25–34', who:'people aged 25 to 34', dim:'age'},
- {k:'a35_44', label:'35–44', who:'people aged 35 to 44', dim:'age'}, {k:'a45_54', label:'45–54', who:'people aged 45 to 54', dim:'age'},
- {k:'a55_64', label:'55–64', who:'people aged 55 to 64', dim:'age'}, {k:'a65_up', label:'65+', who:'people aged 65 and over', dim:'age'}];
-const isP = k => PEOPLE.some(p => p.k === k), pOf = k => PEOPLE.find(p => p.k === k);
-let pplReady = false;
-const MEAS = [{k:'rate', label:'How often'},{k:'ratio', label:'Times the white rate'}, {k:'share', label:'Share of arrests'}];
-const st = {year:Y1, key:'ALL', race:'all', meas:'rate', sel:'US', view:'3d', lay:'value', ghost:false, spin:false, hs:1, speed:1, cam:'tilt'};
+const RK = ['white', 'black', 'aian', 'api'];
+const RADJ = {white:'White', black:'Black', aian:'American Indian or Alaska Native', api:'Asian or Pacific Islander', hisp:'Hispanic'};
+// Sex and age come from the FBI's sex-by-age counts. Race comes from separate counts split only into under 18 and
+// 18 and over, so a race combines with All ages, Under 18 or 18+, never with a sex or a finer age group.
+// These counts load after the first paint (people/*.js).
+const SEXES = [{k:'all', label:'All'}, {k:'m', label:'Men'}, {k:'f', label:'Women'}];
+const BANDS = ['u18', '18_24', '25_34', '35_44', '45_54', '55_64', '65'];
+const AGES = [{k:'all', label:'All ages'}, {k:'u18', label:'Under 18', t:'under 18'}, {k:'a', label:'18+', t:'18 and over'},
+ {k:'18_24', label:'18–24', t:'aged 18 to 24'}, {k:'25_34', label:'25–34', t:'aged 25 to 34'}, {k:'35_44', label:'35–44', t:'aged 35 to 44'},
+ {k:'45_54', label:'45–54', t:'aged 45 to 54'}, {k:'55_64', label:'55–64', t:'aged 55 to 64'}, {k:'65', label:'65+', t:'aged 65 and over'}];
+const ageOf = k => AGES.find(a => a.k === k);
+const RACE_AGES = ['all', 'u18', 'a'];
+const combo = o => o.race === 'all' || (o.sex === 'all' && RACE_AGES.includes(o.age));
+const plain = (o = st) => o.race === 'all' && o.sex === 'all' && o.age === 'all';
+function who(o = st) {
+ const r = o.race === 'all' ? '' : RADJ[o.race], a = o.age === 'all' ? '' : ageOf(o.age).t;
+ const n = o.sex === 'all' ? 'residents' : o.age === 'u18' ? (o.sex === 'm' ? 'boys' : 'girls')
+  : o.age === 'all' ? (o.sex === 'm' ? 'men and boys' : 'women and girls') : (o.sex === 'm' ? 'men' : 'women');
+ return [r, n, a].filter(Boolean).join(' ');
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const MEAS = [{k:'rate', label:'How often'}, {k:'count', label:'How many (total)'}, {k:'ratio', label:'Times the white rate'}, {k:'share', label:'Share of arrests'}];
+const st = {year:Y1, key:'ALL', race:'all', sex:'all', age:'all', meas:'rate', sel:'US', view:'3d', lay:'value', ghost:false, spin:false, hs:1, speed:1, cam:'tilt', open:{}};
 const fmt = d3.format(',.0f'), pct = d3.format('.0%'), x1 = v => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
 // rates (stored per 100,000) read as "N in B": N arrests a year for every B residents. B is a power of ten fixed
 // per offense, the smallest of 100, 1,000, 10,000 and 100,000 at which the US rate reads 10 or more, so every
@@ -344,37 +408,109 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 const keyOf = k => A.keys.find(d => d.k === k);
 const at = (s, y) => S.indexOf(s) * NY + (y - Y0);
-const raceLabel = k => (RACES.find(r => r.k === k) || pOf(k)).label;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
+
+// ---------- people counts: sex x age and race x (under 18, 18+) per offense (people/<offense>.js), every offense
+// for one state (people/state/<state>.js) and residents (people/pop.js). All load after the first paint.
+const PPL = {}, PST = {}, asked = {};
+let POP = null, go = false;
+const ALLC = BANDS.flatMap(b => ['m_' + b, 'f_' + b]);
+const SA = (sx, ag) => (sx === 'all' ? ['m', 'f'] : [sx]).flatMap(x => (ag === 'all' ? BANDS : ag === 'a' ? BANDS.slice(1) : [ag]).map(b => x + '_' + b));
+const JA = ag => ag === 'all' ? ['j', 'a'] : [ag === 'u18' ? 'j' : 'a'];
+const sumG = (g, ks) => { let t = 0; for (const k of ks) { const v = g(k); if (v == null) return null; t += v; } return t; };
+// arrests of a selection (n) and all arrests (t) in one place and year. g(cell) gives a count; u(field), for the US,
+// the Hispanic figures from states that recorded ethnicity. Race counts share out arrests with no race recorded.
+function est(o, g, u) {
+ const all = sumG(g, ALLC);
+ if (o.race === 'all') return {n: sumG(g, SA(o.sex, o.age)), t: all};
+ const uh = u && o.race === 'hisp';
+ let n = 0;
+ for (const ja of JA(o.age)) {
+  let x, known, tot;
+  if (uh) { x = u('h' + ja); const y = u('n' + ja); known = x == null || y == null ? null : x + y; tot = u(ja + 't'); }
+  else { tot = sumG(g, SA('all', ja === 'j' ? 'u18' : 'a'));
+   if (o.race === 'hisp') { x = g('hisp_' + ja); const y = g('non_' + ja); known = x == null || y == null ? null : x + y; }
+   else { x = g(o.race + '_' + ja); known = sumG(g, RK.map(r => r + '_' + ja)); } }
+  if (x == null || tot == null) return {n: null, t: all};
+  n += known ? x * tot / known : 0;
+ }
+ return {n, t: uh ? (u('jt') || 0) + (u('at') || 0) : all};
+}
+// residents of a selection inside the areas of the agencies that reported all year
+function popOf(s, i, o) {
+ if (!POP) return null;
+ if (o.race === 'all') return sumG(k => POP.c[k][i], SA(o.sex, o.age));
+ if (s === 'US' && o.race === 'hisp') return sumG(f => POP.ue[f][i % NY], JA(o.age).map(ja => 'h' + ja));
+ return sumG(k => POP.c[k][i], JA(o.age).map(ja => o.race + '_' + ja));
+}
+function cells(s, i, o) {
+ const P = PPL[o.key]; if (!P || !POP) return null;
+ return {...est(o, k => P.c[k][i], s === 'US' ? f => P.ue[f][i % NY] : null), p: popOf(s, i, o)};
+}
+const raceOK = (o, i) => { const h = o.race === 'hisp', q = (h ? A.quality.eth : A.quality.race)[i];
+ return q != null && q >= (h ? A.thresholds.eth : A.thresholds.race) ? null : h ? 'Ethnicity not recorded' : 'Race not recorded'; };
 
 // value of a state-year under a selection, or {miss: reason}
 function value(s, y, o = st) {
  const D = A.data[o.key], i = at(s, y), cov = A.quality.cov[i];
  if (cov == null || cov < A.thresholds.cov) return {miss:'Too little reported'};
- if (o.race === 'all') return o.meas === 'rate' ? ok(D.rate[i]) : {miss:'Pick a group of people'};
- if (isP(o.race)) {
-  if (!pplReady) return {miss:'Loading'};
-  const n = (D['share_' + o.race][i] || 0) * (D.arrests[i] || 0);
-  if (n < 10) return {miss:'Fewer than 10 arrests'};
-  if (o.meas === 'rate') return ok(D['rate_' + o.race][i]);
-  if (o.meas === 'share') return ok(D['share_' + o.race][i]);
-  return {miss:'Not compared'};
- }
- const rq = o.race === 'hisp' ? A.quality.eth[i] : A.quality.race[i];
- const th = o.race === 'hisp' ? A.thresholds.eth : A.thresholds.race;
- if (rq == null || rq < th) return {miss: o.race === 'hisp' ? 'Ethnicity not recorded' : 'Race not recorded'};
- const sh = D['share_' + o.race][i];
- if ((sh || 0) * (D.arrests[i] || 0) < 10) return {miss:'Fewer than 10 arrests'};
- if (o.meas === 'rate') return ok(D['rate_' + o.race][i]);
- if (o.meas === 'share') return ok(sh);
- if (o.race === 'white' || o.race === 'hisp') return {miss:'Not compared'};
- const w = D.rate_white[i], r = D['rate_' + o.race][i];
- return w && r != null ? ok(r / w) : {miss:'No white rate'};
+ if (plain(o)) return o.meas === 'rate' ? ok(D.rate[i]) : o.meas === 'count' ? ok(D.arrests[i]) : {miss:'Pick a group of people'};
+ if (o.race !== 'all') {
+  const bad = raceOK(o, i); if (bad) return {miss: bad};
+  if (o.meas === 'ratio' && (o.race === 'white' || o.race === 'hisp')) return {miss:'Not compared'};
+  if (o.age === 'all' && o.meas !== 'count') {   // the published race figures, the same as in the claims below
+   const sh = D['share_' + o.race][i];
+   if ((sh || 0) * (D.arrests[i] || 0) < 10) return {miss:'Fewer than 10 arrests'};
+   if (o.meas === 'rate') return ok(D['rate_' + o.race][i]);
+   if (o.meas === 'share') return ok(sh);
+   const w = D.rate_white[i], r = D['rate_' + o.race][i];
+   return w && r != null ? ok(r / w) : {miss:'No white rate'};
+  }
+ } else if (o.meas === 'ratio') return {miss:'Not compared'};
+ const c = cells(s, i, o);
+ if (!c) return {miss:'Loading'};
+ if (c.n == null) return {miss:'No data'};
+ if (c.n < 10) return {miss:'Fewer than 10 arrests'};
+ if (o.meas === 'count') return ok(c.n);
+ if (o.meas === 'share') return c.t ? ok(c.n / c.t) : {miss:'No data'};
+ if (!c.p) return {miss:'No population figure'};
+ const rate = c.n / c.p * 1e5;
+ if (o.meas === 'rate') return ok(rate);
+ const w = cells(s, i, {...o, race: 'white'});   // white residents of the same ages
+ return w && w.n && w.p ? ok(rate / (w.n / w.p * 1e5)) : {miss:'No white rate'};
 }
 function ok(v) { return v == null || !isFinite(v) ? {miss:'No data'} : {v}; }
-const show = (v, m = st.meas) => m === 'rate' ? inB(v) :m === 'share' ? pct(v) : x1(v) + '×';
-const stackOK = () => st.race === 'all' && st.meas === 'rate';
+const pctS = v => v > 0 && v < 0.01 ? d3.format('.1%')(v) : pct(v);
+const cmp = v => v < 1e4 ? fmt(v) : d3.format('.3~s')(v);
+const show = (v, m = st.meas) => m === 'rate' ? inB(v) : m === 'count' ? fmt(v) : m === 'share' ? pctS(v) : x1(v) + '×';
+const brief = (v, m = st.meas) => m === 'rate' ? whole(v) : m === 'count' ? cmp(v) : show(v, m);
+
+// ---------- 3D splits: block height for the selection, coloured layers for its make-up
+const SPLITS = {race: o => o.race === 'all' && o.sex === 'all' && RACE_AGES.includes(o.age), sex: o => o.race === 'all' && o.sex === 'all', age: o => o.age === 'all'};
+const splitOK = k => !!SPLITS[k] && SPLITS[k](st) && (st.meas === 'rate' || st.meas === 'count');
+const splitOn = () => st.view === '3d' && st.lay !== 'value' && splitOK(st.lay) ? st.lay : null;
+const AGE_RAMP = ['#fde3c4', '#fac68f', '#f5a65f', '#ea8636', '#d4681d', '#b04f14', '#843b10'];
+function layDefs(sp, o = st) {
+ if (sp === 'race') return RK.map((k, j) => ({label: RACES[j + 1].label, short: RACES[j + 1].short, c: col(RACES[j + 1].c)}));
+ if (sp === 'sex') return [{label: o.age === 'u18' ? 'Boys' : 'Men', c: col('--sm')}, {label: o.age === 'u18' ? 'Girls' : 'Women', c: col('--sf')}];
+ if (o.race !== 'all') return [{label: 'Under 18', c: AGE_RAMP[1]}, {label: '18 and over', c: AGE_RAMP[5]}];
+ return BANDS.map((b, j) => ({label: ageOf(b).label, c: AGE_RAMP[j]}));
+}
+// layer sizes (arrests in each part) for a state-year, or null
+function layers(s, i, sp, o = st) {
+ const D = A.data[o.key], P = PPL[o.key];
+ if (sp === 'race') {
+  if (raceOK({race: 'white'}, i)) return null;
+  if (o.age === 'all') return RK.map(k => D['share_' + k][i] || 0);
+  return P ? RK.map(k => P.c[k + '_' + (o.age === 'u18' ? 'j' : 'a')][i]) : null;
+ }
+ if (!P) return null;
+ const g = k => P.c[k][i], u = s === 'US' ? f => P.ue[f][i % NY] : null;
+ const L = sp === 'sex' ? ['m', 'f'].map(x => sumG(g, SA(x, o.age)))
+  : o.race === 'all' ? BANDS.map(b => sumG(g, SA(o.sex, b))) : ['u18', 'a'].map(ag => est({...o, age: ag}, g, u).n);
+ return L.every(v => v != null) ? L : null;
+}
 
 // ---------- controls
 const off = $('off');
@@ -389,16 +525,25 @@ off.innerHTML = opts;
 off.onchange = () => { st.key = off.value; render(); };
 $('pick').innerHTML = S.map(s => `<option value="${s}">${esc(A.names[s])}</option>`).join('');
 $('pick').onchange = e => { st.sel = e.target.value; aim(); render(); };
-const raceEl = $('race'), measEl = $('meas');
-raceEl.innerHTML = RACES.map(r => `<button type="button" data-k="${r.k}">${r.short || r.label}</button>`).join('');
-measEl.innerHTML = MEAS.map(m => `<button type="button" data-k="${m.k}">${m.label}</button>`).join('');
+const raceEl = $('race'), sexEl = $('sex'), ageEl = $('age'), measEl = $('meas');
+const segHTML = xs => xs.map(r => `<button type="button" data-k="${r.k}">${r.short || r.label}</button>`).join('');
+raceEl.innerHTML = segHTML(RACES); sexEl.innerHTML = segHTML(SEXES); ageEl.innerHTML = segHTML(AGES); measEl.innerHTML = segHTML(MEAS);
 const onSeg = (el, f) => el.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) f(b.dataset.k); };
-const sexEl = $('sex'), ageEl = $('age');
-sexEl.innerHTML = PEOPLE.filter(p => p.dim === 'sex').map(p => `<button type="button" data-k="${p.k}" disabled>${p.label}</button>`).join('');
-ageEl.innerHTML = PEOPLE.filter(p => p.dim === 'age').map(p => `<button type="button" data-k="${p.k}" disabled>${p.label}</button>`).join('');
-const pickPeople = k => { st.race = k; if (k === 'all') st.meas = 'rate';
- if (st.meas === 'ratio' && (k === 'white' || k === 'hisp' || isP(k))) st.meas = 'rate'; render(); };
-onSeg(raceEl, pickPeople); onSeg(sexEl, pickPeople); onSeg(ageEl, pickPeople);
+const fixMeas = () => { if (st.meas === 'share' && plain()) st.meas = 'rate';
+ if (st.meas === 'ratio' && !['black', 'aian', 'api'].includes(st.race)) st.meas = 'rate'; };
+function choose(dim, k) {
+ if (!combo({...st, [dim]: k})) return explain(dim, k);
+ st[dim] = k; fixMeas(); $('selnote').hidden = true; render();
+}
+// a race can't go with a sex or a finer age group: say why and offer the nearest selection that works
+function explain(dim, k) {
+ const alt = dim === 'race' ? {race: k, sex: 'all', age: RACE_AGES.includes(st.age) ? st.age : 'all'} : {race: 'all', [dim]: k};
+ const what = dim === 'race' ? (st.sex !== 'all' ? 'a sex' : 'that age group') : dim === 'sex' ? 'a sex' : 'that age group';
+ const f = $('selnote'); f.hidden = false;
+ f.innerHTML = `<span>Race can’t be combined with ${what}: the FBI counts the race of people arrested only as under 18 or 18 and over, and never by sex.</span><button type="button" class="tog" id="falt">Show ${esc(who({...st, ...alt}))} instead</button>`;
+ $('falt').onclick = () => { Object.assign(st, alt); fixMeas(); f.hidden = true; render(); };
+}
+onSeg(raceEl, k => choose('race', k)); onSeg(sexEl, k => choose('sex', k)); onSeg(ageEl, k => choose('age', k));
 onSeg(measEl, k => { st.meas = k; render(); });
 onSeg($('view'), k => { st.view = k; render(); });
 onSeg($('cam'), k => { st.cam = k; preset(); render(); });
@@ -457,7 +602,7 @@ function buildScale() {
  const raw = [1, 2, 3, 4, 5, 6].map(k => d3.quantileSorted(vals, k / 7));
  // rate breaks fall on whole numbers of arrests per base, so the legend reads in the same units as everything else
  const niceRate = v => { const b = baseOf(), n = v * b / 1e5, r = n < 100 ? Math.max(1, Math.round(n)) : +d3.format('.2r')(n); return r * 1e5 / b; };
- const nice = raw.map(v => st.meas === 'share' ? Math.round(v * 100) / 100 : niceRate(v));
+ const nice = raw.map(v => st.meas === 'rate' ? niceRate(v) : +d3.format('.2r')(v));
  const t = [...new Set(nice)].filter(v => v > 0);
  const r = ramp.slice(ramp.length - t.length - 1);
  scale = d3.scaleThreshold(t, r); cls = r.map((c, i) => [c, t[i - 1]]);
@@ -538,8 +683,8 @@ function init3D() {
  const hc = document.createElement('canvas'); hc.width = hc.height = 16;
  const htex = new THREE.CanvasTexture(hc); htex.wrapS = htex.wrapT = THREE.RepeatWrapping; htex.repeat.set(1 / 7, 1 / 7); htex.colorSpace = THREE.SRGBColorSpace;
  T = {renderer, scene, camera, hemi, ground, hc, htex, units: [], U: {}, pick: [], dirty: true, last: performance.now(), w: 1, h: 1, fit: 1300,
-  raceMats: RACES.slice(1, 5).map(() => new THREE.MeshLambertMaterial()), capMat: new THREE.MeshLambertMaterial(), missMat: new THREE.MeshLambertMaterial({map: htex}),
-  ghostMat: new THREE.LineBasicMaterial({transparent: true, opacity: 0.95}), lab: [], hover: null, stack: false,
+  layMats: Array.from({length: 7}, () => new THREE.MeshLambertMaterial()), capMat: new THREE.MeshLambertMaterial(), missMat: new THREE.MeshLambertMaterial({map: htex}),
+  ghostMat: new THREE.LineBasicMaterial({transparent: true, opacity: 0.95}), lab: [], hover: null, split: null,
   ray: new THREE.Raycaster(), ndc: new THREE.Vector2(), v3: new THREE.Vector3()};
  const t0 = performance.now() + 250;
  const unit = (c, rs) => {
@@ -547,13 +692,13 @@ function init3D() {
   const pos = []; for (const r of rs) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; pos.push(p[0], 0, -p[1], q[0], 0, -q[1]); });
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   const mat = new THREE.MeshLambertMaterial({color: RAMP[0]}), mesh = new THREE.Mesh(geo, mat);
-  const sl = T.raceMats.map(m => new THREE.Mesh(geo, [T.capMat, m]));
+  const sl = T.layMats.map(m => new THREE.Mesh(geo, [T.capMat, m]));
   for (const m of [mesh, ...sl]) { m.castShadow = m.receiveShadow = true; m.userData.c = c; m.scale.y = 0.01; }
   sl.forEach(m => m.visible = false);
   const topMat = new THREE.LineBasicMaterial(), top = new THREE.LineSegments(lg, topMat), gh = new THREE.LineSegments(lg, T.ghostMat);
   gh.visible = false; scene.add(mesh, top, gh, ...sl);
   const [x, z] = centroid(rs);
-  const u = {c, mesh, mat, sl, top, topMat, gh, x, z, h: 0, ht: 0, g: 0, gt: null, sh: [0, 0, 0, 0], sht: [0, 0, 0, 0],
+  const u = {c, mesh, mat, sl, top, topMat, gh, x, z, h: 0, ht: 0, g: 0, gt: null, sh: Array(7).fill(0), sht: Array(7).fill(0),
    colT: new THREE.Color(RAMP[0]), miss: false, stack: false, start: reduced ? 0 : t0 + (x + CX) / G.w * 900};
   T.units.push(u); T.U[c] = u; T.pick.push(mesh, ...sl);
  };
@@ -577,7 +722,7 @@ function theme3D() {
  const dk = isDark(), bg = new THREE.Color(col('--bg')), ink = col('--ink'), acc = col('--accent');
  T.hemi.intensity = dk ? 2.0 : 2.2; T.hemi.groundColor.set(dk ? 0x1a2a33 : 0x50606a);
  T.ground.material.opacity = dk ? 0.4 : 0.16;
- T.raceMats.forEach((m, j) => m.color.set(col(RACES[j + 1].c))); T.capMat.color.set(dk ? '#2b4753' : '#f3f8fa');
+ const defs = T.split ? layDefs(T.split) : []; T.layMats.forEach((m, j) => { if (defs[j]) m.color.set(defs[j].c); }); T.capMat.color.set(dk ? '#2b4753' : '#f3f8fa');
  T.ghostMat.color.set(acc); T.lead.material.color.set(col('--soft')); T.dcReal.material.color.set(ink);
  for (const u of T.units) u.topMat.color.set(u.c === st.sel ? acc : u.c === T.hover ? ink : bg);
  const g = T.hc.getContext('2d'); g.fillStyle = col('--panel'); g.fillRect(0, 0, 16, 16);
@@ -587,19 +732,21 @@ function theme3D() {
 
 function update3D() {
  if (!T) return;
+ const split = splitOn(), modeChange = split !== T.split, nl = split ? layDefs(split).length : 0;
+ T.split = split; T.fT = split ? 0.8 : 1;
  theme3D();
- const stack = st.lay === 'race' && stackOK(), D = A.data[st.key], gray = col('--gray'), white = new THREE.Color(0xffffff);
- const hOf = v => Math.max(1.5, v / (vmax || 1) * HMAX * st.hs), modeChange = stack !== T.stack;
- T.stack = stack; T.fT = stack ? 0.8 : 1;
+ const gray = col('--gray'), white = new THREE.Color(0xffffff);
+ const hOf = v => Math.max(1.5, v / (vmax || 1) * HMAX * st.hs);
  for (const u of T.units) {
-  const r = value(u.c, st.year), i = at(u.c, st.year), rq = A.quality.race[i];
+  const r = value(u.c, st.year), i = at(u.c, st.year);
   u.miss = r.v == null;
   u.ht = u.miss ? 1.2 : hOf(r.v);
-  u.stack = stack && !u.miss && rq != null && rq >= A.thresholds.race;
-  if (u.stack) { const s = RACES.slice(1, 5).map(x => D['share_' + x.k][i] || 0), t = d3.sum(s) || 1; u.sht = s.map(v => v / t); if (modeChange) u.sh = u.sht.slice(); }
+  const L = split && !u.miss ? layers(u.c, i, split) : null, t = L ? d3.sum(L) : 0;
+  u.stack = t > 0;
+  if (u.stack) { u.sht = Array.from({length: 7}, (_, j) => j < L.length ? L[j] / t : 0); if (modeChange) u.sh = u.sht.slice(); }
   u.mesh.material = u.miss ? T.missMat : u.mat;
-  if (u.miss) u.colT.copy(white); else u.colT.set(stack ? gray : scale(r.v));
-  u.mesh.visible = !u.stack; u.sl.forEach(m => m.visible = u.stack);
+  if (u.miss) u.colT.copy(white); else u.colT.set(split ? gray : scale(r.v));
+  u.mesh.visible = !u.stack; u.sl.forEach((m, j) => m.visible = u.stack && j < nl);
   const g = value(u.c, Y0), was = u.gt != null;
   u.gt = g.v != null && !u.miss ? hOf(g.v) : null;
   if (u.gt != null && !was) u.g = u.gt;
@@ -608,7 +755,7 @@ function update3D() {
  const sel = T.U[st.sel]; if (sel && !ranked.includes(sel)) ranked.push(sel);
  T.lab = ranked;
  $('labels').innerHTML = ranked.map(u => { const v = value(u.c, st.year).v;
-  return `<span${u.c === st.sel ? ' class="sel"' : ''}>${u.c}${v != null ? ' ' + (st.meas === 'rate' ? whole(v) : show(v)) : ''}</span>`; }).join('');
+  return `<span${u.c === st.sel ? ' class="sel"' : ''}>${u.c}${v != null ? ' ' + brief(v) : ''}</span>`; }).join('');
  $('gl').setAttribute('aria-label', `${title()}. Block height and colour show the value for each state; the table below lists every state.`);
  T.dirty = true;
 }
@@ -656,7 +803,7 @@ function frame(now) {
   let moved = false;
   if (!near(u.h, u.ht)) { u.h += (u.ht - u.h) * k; moved = true; } else u.h = u.ht;
   if (u.gt != null) { if (!near(u.g, u.gt)) { u.g += (u.gt - u.g) * k; moved = true; } else u.g = u.gt; }
-  for (let j = 0; j < 4; j++) { if (Math.abs(u.sh[j] - u.sht[j]) > 1e-3) { u.sh[j] += (u.sht[j] - u.sh[j]) * k; moved = true; } else u.sh[j] = u.sht[j]; }
+  for (let j = 0; j < 7; j++) { if (Math.abs(u.sh[j] - u.sht[j]) > 1e-3) { u.sh[j] += (u.sht[j] - u.sh[j]) * k; moved = true; } else u.sh[j] = u.sht[j]; }
   const c = u.mat.color, t = u.colT;
   if (Math.abs(c.r - t.r) + Math.abs(c.g - t.g) + Math.abs(c.b - t.b) > 0.003) { c.lerp(t, k); moved = true; } else c.copy(t);
   if (!moved && !busy) continue;
@@ -715,39 +862,41 @@ function bind3D(cv) {
 }
 
 // ---------- legend + titles
+const LAYTXT = {race: 'the race of the people arrested, of those whose race was recorded', sex: 'how many of the arrests were of men and of women',
+ age: 'how many of the arrests fell in each age group'};
 function drawLegend() {
  const hatch = `<span class="nd"><i class="hx"></i>Not enough data</span>`;
- if (st.view === '3d' && T && T.stack) {
-  $('legend').innerHTML = RACES.slice(1, 5).map(r => `<span class="chip"><i style="background:var(${r.c})"></i>${r.label}</span>`).join('')
-   + `<span class="chip"><i style="background:var(--gray)"></i>Race not recorded</span>` + hatch;
+ if (st.view === '3d' && T && T.split) {
+  $('legend').innerHTML = `<span class="lcap">Layers by ${T.split}${T.split === 'race' ? '' : ', as a share of the arrests'}</span>`
+   + layDefs(T.split).map(d => `<span class="chip"><i style="background:${d.c}"></i>${d.label}</span>`).join('')
+   + (T.split === 'race' ? `<span class="chip"><i style="background:var(--gray)"></i>Race not recorded</span>` : '') + hatch;
   return;
  }
  $('legend').innerHTML = (cls.length ?
   `<div><div class="ramp">${cls.map(c => `<i style="background:${c[0]}"></i>`).join('')}</div>
-   <div class="ticks">${cls.map(c => `<span>${c[1] == null ? '' : st.meas === 'rate' ? whole(c[1]) : show(c[1])}</span>`).join('')}</div></div>` : '') + hatch;
- if (st.meas === 'rate' && cls.length) $('legend').insertAdjacentHTML('afterbegin', `<span class="lcap">Arrests a year for every ${fmt(baseOf())} ${isP(st.race) ? pOf(st.race).who : 'residents'}</span>`);
+   <div class="ticks">${cls.map(c => `<span>${c[1] == null ? '' : brief(c[1])}</span>`).join('')}</div></div>` : '') + hatch;
+ const lc = {rate: `Arrests a year for every ${fmt(baseOf())} ${who()}`, count: `Arrests of ${who()} counted`, share: `Share of all arrests that were of ${who()}`}[st.meas];
+ if (lc && cls.length) $('legend').insertAdjacentHTML('afterbegin', `<span class="lcap">${esc(lc)}</span>`);
 }
+const offTxt = () => { const k = keyOf(st.key); return k.level === 'all' ? '' : ' for ' + k.label.charAt(0).toLowerCase() + k.label.slice(1); };
 function title() {
- const k = keyOf(st.key), o = k.level === 'all' ? 'All' : k.label, y = st.year;
- const r = st.race === 'all' ? '' : raceLabel(st.race).replace(' (any race)', '');
- const what = o === 'All' ? '' : ' for ' + o.charAt(0).toLowerCase() + o.slice(1);
- if (isP(st.race)) { const who = pOf(st.race).who;
-  return st.meas === 'rate' ? `How often ${who} were arrested${what}, ${y}` : `Share of ${o === 'All' ? 'all' : o.toLowerCase()} arrests that were of ${who}, ${y}`; }
- if (st.meas === 'rate') return `How often ${r ? r + ' ' : ''}residents were arrested${what}, ${y}`;
- if (st.meas === 'ratio') return `${o} arrests: ${r} rate as a multiple of the white rate, ${y}`;
- return `${r} share of ${o === 'All' ? 'all' : o.toLowerCase()} arrests, ${y}`;
+ const k = keyOf(st.key), o = k.level === 'all' ? 'all' : k.label.toLowerCase(), y = st.year, w = who(), what = offTxt();
+ if (st.meas === 'rate') return `How often ${w} were arrested${what}, ${y}`;
+ if (st.meas === 'count') return plain() ? `How many arrests were counted${what}, ${y}` : `How many arrests of ${w} were counted${what}, ${y}`;
+ if (st.meas === 'ratio') return `${cap(w)}: arrest rate${what} as a multiple of the rate for ${who({...st, race: 'white'})}, ${y}`;
+ return `Share of ${o} arrests that were of ${w}, ${y}`;
 }
 function mapNote() {
- const who = isP(st.race) ? pOf(st.race).who : 'residents';
- const more = isDark() ? 'Brighter' : 'Darker', b = fmt(baseOf()), eg = `“20 in ${b}” means 20 arrests a year for every ${b} ${who}.`;
- const n3 = st.view === '3d' ? (T && T.stack ? 'Block height: how often residents were arrested. Coloured layers on the sides of each block: the race of the people arrested, as a share of those whose race was recorded. Tilt or turn the map to read them.'
-   : `${eg} Taller and ${more.toLowerCase()} means more often; height and colour use one scale for all years.`)
-  : {rate: `${eg} ${more} means more often. Colours mean the same in every year, so play shows real change.`,
-     ratio: 'Blue: below the white rate. Grey: about the same. Red: above it.', share: isP(st.race) ? 'Share of all arrests.' : 'Share of the arrests whose race or ethnicity was recorded.'}[st.meas];
- const r3 = st.view === '3d' && st.meas === 'ratio' && !(T && T.stack) ? ' Blue: below the white rate, grey: about the same, red: above it.' : '';
- const g3 = st.view === '3d' && st.ghost ? ' Pink outlines mark each state’s 2000 level.' : '';
- return n3 + r3 + g3 + (st.race === 'hisp' ? ' Hispanic origin is recorded widely only from 2017.' : '')
-  + (isP(st.race) ? ' The FBI counts sex and age separately from race, so they cannot be combined with a race.' : '');
+ const w = who(), more = isDark() ? 'brighter' : 'darker', b = fmt(baseOf()), v3 = st.view === '3d', sp = v3 && T ? T.split : null;
+ let n;
+ if (sp) n = `Block height: ${st.meas === 'count' ? 'arrests counted' : `how often ${w} were arrested`}. Coloured layers: ${LAYTXT[sp]}. Tilt or turn the map to read them.`;
+ else if (st.meas === 'rate') n = `“20 in ${b}” means 20 arrests a year for every ${b} ${w}. ${v3 ? `Taller and ${more}` : cap(more)} means more often; ${v3 ? 'height and colour use' : 'colours use'} one scale for all years, so play shows real change.`;
+ else if (st.meas === 'count') n = 'Whole numbers: the arrests police counted. States with more people stand out, and agencies that did not report all year are left out, so true totals are higher. To compare states fairly, use How often.';
+ else if (st.meas === 'ratio') n = `Blue: below the rate for ${who({...st, race: 'white'})}. Grey: about the same. Red: above it.`;
+ else n = st.race !== 'all' && st.age === 'all' ? 'Share of the arrests whose race or ethnicity was recorded.' : 'Share of all arrests in each state.';
+ const g3 = v3 && st.ghost ? ' Pink outlines mark each state’s 2000 level.' : '';
+ const rc = st.race !== 'all' && st.meas === 'count' ? ' Arrests with no race recorded are shared out in proportion.' : '';
+ return n + g3 + rc + (st.race === 'hisp' ? ' Hispanic origin is recorded widely only from 2017.' : '');
 }
 
 // ---------- timeline: the US value for every year, click or drag to change year
@@ -776,28 +925,48 @@ function drawSide() {
  const s = st.sel, r = value(s, st.year), i = at(s, st.year), D = A.data[st.key];
  $('pick').value = s;
  $('sname').textContent = A.names[s];
- $('sval').textContent = r.v != null ? show(r.v) : r.miss;
+ $('sval').textContent = r.v != null ? show(r.v) + (st.meas === 'count' ? (r.v === 1 ? ' arrest' : ' arrests') : '') : r.miss;
  let rank = '';
  if (s !== 'US' && r.v != null) {
   const all = S.filter(x => x !== 'US').map(x => [x, value(x, st.year).v]).filter(d => d[1] != null).sort((a, b) => b[1] - a[1]);
-  const k = all.findIndex(d => d[0] === s); if (k >= 0) rank = `Highest ${k + 1} of ${all.length} states with enough data. `;
+  const k = all.findIndex(d => d[0] === s), ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  if (k >= 0) rank = `${k ? ord(k + 1) + ' ' : ''}${st.meas === 'count' ? 'most' : 'highest'} of ${all.length} states with enough data. `.replace(/^./, c => c.toUpperCase());
  }
- const cov = A.quality.cov[i];
- const pn = isP(st.race) && pplReady && D.arrests[i] != null ? Math.round((D['share_' + st.race][i] || 0) * D.arrests[i]) : null;
- $('smeta').textContent = `${rank}${pn != null ? `${fmt(pn)} arrests of ${pOf(st.race).who} (of ${fmt(D.arrests[i])} in all)` : D.arrests[i] != null ? fmt(D.arrests[i]) + ' arrests' : 'No arrests'} counted in ${st.year}; agencies reporting all year serve ${cov != null ? pct(cov) : 'none'} of residents.` + (s === 'US' ? ' Click a state on the map to see it here.' : ' Click it again to go back to the US.');
- drawTrend(); drawBars();
+ const cov = A.quality.cov[i], w = who();
+ let line = '';
+ if (st.meas === 'count') { const rt = value(s, st.year, {...st, meas: 'rate'}).v; if (rt != null) line = cap(perTxt(rt, st.key, w)) + '. '; }
+ else { const n = value(s, st.year, {...st, meas: 'count'}).v;
+  if (n != null) line = `${fmt(n)} arrest${Math.round(n) === 1 ? '' : 's'} of ${w} counted in ${st.year}${plain() || D.arrests[i] == null ? '' : ` (of ${fmt(D.arrests[i])} in all)`}. `; }
+ const uh = s === 'US' && st.race === 'hisp' && st.meas === 'count' ? 'US Hispanic counts cover the states that recorded ethnicity for most arrests. ' : '';
+ $('smeta').textContent = `${rank}${line}${uh}Agencies reporting all year serve ${cov != null ? pct(cov) : 'none'} of residents.` + (s === 'US' ? ' Click a state on the map to see it here.' : ' Click it again to go back to the US.');
+ drawWaffle(); drawTrend();
+}
+
+// 1,000 dots for "N in 1,000": the residents of the group, and the arrests among them
+function drawWaffle() {
+ const r = value(st.sel, st.year), b = baseOf(), on = st.meas === 'rate' && r.v != null && b <= 1000, el = $('waf');
+ el.hidden = !on; if (!on) return;
+ const n = Math.min(b, Math.round(nOf(r.v))), cols = b > 100 ? 50 : 20, rows = Math.ceil(b / cols);
+ const sv = $('wsvg'), w = sv.clientWidth || 340, p = w / cols, h = rows * p, rr = (p * 0.34).toFixed(2), d2 = (p * 0.68).toFixed(2);
+ let lit = '', rest = '';
+ for (let j = 0; j < b; j++) { const c = `M${((j % cols + 0.5) * p - p * 0.34).toFixed(1)},${((Math.floor(j / cols) + 0.5) * p).toFixed(1)}a${rr},${rr} 0 1,0 ${d2},0a${rr},${rr} 0 1,0 -${d2},0`;
+  if (j < n) lit += c; else rest += c; }
+ sv.setAttribute('viewBox', `0 0 ${w} ${h}`); sv.setAttribute('height', h);
+ sv.innerHTML = `<path d="${rest}" fill="${col('--hatch')}"/><path d="${lit}" fill="${col('--accent')}"/>`;
+ const t = `${fmt(b)} ${who()}${st.sel === 'US' ? '' : ' in ' + A.names[st.sel]}, and the ${fmt(n)} arrest${n === 1 ? '' : 's'} a year among them (pink) in ${st.year}. Someone arrested twice counts twice.`;
+ sv.setAttribute('aria-label', t); $('wcap').textContent = t;
 }
 
 function drawTrend() {
- const el = $('trend'), w = el.clientWidth || 360, h = 200, m = {t: 12, r: 40, b: 24, l: 44};
+ const el = $('trend'), w = el.clientWidth || 360, h = 200, m = {t: 12, r: 40, b: 24, l: 48};
  const g = d3.select(el).attr('viewBox', `0 0 ${w} ${h}`); g.selectAll('*').remove();
- const pts = [{s: st.sel, c: col('--s1')}].concat(st.sel !== 'US' ? [{s: 'US', c: col('--gray')}] : [])
+ const pts = [{s: st.sel, c: col('--s1')}].concat(st.sel !== 'US' && st.meas !== 'count' ? [{s: 'US', c: col('--gray')}] : [])
   .map(d => ({...d, v: Y.map(y => ({y, v: value(d.s, y).v}))}));
  const mx = d3.max(pts.flatMap(p => p.v.map(d => d.v))) || 1;
  const x = d3.scaleLinear([Y0, Y1], [m.l, w - m.r]), yS = d3.scaleLinear([0, mx * 1.05], [h - m.b, m.t]).nice();
  const intTick = t => st.meas !== 'rate' || t === 0 || Math.abs(nOf(t) - Math.round(nOf(t))) < 1e-6;  // rate ticks only where the count is whole
  for (const t of yS.ticks(4).filter(intTick)) { g.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', yS(t)).attr('y2', yS(t)).attr('stroke', col('--line'));
-  g.append('text').attr('x', m.l - 6).attr('y', yS(t) + 4).attr('text-anchor', 'end').text(st.meas === 'share' ? pct(t) : st.meas === 'ratio' ? t + '×' : t > 0 ? whole(t) : '0'); }
+  g.append('text').attr('x', m.l - 6).attr('y', yS(t) + 4).attr('text-anchor', 'end').text(t > 0 ? brief(t) : '0'); }
  for (const t of [Y0, 2010, 2020]) g.append('text').attr('x', x(t)).attr('y', h - 6).attr('text-anchor', 'middle').text(t);
  g.append('line').attr('x1', x(st.year)).attr('x2', x(st.year)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', col('--accent')).attr('stroke-width', 1.5).attr('stroke-dasharray', '6 4');
  const line = d3.line().defined(d => d.v != null).x(d => x(d.y)).y(d => yS(d.v));
@@ -815,33 +984,120 @@ function drawTrend() {
    hv.style('display', null).attr('x1', x(yy)).attr('x2', x(yy));
    showTip(e, `<b>${yy}</b><br>` + pts.map(p => `${esc(A.names[p.s])}: <b>${p.v[yy - Y0].v != null ? show(p.v[yy - Y0].v) : value(p.s, yy).miss}</b>`).join('<br>')); })
   .on('mouseleave', () => { hv.style('display', 'none'); hideTip(); });
- $('ttitle').textContent = (st.sel === 'US' ? 'United States, 2000 to 2025' : `${A.names[st.sel]} and the US, 2000 to 2025`)
-  + (st.meas === 'rate' ? `: arrests a year for every ${fmt(baseOf())} ${isP(st.race) ? pOf(st.race).who : 'residents'}` : '');
+ $('ttitle').textContent = (st.sel === 'US' || st.meas === 'count' ? `${A.names[st.sel]}, 2000 to 2025` : `${A.names[st.sel]} and the US, 2000 to 2025`)
+  + ({rate: `: arrests a year for every ${fmt(baseOf())} ${who()}`, count: `: arrests of ${who()} counted`, share: `: share of arrests that were of ${who()}`}[st.meas] || '');
  el.setAttribute('aria-label', `${$('ttitle').textContent}. ${pts.map(p => { const a = p.v[0].v, z = p.v[NY - 1].v; return `${A.names[p.s]}: ${a != null ? show(a) : 'no data'} in ${Y0}, ${z != null ? show(z) : 'no data'} in ${Y1}`; }).join('. ')}.`);
 }
 
+// ---------- breakdown: who was arrested (sex x age, race) and what for (offense groups you can open)
+function drawBreakdown() {
+ $('bh').textContent = `Who was arrested in ${st.sel === 'US' ? 'the US' : A.names[st.sel]} in ${st.year}, and what for`;
+ drawPyr(); drawBars(); drawTree();
+}
+const bm = () => st.meas === 'ratio' ? 'rate' : st.meas;   // the breakdowns show the measure on the map; ratio reads as a rate there
+const unitTxt = (m, w) => ({rate: `Arrests a year for every ${fmt(baseOf())} ${w}.`, count: 'Arrests counted.', share: 'Share of all arrests.'}[m]);
+function pickCell(x, b) {
+ const same = st.race === 'all' && st.sex === x && st.age === b;
+ Object.assign(st, same ? {race: 'all', sex: 'all', age: 'all'} : {race: 'all', sex: x, age: b}); fixMeas(); $('selnote').hidden = true; render();
+}
+// arrest pyramid: men to the left, women to the right, youngest at the bottom
+function drawPyr() {
+ const el = $('pyr'), s = st.sel, y = st.year, m = bm(), race = st.race !== 'all';
+ $('rage').innerHTML = race ? `<h3>${RADJ[st.race]} residents by age</h3><div class="rows">${['u18', 'a'].map(ag => {
+   const res = value(s, y, {...st, age: ag}), mx = d3.max(['u18', 'a'], a2 => value(s, y, {...st, age: a2}).v) || 1;
+   return rowHTML(ag === 'u18' ? 'Under 18' : '18 and over', {...res, mx}, st.meas, RACES.find(r => r.k === st.race).c, st.age === ag, `data-age="${ag}"`); }).join('')}</div>` : '';
+ $('rage').querySelectorAll('.row').forEach(r => r.onclick = () => choose('age', st.age === r.dataset.age ? 'all' : r.dataset.age));
+ $('ptitle').textContent = race ? 'Every race together, by sex and age' : 'By sex and age';
+ const w = el.clientWidth || 360, rh = 28, top = 26, h = top + 7 * rh + 4, mid = 76, cx = w / 2, room = Math.max(30, cx - mid / 2 - 56);
+ const V = {}; for (const x of ['m', 'f']) for (const b of BANDS) V[x + b] = value(s, y, {...st, race: 'all', sex: x, age: b, meas: m});
+ const mx = d3.max(Object.values(V), d => d.v) || 1, sel = new Set(race ? [] : SA(st.sex, st.age));
+ let out = `<text class="lbl" x="${cx - mid / 2}" y="14" text-anchor="end">Men</text><text class="lbl" x="${cx + mid / 2}" y="14">Women</text>`;
+ BANDS.forEach((b, j) => { const yy = top + (6 - j) * rh;
+  out += `<text x="${cx}" y="${yy + rh / 2 + 4}" text-anchor="middle">${ageOf(b).label}</text>`;
+  for (const x of ['m', 'f']) { const d = V[x + b], len = d.v != null ? Math.max(2, room * d.v / mx) : 0, L = x === 'm', bx = L ? cx - mid / 2 - len : cx + mid / 2;
+   const dim = !race && !plain() && !sel.has(x + '_' + b), on = !race && !plain() && sel.has(x + '_' + b) && sel.size === 1;
+   const lab = `${cap(who({race: 'all', sex: x, age: b}))}: ${d.v != null ? show(d.v, m) : d.miss}`;
+   out += `<g class="pb${dim ? ' dim' : ''}${on ? ' on' : ''}" data-x="${x}" data-b="${b}" tabindex="0" role="button" aria-label="${esc(lab)}. Show on the map.">
+    <rect x="${L ? 0 : cx + mid / 2}" y="${yy}" width="${cx - mid / 2}" height="${rh}" fill="transparent"/>
+    <rect class="bar" x="${bx.toFixed(1)}" y="${yy + 4}" width="${len.toFixed(1)}" height="${rh - 8}" rx="3" fill="${col(L ? '--sm' : '--sf')}"/>
+    <text x="${(L ? bx - 6 : bx + len + 6).toFixed(1)}" y="${yy + rh / 2 + 4}" text-anchor="${L ? 'end' : 'start'}">${d.v != null ? brief(d.v, m) : '–'}</text></g>`; }
+ });
+ el.setAttribute('viewBox', `0 0 ${w} ${h}`); el.setAttribute('height', h); el.innerHTML = out;
+ el.querySelectorAll('.pb').forEach(g => {
+  g.onclick = () => pickCell(g.dataset.x, g.dataset.b);
+  g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCell(g.dataset.x, g.dataset.b); } };
+  if (!coarse) g.onmousemove = e => { const o = {race: 'all', sex: g.dataset.x, age: g.dataset.b};
+   const rt = value(s, y, {...st, ...o, meas: 'rate'}).v, n = value(s, y, {...st, ...o, meas: 'count'}).v, sh = value(s, y, {...st, ...o, meas: 'share'}).v;
+   showTip(e, `<b>${esc(cap(who(o)))}, ${y}</b><br>${n != null ? fmt(n) + ' arrests counted' : V[g.dataset.x + g.dataset.b].miss}${rt != null ? '<br>' + inB(rt) + ' a year' : ''}${sh != null ? '<br>' + pctS(sh) + ' of all arrests' : ''}`); };
+  g.onmouseleave = hideTip; });
+ $('pnote').textContent = `${unitTxt(m, 'people in each group')} ${race ? 'The FBI does not count race by sex or by finer age groups, so this chart shows every race together. ' : ''}Click a bar to show that group on the map${race ? ' (this clears the race filter)' : ''}.`;
+}
+function rowHTML(label, res, m, c, on, attr = '') {
+ return `<div class="row pick${on ? ' on' : ''}" ${attr} role="button" tabindex="0"><span>${label}</span><span class="track">${
+  res.v != null ? `<i class="fill" style="width:${Math.max(1, 74 * res.v / (res.mx || res.v))}%;background:var(${c})"></i><span class="v">${show(res.v, m)}</span>`
+                : `<span class="v" style="color:var(--soft)">${res.miss}</span>`}</span></div>`;
+}
 function drawBars() {
- const s = st.sel, meas = st.meas === 'share' ? 'share' : 'rate';
- const dim = isP(st.race) && pplReady ? pOf(st.race).dim : null;
- const rows = (dim ? PEOPLE.filter(p => p.dim === dim).map(p => ({...p, c: '--s1'})) : RACES.slice(1)).map(r => ({r, res: value(s, st.year, {...st, race: r.k, meas})}));
- const mx = d3.max(rows, d => d.res.v) || 1;
- const by = dim === 'sex' ? 'sex' : dim === 'age' ? 'age' : 'race';
- $('btitle').textContent = meas === 'share' ? `Share of arrests by ${by}, ${st.year}` : `How often each ${dim === 'age' ? 'age group' : 'group'} was arrested, ${st.year}`;
- $('bars').innerHTML = rows.map(d => `<div class="row"><span>${d.r.label}</span><span class="track">${
-  d.res.v != null ? `<i class="fill" style="width:${Math.max(1, 74 * d.res.v / mx)}%;background:var(${d.r.c})"></i><span class="v">${show(d.res.v, meas)}</span>`
-                  : `<span class="v" style="color:var(--soft)">${d.res.miss}</span>`}</span></div>`).join('');
- const i = at(s, st.year), Q = A.quality, p = k => Q[k][i] != null ? pct(Q[k][i]) : '–';
- if (dim) { $('bnote').textContent = 'Each group is compared with the Census residents of that group in the areas of the agencies that reported all year.'; return; }
- $('bnote').textContent = `Residents: White ${p('popshare_white')}, Black ${p('popshare_black')}, American Indian or Alaska Native ${p('popshare_aian')}, Asian or Pacific Islander ${p('popshare_api')} of single-race residents; Hispanic ${p('pop_hisp_share')} of all residents.`;
+ const s = st.sel, y = st.year, okR = st.sex === 'all' && RACE_AGES.includes(st.age), slice = okR ? st.age : 'all', m = bm();
+ const rows = RACES.slice(1).map(r => ({r, res: value(s, y, {...st, race: r.k, sex: 'all', age: slice, meas: m})}));
+ const mx = d3.max(rows, d => d.res.v) || 1, sl = slice === 'all' ? '' : ' ' + ageOf(slice).t;
+ $('btitle').textContent = `By race${sl}`;
+ $('bars').innerHTML = rows.map(d => rowHTML(d.r.label, {...d.res, mx}, m, d.r.c, st.race === d.r.k, `data-k="${d.r.k}"`)).join('');
+ $('bars').querySelectorAll('.row').forEach(r => {
+  const go = () => { const k = r.dataset.k; if (st.race === k) { st.race = 'all'; fixMeas(); render(); } else choose('race', k); };
+  r.onclick = go; r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+ const i = at(s, y), Q = A.quality, p = k => Q[k][i] != null ? pct(Q[k][i]) : '–';
+ $('bnote').textContent = `${unitTxt(m, 'residents of each race' + sl)} ${okR ? '' : 'Race is counted only as under 18 or 18 and over, and never by sex, so this shows both sexes and every age. '}`
+  + `Residents: White ${p('popshare_white')}, Black ${p('popshare_black')}, American Indian or Alaska Native ${p('popshare_aian')}, Asian or Pacific Islander ${p('popshare_api')} of single-race residents; Hispanic ${p('pop_hisp_share')} of all residents. Click a race to show it on the map.`;
+}
+// what the selected people were arrested for: offense groups, largest first, each opening to its offenses
+const CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function drawTree() {
+ const s = st.sel, y = st.year, yy = y - Y0, i = at(s, y), PS = PST[s], el = $('tree'), w = who(), pl = plain();
+ $('otitle').textContent = `What ${w} were arrested for`;
+ $('tkey').innerHTML = ''; $('onote').textContent = '';
+ const cov = A.quality.cov[i], bad = cov == null || cov < A.thresholds.cov ? 'Too little reported in this year.' : st.race !== 'all' ? raceOK(st, i) : null;
+ if (bad) { el.innerHTML = `<p class="note">${bad}</p>`; return; }
+ if (!PS) { el.innerHTML = '<p class="note">Loading…</p>'; return; }
+ const base = {race: 'all', sex: 'all', age: 'all'};
+ const rows = {}; PS.o.forEach((code, oi) => { const ix = oi * NY + yy, g = k => PS.c[k][ix], u = s === 'US' && PS.ue ? f => PS.ue[f][ix] : null;
+  rows[code] = {n: est(st, g, u).n || 0, e: est(base, g, null).n || 0}; });
+ const G = []; let cur = null;
+ for (const k of A.keys) { if (k.level === 'group') G.push(cur = {k: k.k, label: k.label, kids: []});
+  else if (k.level === 'offense' && cur && rows[k.k]) cur.kids.push({k: k.k, label: k.label, ...rows[k.k]}); }
+ for (const g of G) { g.n = d3.sum(g.kids, d => d.n); g.e = d3.sum(g.kids, d => d.e); g.kids.sort((a, b) => b.n - a.n); }
+ G.sort((a, b) => b.n - a.n);
+ const N = d3.sum(G, g => g.n), E = d3.sum(G, g => g.e);
+ if (!N) { el.innerHTML = `<p class="note">No arrests of ${esc(w)} counted.</p>`; return; }
+ const mx = d3.max(G, g => Math.max(g.n / N, pl ? 0 : g.e / E));
+ const c = st.race !== 'all' ? RACES.find(r => r.k === st.race).c : st.sex === 'f' ? '--sf' : st.sex === 'm' ? '--sm' : '--s1';
+ const pop = popOf(s, i, st);
+ const row = (d, kid) => { const sh = d.n / N, se = d.e / E, isOn = st.key === d.k;
+  return `<div class="trow${isOn ? ' on' : ''}" data-k="${esc(d.k)}">${kid || d.kids.length < 2 ? '<span></span>' :
+   `<button type="button" class="tx" aria-expanded="${!!st.open[d.k]}" aria-label="Offenses in ${esc(d.label)}" data-g="${esc(d.k)}">${CHEV}</button>`}
+   <button type="button" class="tn" data-k="${esc(d.k)}" aria-pressed="${isOn}">${esc(d.label)}</button>
+   <span class="tb"><i class="fill" style="width:${(sh / mx * 100).toFixed(1)}%;background:var(${c})"></i>${pl ? '' : `<i class="tick" style="left:${(se / mx * 100).toFixed(1)}%"></i>`}</span>
+   <span class="v">${pctS(sh)}</span><span class="v n">${fmt(d.n)}</span></div>`; };
+ el.innerHTML = G.filter(g => g.n > 0 || g.e > 0).map(g => row(g) + (g.kids.length > 1 ? `<div class="kids"${st.open[g.k] ? '' : ' hidden'}>${g.kids.map(d => row(d, true)).join('')}</div>` : '')).join('');
+ $('tkey').innerHTML = `<span><i class="sw" style="background:var(${c})"></i>Share of the arrests of ${esc(w)}</span>` + (pl ? '' : '<span><i class="tk"></i>Share for everyone</span>');
+ $('onote').textContent = `Open a group to see the offenses in it; click a name to show that offense on the map, and again to go back to all offenses. “All other offenses” is the FBI’s own catch-all. Runaways and suspicion are left out, as in All offenses.`;
+ const find = k => G.find(g => g.k === k) || G.flatMap(g => g.kids).find(d => d.k === k);
+ el.querySelectorAll('.tx').forEach(b => b.onclick = () => { const k = b.dataset.g; st.open[k] = !st.open[k]; drawTree(); el.querySelector(`.tx[data-g="${CSS.escape(k)}"]`).focus(); });
+ el.querySelectorAll('.tn').forEach(b => b.onclick = () => { const k = b.dataset.k; st.key = st.key === k ? 'ALL' : k;
+  const g = G.find(x => x.kids.some(d => d.k === st.key)); if (g) st.open[g.k] = true; render(); });
+ if (!coarse) el.querySelectorAll('.trow').forEach(r => { r.onmousemove = e => { const d = find(r.dataset.k); if (!d) return;
+  const rt = pop ? d.n / pop * 1e5 : null;
+  showTip(e, `<b>${esc(d.label)}, ${y}</b><br>${fmt(d.n)} arrests of ${esc(w)}: ${pctS(d.n / N)} of their arrests${pl ? '' : `<br>Everyone: ${pctS(d.e / E)} of arrests`}${rt != null && rt > 0 ? `<br>${inB(rt, d.k)} ${esc(w)} a year` : ''}`); };
+  r.onmouseleave = hideTip; });
 }
 
 // ---------- table
 let sortBy = 'v', sortDir = -1;
 function drawTable() {
- const races = RACES.slice(1), D = A.data[st.key];
+ const races = RACES.slice(1), D = A.data[st.key], gm = bm(), slice = st.sex === 'all' && RACE_AGES.includes(st.age) ? st.age : 'all';
  const rows = S.map(s => { const i = at(s, st.year), r = value(s, st.year);
   return {s, name: A.names[s], v: r.v, miss: r.miss, n: D.arrests[i], cov: A.quality.cov[i],
-   r: races.map(x => value(s, st.year, {...st, race: x.k, meas: 'rate'}).v)}; });
+   r: races.map(x => value(s, st.year, {...st, race: x.k, sex: 'all', age: slice, meas: gm}).v)}; });
  const us = rows.find(r => r.s === 'US'), rest = rows.filter(r => r.s !== 'US');
  rest.sort((a, b) => { const p = a[sortBy], q = b[sortBy]; if (p == null) return 1; if (q == null) return -1;
   return typeof p === 'string' ? p.localeCompare(q) * sortDir : (p - q) * sortDir; });
@@ -849,9 +1105,9 @@ function drawTable() {
   .map(h => `<th><button data-s="${h[0]}">${h[1]}${sortBy === h[0] ? (sortDir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('')
   + races.map(r => `<th>${r.short || r.label}</th>`).join('');
  const td = (v, f) => v == null ? '<td class="dim">–</td>' : `<td>${f(v)}</td>`;
- const tr = r => `<tr${r.s === 'US' ? ' class="us"' : ''}><td>${esc(r.name)}</td>${r.v != null ? `<td>${show(r.v)}</td>` : `<td class="dim">${r.miss}</td>`}${td(r.n, fmt)}${td(r.cov, pct)}${r.r.map(v => td(v, x => whole(x))).join('')}</tr>`;
+ const tr = r => `<tr${r.s === 'US' ? ' class="us"' : ''}><td>${esc(r.name)}</td>${r.v != null ? `<td>${show(r.v)}</td>` : `<td class="dim">${r.miss}</td>`}${td(r.n, fmt)}${td(r.cov, pct)}${r.r.map(v => td(v, x => brief(x, gm))).join('')}</tr>`;
  const t = $('table');
- t.innerHTML = `<caption class="note" style="text-align:left;caption-side:top;padding-bottom:8px">${esc(title())}. Group columns: arrests a year for every ${fmt(baseOf())} residents of that group.</caption><thead><tr>${head}</tr></thead><tbody>${tr(us)}${rest.map(tr).join('')}</tbody>`;
+ t.innerHTML = `<caption class="note" style="text-align:left;caption-side:top;padding-bottom:8px">${esc(title())}. Race columns${slice === 'all' ? '' : ' (' + ageOf(slice).t + ')'}: ${{rate: `arrests a year for every ${fmt(baseOf())} residents of that race`, count: 'arrests counted', share: 'share of arrests'}[gm]}.</caption><thead><tr>${head}</tr></thead><tbody>${tr(us)}${rest.map(tr).join('')}</tbody>`;
  t.querySelectorAll('th button').forEach(b => b.onclick = () => { const k = b.dataset.s; sortDir = sortBy === k ? -sortDir : (k === 'name' ? 1 : -1); sortBy = k; drawTable(); });
 }
 
@@ -870,18 +1126,23 @@ function tip(e, c) {
  const cv = vs[st.year - Y0];
  const spark = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>${cv != null ? `<circle cx="${xs(st.year - Y0)}" cy="${ys(cv)}" r="3.5" fill="${col('--accent')}"/>` : ''}</svg>`;
  let extra = '';
- if (st.view === '3d' && T && T.stack && T.U[c] && T.U[c].stack) extra = '<br>' + RACES.slice(1, 5).map((x, j) => `${x.short || x.label} ${pct(T.U[c].sht[j])}`).join(', ');
+ if (st.view === '3d' && T && T.split && T.U[c] && T.U[c].stack) extra = '<br>' + layDefs(T.split).map((x, j) => `${x.short || x.label} ${pct(T.U[c].sht[j])}${st.meas === 'count' && r.v != null ? ' (' + cmp(r.v * T.U[c].sht[j]) + ')' : ''}`).join(', ');
  showTip(e, `<b>${esc(A.names[c])}, ${st.year}</b><br>${r.v != null ? `<b>${show(r.v)}</b>` : r.miss}${extra}<br>${D.arrests[i] != null ? fmt(D.arrests[i]) : 0} arrests counted, ${cov != null ? pct(cov) : '0%'} of residents covered${spark}`);
 }
 
 // ---------- render
 function render(anim) {
+ need();
  const press = (el, k) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k)));
- press(raceEl, st.race); press(sexEl, st.race); press(ageEl, st.race); press($('view'), st.view); press($('cam'), st.cam); press($('lay'), st.lay); press($('speed'), st.speed);
- measEl.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.k === st.meas);
-  b.disabled = (b.dataset.k !== 'rate' && st.race === 'all') || (b.dataset.k === 'ratio' && (st.race === 'white' || st.race === 'hisp' || isP(st.race))); });
+ press(raceEl, st.race); press(sexEl, st.sex); press(ageEl, st.age); press($('view'), st.view); press($('cam'), st.cam); press($('speed'), st.speed);
+ for (const [el, dim] of [[raceEl, 'race'], [sexEl, 'sex'], [ageEl, 'age']])
+  el.querySelectorAll('button').forEach(b => b.setAttribute('aria-disabled', !combo({...st, [dim]: b.dataset.k})));
+ measEl.querySelectorAll('button').forEach(b => { const k = b.dataset.k; b.setAttribute('aria-pressed', k === st.meas);
+  if (k === 'rate') b.textContent = `How often (in ${fmt(baseOf())})`;
+  b.disabled = (k === 'share' && plain()) || (k === 'ratio' && !['black', 'aian', 'api'].includes(st.race)); });
  $('view').querySelector('[data-k="3d"]').disabled = !has3D;
- $('lay').querySelector('[data-k="race"]').disabled = !stackOK();
+ $('lay').querySelectorAll('button').forEach(b => { if (b.dataset.k !== 'value') b.disabled = !splitOK(b.dataset.k); });
+ press($('lay'), splitOK(st.lay) ? st.lay : 'value');
  $('spin').setAttribute('aria-pressed', st.spin); $('ghost').setAttribute('aria-pressed', st.ghost);
  const v3 = st.view === '3d';
  $('tools3d').hidden = !v3; $('stage').hidden = !v3; $('map').toggleAttribute('hidden', v3);
@@ -891,7 +1152,7 @@ function render(anim) {
  if (v3) { if (!T) init3D(); update3D(); $('wm').textContent = st.year; } else drawMap(anim);
  hbg.attr('fill', col('--panel')); hln.attr('stroke', col('--hatch'));
  $('mnote').textContent = mapNote();
- drawLegend(); drawTimeline(); drawSide(); if ($('tbl').open) drawTable();
+ drawLegend(); drawTimeline(); drawSide(); drawBreakdown(); if ($('tbl').open) drawTable();
 }
 
 // ---------- findings: claims, group profiles, offense table, forecast
@@ -1061,26 +1322,23 @@ if (M) {
 $('hint').textContent = coarse ? 'Swipe sideways to turn the map, pinch to zoom.' : 'Drag to turn the map. Use the buttons, or Ctrl and scroll, to zoom.';
 $('loading').remove();
 $('tbl').addEventListener('toggle', e => { if (e.target.open) drawTable(); });
-const ro = new ResizeObserver(() => { drawTrend(); drawTimeline(); }); ro.observe(document.querySelector('main'));
+const ro = new ResizeObserver(() => { drawTrend(); drawTimeline(); drawWaffle(); drawPyr(); }); ro.observe(document.querySelector('main')); ro.observe($('brk'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());
 new MutationObserver(() => render()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 render();
-// sex and age counts load after the first paint; until then their buttons stay off
-{
- const sc = document.createElement('script'); sc.src = 'people.js';
- sc.onload = () => {
-  const P = window.PPL_DATA, N = S.length * NY;
-  for (const k of Object.keys(P.n)) { const D = A.data[k]; if (!D) continue;
-   for (const g of P.groups) { const n = P.n[k][g], c = P.cpop[g], r = new Array(N), sh = new Array(N);
-    for (let i = 0; i < N; i++) { const x = n[i]; r[i] = x != null && c[i] ? x / c[i] * 1e5 : null; sh[i] = x != null && D.arrests[i] ? x / D.arrests[i] : null; }
-    D['rate_' + g] = r; D['share_' + g] = sh; } }
-  pplReady = true; window.PPL_DATA = null;
-  [sexEl, ageEl].forEach(el => el.querySelectorAll('button').forEach(b => b.disabled = false));
-  if (isP(st.race)) render();
- };
- sc.onerror = () => [sexEl, ageEl].forEach(el => el.title = 'Sex and age figures did not load. Reload the page to try again.');
- (window.requestIdleCallback || setTimeout)(() => document.body.appendChild(sc));
+// sex, age and per-state offense counts load after the first paint, then whenever the offense or state changes
+const slugOf = k => k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function load(id, src) {
+ if (asked[id]) return; asked[id] = 1;
+ const sc = document.createElement('script'); sc.src = src;
+ sc.onerror = () => { asked[id] = 0; const f = $('selnote'); f.hidden = false; f.textContent = 'Some sex, age and offense figures did not load. Check the connection and reload the page.'; };
+ document.body.appendChild(sc);
 }
+function need() { if (!go) return; load('pop', 'people/pop.js'); load('k:' + st.key, `people/${slugOf(st.key)}.js`); load('s:' + st.sel, `people/state/${st.sel}.js`); }
+window.PPL_POP = d => { POP = d; render(); };
+window.PPL_LOAD = (k, d) => { PPL[k] = d; if (POP && k === st.key) render(); };
+window.PPL_STATE = (c, d) => { PST[c] = d; if (c === st.sel) render(); };
+(window.requestIdleCallback || setTimeout)(() => { go = true; need(); });
 }
 </script>
 </body>
