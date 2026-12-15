@@ -1,0 +1,320 @@
+group,period,key,label,share
+white,now,260,All other offenses (except traffic),0.3451
+white,now,080,Simple assault,0.1278
+white,now,210,Driving under the influence,0.126
+white,now,18,Drug abuse violations,0.115
+white,now,060,Larceny-theft,0.0879
+white,now,040,Aggravated assault,0.0377
+white,now,240,Disorderly conduct,0.0361
+white,now,140,Vandalism,0.021
+white,now,150,"Weapons: carrying, possessing",0.0158
+white,now,220,Liquor law violations,0.0148
+white,now,050,Burglary,0.0146
+white,now,110,Fraud,0.0102
+white,now,130,"Stolen property: buying, receiving",0.0081
+white,now,070,Motor vehicle theft,0.008
+white,now,200,Offenses against the family and children,0.0063
+white,now,030,Robbery,0.0054
+white,now,100,Forgery and counterfeiting,0.004
+white,now,250,Vagrancy,0.0034
+white,now,170,"Sex offenses (except rape, prostitution)",0.003
+white,now,020,Rape,0.0026
+white,now,160,Prostitution and commercialized vice,0.0015
+white,now,090,Arson,0.0013
+white,now,230,Drunkenness,0.0012
+white,now,120,Embezzlement,0.0011
+white,now,011,Murder and nonnegligent manslaughter,0.0009
+white,now,280,Curfew and loitering (under 18),0.0009
+white,now,012,Manslaughter by negligence,0.0002
+white,now,19,Gambling,0.0002
+white,now,301,Human trafficking: commercial sex acts,0.0001
+white,now,302,Human trafficking: involuntary servitude,0.0
+white,then,260,All other offenses (except traffic),0.2595
+white,then,210,Driving under the influence,0.1231
+white,then,18,Drug abuse violations,0.1086
+white,then,080,Simple assault,0.0891
+white,then,060,Larceny-theft,0.0808
+white,then,220,Liquor law violations,0.0628
+white,then,230,Drunkenness,0.0522
+white,then,240,Disorderly conduct,0.0456
+white,then,040,Aggravated assault,0.0314
+white,then,110,Fraud,0.0243
+white,then,140,Vandalism,0.0216
+white,then,050,Burglary,0.0205
+white,then,280,Curfew and loitering (under 18),0.0105
+white,then,150,"Weapons: carrying, possessing",0.0105
+white,then,200,Offenses against the family and children,0.0094
+white,then,070,Motor vehicle theft,0.0088
+white,then,100,Forgery and counterfeiting,0.0081
+white,then,130,"Stolen property: buying, receiving",0.0075
+white,then,170,"Sex offenses (except rape, prostitution)",0.0072
+white,then,160,Prostitution and commercialized vice,0.0054
+white,then,030,Robbery,0.0053
+white,then,250,Vagrancy,0.002
+white,then,020,Rape,0.0018
+white,then,120,Embezzlement,0.0013
+white,then,090,Arson,0.0013
+white,then,011,Murder and nonnegligent manslaughter,0.0007
+white,then,19,Gambling,0.0006
+white,then,012,Manslaughter by negligence,0.0001
+black,now,260,All other offenses (except traffic),0.3128
+black,now,080,Simple assault,0.1531
+black,now,18,Drug abuse violations,0.1105
+black,now,060,Larceny-theft,0.1057
+black,now,040,Aggravated assault,0.0593
+black,now,210,Driving under the influence,0.0578
+black,now,150,"Weapons: carrying, possessing",0.0371
+black,now,240,Disorderly conduct,0.033
+black,now,140,Vandalism,0.0234
+black,now,030,Robbery,0.0169
+black,now,050,Burglary,0.0169
+black,now,110,Fraud,0.0137
+black,now,130,"Stolen property: buying, receiving",0.0126
+black,now,070,Motor vehicle theft,0.0114
+black,now,220,Liquor law violations,0.0069
+black,now,100,Forgery and counterfeiting,0.0062
+black,now,200,Offenses against the family and children,0.0054
+black,now,011,Murder and nonnegligent manslaughter,0.0027
+black,now,250,Vagrancy,0.0027
+black,now,020,Rape,0.0024
+black,now,160,Prostitution and commercialized vice,0.0024
+black,now,170,"Sex offenses (except rape, prostitution)",0.0023
+black,now,120,Embezzlement,0.0014
+black,now,280,Curfew and loitering (under 18),0.0011
+black,now,090,Arson,0.001
+black,now,230,Drunkenness,0.0006
+black,now,19,Gambling,0.0003
+black,now,012,Manslaughter by negligence,0.0002
+black,now,301,Human trafficking: commercial sex acts,0.0002
+black,now,302,Human trafficking: involuntary servitude,0.0
+black,then,260,All other offenses (except traffic),0.3078
+black,then,18,Drug abuse violations,0.1436
+black,then,080,Simple assault,0.1031
+black,then,060,Larceny-theft,0.0876
+black,then,240,Disorderly conduct,0.0557
+black,then,040,Aggravated assault,0.0414
+black,then,210,Driving under the influence,0.0321
+black,then,220,Liquor law violations,0.0316
+black,then,110,Fraud,0.0283
+black,then,050,Burglary,0.0201
+black,then,230,Drunkenness,0.0199
+black,then,030,Robbery,0.0162
+black,then,150,"Weapons: carrying, possessing",0.0159
+black,then,140,Vandalism,0.0154
+black,then,070,Motor vehicle theft,0.0144
+black,then,130,"Stolen property: buying, receiving",0.0126
+black,then,200,Offenses against the family and children,0.0097
+black,then,280,Curfew and loitering (under 18),0.0091
+black,then,100,Forgery and counterfeiting,0.0088
+black,then,160,Prostitution and commercialized vice,0.0088
+black,then,170,"Sex offenses (except rape, prostitution)",0.0057
+black,then,250,Vagrancy,0.0033
+black,then,020,Rape,0.0025
+black,then,19,Gambling,0.0022
+black,then,011,Murder and nonnegligent manslaughter,0.0019
+black,then,120,Embezzlement,0.0016
+black,then,090,Arson,0.0009
+black,then,012,Manslaughter by negligence,0.0001
+ai,now,260,All other offenses (except traffic),0.3825
+ai,now,080,Simple assault,0.1237
+ai,now,210,Driving under the influence,0.0959
+ai,now,18,Drug abuse violations,0.0855
+ai,now,060,Larceny-theft,0.0739
+ai,now,240,Disorderly conduct,0.0646
+ai,now,220,Liquor law violations,0.0365
+ai,now,040,Aggravated assault,0.036
+ai,now,140,Vandalism,0.0204
+ai,now,250,Vagrancy,0.0148
+ai,now,200,Offenses against the family and children,0.0114
+ai,now,050,Burglary,0.0108
+ai,now,150,"Weapons: carrying, possessing",0.0099
+ai,now,110,Fraud,0.0074
+ai,now,070,Motor vehicle theft,0.0066
+ai,now,130,"Stolen property: buying, receiving",0.0058
+ai,now,030,Robbery,0.0041
+ai,now,170,"Sex offenses (except rape, prostitution)",0.0018
+ai,now,020,Rape,0.0016
+ai,now,100,Forgery and counterfeiting,0.0015
+ai,now,280,Curfew and loitering (under 18),0.0012
+ai,now,090,Arson,0.001
+ai,now,011,Murder and nonnegligent manslaughter,0.0009
+ai,now,120,Embezzlement,0.0008
+ai,now,160,Prostitution and commercialized vice,0.0004
+ai,now,230,Drunkenness,0.0004
+ai,now,19,Gambling,0.0002
+ai,now,012,Manslaughter by negligence,0.0002
+ai,now,301,Human trafficking: commercial sex acts,0.0
+ai,now,302,Human trafficking: involuntary servitude,0.0
+ai,then,260,All other offenses (except traffic),0.2742
+ai,then,210,Driving under the influence,0.1121
+ai,then,220,Liquor law violations,0.102
+ai,then,080,Simple assault,0.092
+ai,then,060,Larceny-theft,0.085
+ai,then,230,Drunkenness,0.0837
+ai,then,240,Disorderly conduct,0.0553
+ai,then,18,Drug abuse violations,0.0542
+ai,then,040,Aggravated assault,0.0303
+ai,then,140,Vandalism,0.0208
+ai,then,050,Burglary,0.0154
+ai,then,110,Fraud,0.0117
+ai,then,280,Curfew and loitering (under 18),0.0096
+ai,then,070,Motor vehicle theft,0.0086
+ai,then,200,Offenses against the family and children,0.008
+ai,then,150,"Weapons: carrying, possessing",0.0068
+ai,then,130,"Stolen property: buying, receiving",0.0055
+ai,then,170,"Sex offenses (except rape, prostitution)",0.0052
+ai,then,250,Vagrancy,0.0041
+ai,then,100,Forgery and counterfeiting,0.0039
+ai,then,030,Robbery,0.0038
+ai,then,160,Prostitution and commercialized vice,0.0035
+ai,then,020,Rape,0.0015
+ai,then,090,Arson,0.0009
+ai,then,011,Murder and nonnegligent manslaughter,0.0009
+ai,then,120,Embezzlement,0.0006
+ai,then,19,Gambling,0.0002
+ai,then,012,Manslaughter by negligence,0.0001
+an,now,260,All other offenses (except traffic),0.2761
+an,now,080,Simple assault,0.248
+an,now,210,Driving under the influence,0.0977
+an,now,040,Aggravated assault,0.0905
+an,now,060,Larceny-theft,0.0604
+an,now,240,Disorderly conduct,0.053
+an,now,140,Vandalism,0.0504
+an,now,18,Drug abuse violations,0.0214
+an,now,050,Burglary,0.0196
+an,now,170,"Sex offenses (except rape, prostitution)",0.0164
+an,now,200,Offenses against the family and children,0.0109
+an,now,030,Robbery,0.0106
+an,now,070,Motor vehicle theft,0.0094
+an,now,220,Liquor law violations,0.0077
+an,now,150,"Weapons: carrying, possessing",0.0074
+an,now,020,Rape,0.0066
+an,now,110,Fraud,0.0037
+an,now,250,Vagrancy,0.0032
+an,now,090,Arson,0.0016
+an,now,130,"Stolen property: buying, receiving",0.0016
+an,now,100,Forgery and counterfeiting,0.0015
+an,now,011,Murder and nonnegligent manslaughter,0.0013
+an,now,120,Embezzlement,0.0003
+an,now,012,Manslaughter by negligence,0.0002
+an,now,280,Curfew and loitering (under 18),0.0002
+an,now,230,Drunkenness,0.0001
+an,now,160,Prostitution and commercialized vice,0.0
+an,now,19,Gambling,0.0
+an,now,301,Human trafficking: commercial sex acts,0.0
+an,then,260,All other offenses (except traffic),0.3664
+an,then,080,Simple assault,0.1819
+an,then,210,Driving under the influence,0.1119
+an,then,060,Larceny-theft,0.0643
+an,then,220,Liquor law violations,0.0485
+an,then,240,Disorderly conduct,0.0415
+an,then,040,Aggravated assault,0.0361
+an,then,18,Drug abuse violations,0.0337
+an,then,140,Vandalism,0.0251
+an,then,200,Offenses against the family and children,0.019
+an,then,050,Burglary,0.0185
+an,then,070,Motor vehicle theft,0.0127
+an,then,170,"Sex offenses (except rape, prostitution)",0.0101
+an,then,150,"Weapons: carrying, possessing",0.009
+an,then,020,Rape,0.0051
+an,then,230,Drunkenness,0.0049
+an,then,030,Robbery,0.003
+an,then,110,Fraud,0.0015
+an,then,280,Curfew and loitering (under 18),0.0014
+an,then,100,Forgery and counterfeiting,0.0014
+an,then,090,Arson,0.001
+an,then,160,Prostitution and commercialized vice,0.001
+an,then,011,Murder and nonnegligent manslaughter,0.0008
+an,then,130,"Stolen property: buying, receiving",0.0004
+an,then,120,Embezzlement,0.0003
+an,then,250,Vagrancy,0.0002
+an,then,012,Manslaughter by negligence,0.0001
+an,then,19,Gambling,0.0
+api,now,260,All other offenses (except traffic),0.3074
+api,now,080,Simple assault,0.1605
+api,now,210,Driving under the influence,0.1322
+api,now,060,Larceny-theft,0.0919
+api,now,18,Drug abuse violations,0.0758
+api,now,040,Aggravated assault,0.0525
+api,now,240,Disorderly conduct,0.0299
+api,now,140,Vandalism,0.0224
+api,now,150,"Weapons: carrying, possessing",0.017
+api,now,220,Liquor law violations,0.0137
+api,now,050,Burglary,0.0122
+api,now,110,Fraud,0.0113
+api,now,130,"Stolen property: buying, receiving",0.01
+api,now,160,Prostitution and commercialized vice,0.0095
+api,now,030,Robbery,0.0088
+api,now,070,Motor vehicle theft,0.0082
+api,now,100,Forgery and counterfeiting,0.0077
+api,now,250,Vagrancy,0.007
+api,now,170,"Sex offenses (except rape, prostitution)",0.005
+api,now,200,Offenses against the family and children,0.0039
+api,now,020,Rape,0.0035
+api,now,19,Gambling,0.0031
+api,now,090,Arson,0.0015
+api,now,120,Embezzlement,0.0013
+api,now,280,Curfew and loitering (under 18),0.0011
+api,now,011,Murder and nonnegligent manslaughter,0.0011
+api,now,230,Drunkenness,0.0007
+api,now,301,Human trafficking: commercial sex acts,0.0006
+api,now,012,Manslaughter by negligence,0.0003
+api,now,302,Human trafficking: involuntary servitude,0.0001
+api,then,260,All other offenses (except traffic),0.311
+api,then,060,Larceny-theft,0.1214
+api,then,080,Simple assault,0.0964
+api,then,210,Driving under the influence,0.0813
+api,then,18,Drug abuse violations,0.0779
+api,then,040,Aggravated assault,0.0409
+api,then,220,Liquor law violations,0.0344
+api,then,240,Disorderly conduct,0.0303
+api,then,050,Burglary,0.0214
+api,then,140,Vandalism,0.0201
+api,then,110,Fraud,0.0198
+api,then,230,Drunkenness,0.019
+api,then,070,Motor vehicle theft,0.0182
+api,then,280,Curfew and loitering (under 18),0.0153
+api,then,200,Offenses against the family and children,0.0137
+api,then,160,Prostitution and commercialized vice,0.0136
+api,then,100,Forgery and counterfeiting,0.0131
+api,then,150,"Weapons: carrying, possessing",0.0127
+api,then,030,Robbery,0.0098
+api,then,130,"Stolen property: buying, receiving",0.0091
+api,then,170,"Sex offenses (except rape, prostitution)",0.0089
+api,then,19,Gambling,0.0036
+api,then,020,Rape,0.0023
+api,then,120,Embezzlement,0.0021
+api,then,011,Murder and nonnegligent manslaughter,0.0013
+api,then,250,Vagrancy,0.0011
+api,then,090,Arson,0.001
+api,then,012,Manslaughter by negligence,0.0002
+hisp,now,260,All other offenses (except traffic),0.2908
+hisp,now,080,Simple assault,0.1453
+hisp,now,210,Driving under the influence,0.1404
+hisp,now,18,Drug abuse violations,0.1102
+hisp,now,060,Larceny-theft,0.0828
+hisp,now,040,Aggravated assault,0.0531
+hisp,now,240,Disorderly conduct,0.0323
+hisp,now,150,"Weapons: carrying, possessing",0.025
+hisp,now,140,Vandalism,0.0222
+hisp,now,050,Burglary,0.0144
+hisp,now,030,Robbery,0.0117
+hisp,now,070,Motor vehicle theft,0.0112
+hisp,now,220,Liquor law violations,0.0112
+hisp,now,130,"Stolen property: buying, receiving",0.0098
+hisp,now,110,Fraud,0.0091
+hisp,now,100,Forgery and counterfeiting,0.0067
+hisp,now,200,Offenses against the family and children,0.0045
+hisp,now,250,Vagrancy,0.0038
+hisp,now,170,"Sex offenses (except rape, prostitution)",0.0035
+hisp,now,020,Rape,0.0032
+hisp,now,160,Prostitution and commercialized vice,0.0025
+hisp,now,011,Murder and nonnegligent manslaughter,0.0014
+hisp,now,230,Drunkenness,0.0014
+hisp,now,090,Arson,0.0012
+hisp,now,120,Embezzlement,0.0008
+hisp,now,280,Curfew and loitering (under 18),0.0006
+hisp,now,19,Gambling,0.0004
+hisp,now,012,Manslaughter by negligence,0.0002
+hisp,now,301,Human trafficking: commercial sex acts,0.0001
+hisp,now,302,Human trafficking: involuntary servitude,0.0

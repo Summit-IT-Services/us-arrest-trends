@@ -1,0 +1,689 @@
+{
+ "best": "same as last year",
+ "overall": {
+  "same as last year": 0.2112,
+  "recent trend": 0.2507,
+  "damped trend (ETS)": 0.2451
+ },
+ "claims": [
+  {
+   "id": "black_all",
+   "claim": "Black Americans are arrested at higher rates than white Americans for every kind of offense.",
+   "n_above": 27,
+   "n": 27,
+   "below": [],
+   "top": [
+    {
+     "label": "Robbery",
+     "ratio_black": 8.05,
+     "rate_black": 86.2,
+     "rate_white": 10.7
+    },
+    {
+     "label": "Murder and nonnegligent manslaughter",
+     "ratio_black": 7.8,
+     "rate_black": 14.0,
+     "rate_white": 1.8
+    },
+    {
+     "label": "Weapons: carrying, possessing",
+     "ratio_black": 5.99,
+     "rate_black": 189.3,
+     "rate_white": 31.6
+    },
+    {
+     "label": "Aggravated assault",
+     "ratio_black": 4.01,
+     "rate_black": 302.1,
+     "rate_white": 75.4
+    },
+    {
+     "label": "Forgery and counterfeiting",
+     "ratio_black": 3.99,
+     "rate_black": 31.6,
+     "rate_white": 7.9
+    }
+   ]
+  },
+  {
+   "id": "drugs_gap",
+   "claim": "The Black\u2013white arrest gap is mostly a drug-war effect.",
+   "ratios_now": {
+    "ALL": 2.55,
+    "DUI and alcohol": 1.17,
+    "Drug offenses": 2.45,
+    "Family offenses": 2.19,
+    "Fraud and financial": 3.71,
+    "Other offenses": 2.31,
+    "Property crime": 3.08,
+    "Public order": 2.32,
+    "Sex offenses": 2.67,
+    "Simple assault": 3.05,
+    "Vandalism": 2.84,
+    "Violent crime": 4.45,
+    "Weapons": 5.99
+   },
+   "ratios_then": {
+    "ALL": 2.92,
+    "DUI and alcohol": 1.02,
+    "Drug offenses": 3.85,
+    "Family offenses": 3.01,
+    "Fraud and financial": 3.63,
+    "Other offenses": 3.47,
+    "Property crime": 3.22,
+    "Public order": 3.15,
+    "Sex offenses": 3.34,
+    "Simple assault": 3.37,
+    "Vandalism": 2.08,
+    "Violent crime": 4.6,
+    "Weapons": 4.42
+   }
+  },
+  {
+   "id": "marijuana",
+   "claim": "Black people are about 3.6 to 3.7 times as likely as white people to be arrested for marijuana possession (ACLU, 2010 and 2018).",
+   "ratio": {
+    "2000": 2.81,
+    "2001": 2.73,
+    "2002": 2.33,
+    "2003": 2.36,
+    "2004": 2.58,
+    "2005": 2.95,
+    "2006": 3.03,
+    "2007": 2.99,
+    "2008": 3.07,
+    "2009": 3.13,
+    "2010": 3.05,
+    "2011": 3.26,
+    "2012": 3.42,
+    "2013": 2.96,
+    "2014": 3.43,
+    "2015": 3.14,
+    "2016": 3.18,
+    "2017": 3.33,
+    "2018": 3.58,
+    "2019": 3.67,
+    "2020": 3.92,
+    "2021": 4.24,
+    "2022": 4.41,
+    "2023": 4.22,
+    "2024": 4.44,
+    "2025": 4.89
+   },
+   "rate_b": {
+    "2000": 599.1,
+    "2001": 547.6,
+    "2002": 431.0,
+    "2003": 454.3,
+    "2004": 511.2,
+    "2005": 570.3,
+    "2006": 604.7,
+    "2007": 621.4,
+    "2008": 621.1,
+    "2009": 623.7,
+    "2010": 596.3,
+    "2011": 548.3,
+    "2012": 563.7,
+    "2013": 529.3,
+    "2014": 538.1,
+    "2015": 452.9,
+    "2016": 467.6,
+    "2017": 485.0,
+    "2018": 540.6,
+    "2019": 395.2,
+    "2020": 272.9,
+    "2021": 282.8,
+    "2022": 237.1,
+    "2023": 208.0,
+    "2024": 196.3,
+    "2025": 211.0
+   },
+   "rate_w": {
+    "2000": 213.2,
+    "2001": 200.5,
+    "2002": 184.7,
+    "2003": 192.7,
+    "2004": 198.0,
+    "2005": 193.6,
+    "2006": 199.8,
+    "2007": 208.0,
+    "2008": 202.6,
+    "2009": 199.5,
+    "2010": 195.7,
+    "2011": 168.2,
+    "2012": 164.9,
+    "2013": 179.1,
+    "2014": 156.8,
+    "2015": 144.3,
+    "2016": 147.1,
+    "2017": 145.8,
+    "2018": 151.2,
+    "2019": 107.6,
+    "2020": 69.5,
+    "2021": 66.7,
+    "2022": 53.8,
+    "2023": 49.3,
+    "2024": 44.2,
+    "2025": 43.2
+   }
+  },
+  {
+   "id": "legalization",
+   "claim": "Legalizing marijuana closed the racial gap in marijuana arrests.",
+   "states": 20,
+   "median_chg_black": -0.8166,
+   "median_chg_white": -0.7656,
+   "median_ratio_pre": 3.5987,
+   "median_ratio_post": 2.873,
+   "ctrl_ratio_pre": 3.3752,
+   "ctrl_ratio_post": 3.7832,
+   "twfe": {
+    "lrate": {
+     "coef": -2.1207,
+     "lo": -2.5412,
+     "hi": -1.7002,
+     "p": 0.0,
+     "n": 1126,
+     "states": 51
+    },
+    "lratio": {
+     "coef": -0.2851,
+     "lo": -0.4403,
+     "hi": -0.1299,
+     "p": 0.0003,
+     "n": 1126,
+     "states": 51
+    }
+   }
+  },
+  {
+   "id": "gap_trend",
+   "claim": "The Black\u2013white arrest gap has been shrinking.",
+   "ratio": {
+    "2000": 3.031,
+    "2001": 3.012,
+    "2002": 2.701,
+    "2003": 2.648,
+    "2004": 2.6,
+    "2005": 2.723,
+    "2006": 2.734,
+    "2007": 2.663,
+    "2008": 2.681,
+    "2009": 2.647,
+    "2010": 2.584,
+    "2011": 2.604,
+    "2012": 2.595,
+    "2013": 2.465,
+    "2014": 2.526,
+    "2015": 2.332,
+    "2016": 2.354,
+    "2017": 2.313,
+    "2018": 2.404,
+    "2019": 2.284,
+    "2020": 2.224,
+    "2021": 2.311,
+    "2022": 2.324,
+    "2023": 2.472,
+    "2024": 2.546,
+    "2025": 2.637
+   },
+   "slope_2000_2019": -0.0311,
+   "p_2000_2019": 0.0
+  },
+  {
+   "id": "discretion",
+   "claim": "Racial gaps are widest for offenses where police use the most discretion (drugs, disorderly conduct, vagrancy), not for serious crimes victims report.",
+   "serious_now": 4.0384,
+   "discretion_now": 2.6251,
+   "serious_then": 4.0998,
+   "discretion_then": 2.834,
+   "serious": [
+    {
+     "label": "Murder and nonnegligent manslaughter",
+     "ratio": 7.8
+    },
+    {
+     "label": "Rape",
+     "ratio": 2.37
+    },
+    {
+     "label": "Robbery",
+     "ratio": 8.05
+    },
+    {
+     "label": "Aggravated assault",
+     "ratio": 4.01
+    },
+    {
+     "label": "Burglary",
+     "ratio": 2.94
+    },
+    {
+     "label": "Motor vehicle theft",
+     "ratio": 3.62
+    }
+   ],
+   "discretionary": [
+    {
+     "label": "Drug abuse violations",
+     "ratio": 2.45
+    },
+    {
+     "label": "Disorderly conduct",
+     "ratio": 2.33
+    },
+    {
+     "label": "Vagrancy",
+     "ratio": 2.06
+    },
+    {
+     "label": "Drunkenness",
+     "ratio": 1.45
+    },
+    {
+     "label": "Liquor law violations",
+     "ratio": 1.18
+    },
+    {
+     "label": "Gambling",
+     "ratio": 3.63
+    },
+    {
+     "label": "Curfew and loitering (under 18)",
+     "ratio": 3.29
+    },
+    {
+     "label": "Prostitution and commercialized vice",
+     "ratio": 3.87
+    },
+    {
+     "label": "Weapons: carrying, possessing",
+     "ratio": 5.99
+    }
+   ]
+  },
+  {
+   "id": "threat",
+   "claim": "States with larger Black populations arrest Black residents at a higher rate compared with white residents (the 'racial threat' idea).",
+   "spearman": {
+    "2005": {
+     "rho": -0.5173,
+     "p": 0.0029,
+     "n": 31
+    },
+    "2015": {
+     "rho": -0.4749,
+     "p": 0.0052,
+     "n": 33
+    },
+    "2025": {
+     "rho": -0.3553,
+     "p": 0.0265,
+     "n": 39
+    }
+   },
+   "lowest": [
+    {
+     "state_name": "California",
+     "ratio_black_to_white": 1.9831,
+     "popshare_black": 0.072
+    },
+    {
+     "state_name": "Alabama",
+     "ratio_black_to_white": 2.1713,
+     "popshare_black": 0.271
+    },
+    {
+     "state_name": "Mississippi",
+     "ratio_black_to_white": 2.2071,
+     "popshare_black": 0.3802
+    }
+   ],
+   "highest": [
+    {
+     "state_name": "Nebraska",
+     "ratio_black_to_white": 4.9678,
+     "popshare_black": 0.0611
+    },
+    {
+     "state_name": "Iowa",
+     "ratio_black_to_white": 6.0984,
+     "popshare_black": 0.0509
+    },
+    {
+     "state_name": "District of Columbia",
+     "ratio_black_to_white": 7.8235,
+     "popshare_black": 0.4427
+    }
+   ]
+  },
+  {
+   "id": "native_alcohol",
+   "claim": "Alcohol drives the high arrest rates of American Indians and Alaska Natives.",
+   "alc_share": {
+    "white": 0.142,
+    "black": 0.0653,
+    "ai": 0.1328,
+    "an": 0.1055,
+    "api": 0.1466,
+    "hisp": 0.153
+   },
+   "ratios": {
+    "Driving under the influence": {
+     "ai": 2.56,
+     "an": 1.79
+    },
+    "Liquor law violations": {
+     "ai": 8.27,
+     "an": 6.56
+    },
+    "Drunkenness": {
+     "ai": 0.77,
+     "an": null
+    },
+    "Murder and nonnegligent manslaughter": {
+     "ai": 3.51,
+     "an": 3.86
+    },
+    "Aggravated assault": {
+     "ai": 3.21,
+     "an": 5.13
+    },
+    "Simple assault": {
+     "ai": 3.25,
+     "an": 6.33
+    },
+    "All offenses": {
+     "ai": 3.36,
+     "an": 3.54
+    }
+   },
+   "rates_all": {
+    "ai": 6719.5,
+    "an": 7725.2,
+    "white_ai_area": 1998.3598,
+    "white_an_area": 2179.2608
+   }
+  },
+  {
+   "id": "api_lowest",
+   "claim": "Asian and Pacific Islander Americans have the lowest arrest rates.",
+   "n_lowest": 24,
+   "n": 27,
+   "not_lowest": [
+    {
+     "label": "Drunkenness",
+     "lowest": "an",
+     "rate_api": 2.4,
+     "rate_white": 18.6
+    },
+    {
+     "label": "Prostitution and commercialized vice",
+     "lowest": "an",
+     "rate_api": 6.0,
+     "rate_white": 3.1
+    },
+    {
+     "label": "Gambling",
+     "lowest": "white",
+     "rate_api": 2.1,
+     "rate_white": 0.4
+    }
+   ],
+   "ratio_all": 0.31
+  },
+  {
+   "id": "hispanic",
+   "claim": "Hispanic people are arrested at higher rates than non-Hispanic people.",
+   "rates": {
+    "ALL": {
+     "hisp": 2243.3216,
+     "nonhisp": 2210.6974
+    },
+    "DUI and alcohol": {
+     "hisp": 343.1736,
+     "nonhisp": 219.17
+    },
+    "Drug offenses": {
+     "hisp": 247.0787,
+     "nonhisp": 256.7275
+    },
+    "Family offenses": {
+     "hisp": 10.0842,
+     "nonhisp": 13.7094
+    },
+    "Fraud and financial": {
+     "hisp": 59.5079,
+     "nonhisp": 59.2661
+    },
+    "Other offenses": {
+     "hisp": 653.394,
+     "nonhisp": 779.8595
+    },
+    "Property crime": {
+     "hisp": 245.78,
+     "nonhisp": 265.7977
+    },
+    "Public order": {
+     "hisp": 82.9056,
+     "nonhisp": 83.1859
+    },
+    "Sex offenses": {
+     "hisp": 13.7254,
+     "nonhisp": 10.2311
+    },
+    "Simple assault": {
+     "hisp": 325.851,
+     "nonhisp": 302.3761
+    },
+    "Vandalism": {
+     "hisp": 49.7691,
+     "nonhisp": 48.7512
+    },
+    "Violent crime": {
+     "hisp": 155.7651,
+     "nonhisp": 124.4029
+    },
+    "Weapons": {
+     "hisp": 55.9466,
+     "nonhisp": 47.9759
+    }
+   },
+   "hisp_cover": 0.8742
+  },
+  {
+   "id": "juvenile",
+   "claim": "The Black\u2013white gap is larger among young people than among adults.",
+   "by_year": {
+    "2000": {
+     "juvenile": 1.911,
+     "adult": 3.187
+    },
+    "2001": {
+     "juvenile": 1.989,
+     "adult": 3.173
+    },
+    "2002": {
+     "juvenile": 1.997,
+     "adult": 2.914
+    },
+    "2003": {
+     "juvenile": 2.084,
+     "adult": 2.821
+    },
+    "2004": {
+     "juvenile": 2.147,
+     "adult": 2.707
+    },
+    "2005": {
+     "juvenile": 2.419,
+     "adult": 2.789
+    },
+    "2006": {
+     "juvenile": 2.442,
+     "adult": 2.787
+    },
+    "2007": {
+     "juvenile": 2.411,
+     "adult": 2.766
+    },
+    "2008": {
+     "juvenile": 2.46,
+     "adult": 2.798
+    },
+    "2009": {
+     "juvenile": 2.516,
+     "adult": 2.765
+    },
+    "2010": {
+     "juvenile": 2.429,
+     "adult": 2.689
+    },
+    "2011": {
+     "juvenile": 2.483,
+     "adult": 2.71
+    },
+    "2012": {
+     "juvenile": 2.582,
+     "adult": 2.685
+    },
+    "2013": {
+     "juvenile": 2.685,
+     "adult": 2.555
+    },
+    "2014": {
+     "juvenile": 2.84,
+     "adult": 2.599
+    },
+    "2015": {
+     "juvenile": 2.817,
+     "adult": 2.441
+    },
+    "2016": {
+     "juvenile": 2.775,
+     "adult": 2.422
+    },
+    "2017": {
+     "juvenile": 2.582,
+     "adult": 2.384
+    },
+    "2018": {
+     "juvenile": 2.816,
+     "adult": 2.447
+    },
+    "2019": {
+     "juvenile": 2.572,
+     "adult": 2.352
+    },
+    "2020": {
+     "juvenile": 2.471,
+     "adult": 2.289
+    },
+    "2021": {
+     "juvenile": 2.592,
+     "adult": 2.42
+    },
+    "2022": {
+     "juvenile": 2.696,
+     "adult": 2.397
+    },
+    "2023": {
+     "juvenile": 2.834,
+     "adult": 2.482
+    },
+    "2024": {
+     "juvenile": 2.875,
+     "adult": 2.602
+    },
+    "2025": {
+     "juvenile": 2.942,
+     "adult": 2.704
+    }
+   }
+  },
+  {
+   "id": "trend",
+   "claim": "Arrests in America are rising.",
+   "rate": {
+    "2000": 5175.9836,
+    "2010": 4236.0155,
+    "2019": 2723.8536,
+    "2020": 2094.8954,
+    "2025": 2195.7491
+   },
+   "violent": {
+    "2000": 237.466,
+    "2019": 138.9167,
+    "2020": 132.3993,
+    "2025": 122.8555
+   }
+  },
+  {
+   "id": "native_states",
+   "claim": "American Indian arrest rates are close to the white rate everywhere.",
+   "ai_nonhisp_rate": 6843.9194,
+   "ai_nonhisp_ratio": 3.4248,
+   "top": [
+    {
+     "state_name": "South Dakota",
+     "ratio": 13.0675,
+     "rate_aian": 38170.5582
+    },
+    {
+     "state_name": "North Dakota",
+     "ratio": 6.9079,
+     "rate_aian": 21221.1912
+    },
+    {
+     "state_name": "Montana",
+     "ratio": 6.7689,
+     "rate_aian": 13077.4555
+    },
+    {
+     "state_name": "Nebraska",
+     "ratio": 6.5357,
+     "rate_aian": 16586.8875
+    },
+    {
+     "state_name": "Wyoming",
+     "ratio": 5.4559,
+     "rate_aian": 17650.1936
+    },
+    {
+     "state_name": "Wisconsin",
+     "ratio": 4.9643,
+     "rate_aian": 13483.3941
+    }
+   ],
+   "bottom": [
+    {
+     "state_name": "Louisiana",
+     "ratio": 0.5403,
+     "rate_aian": 926.8027
+    },
+    {
+     "state_name": "Virginia",
+     "ratio": 0.4617,
+     "rate_aian": 950.573
+    },
+    {
+     "state_name": "Missouri",
+     "ratio": 0.4267,
+     "rate_aian": 818.9491
+    },
+    {
+     "state_name": "Alabama",
+     "ratio": 0.3979,
+     "rate_aian": 979.8329
+    },
+    {
+     "state_name": "Arkansas",
+     "ratio": 0.3883,
+     "rate_aian": 1175.2254
+    }
+   ],
+   "n": 39,
+   "n_above2": 15
+  }
+ ]
+}

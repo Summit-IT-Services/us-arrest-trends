@@ -1,0 +1,200 @@
+{
+ "rows": 60705,
+ "series": 738,
+ "origins": [
+  2010,
+  2024
+ ],
+ "national_mape": {
+  "boosted, recent years weighted": 0.1907,
+  "pooled boosted trees": 0.1923,
+  "blend: half same-as-last-year, half boosted": 0.1927,
+  "same as last year": 0.2016,
+  "pooled linear": 0.2017,
+  "recent trend": 0.225,
+  "damped trend (ETS)": 0.2375
+ },
+ "state_mape": {
+  "pooled linear": 0.2349,
+  "boosted, recent years weighted": 0.2369,
+  "pooled boosted trees": 0.238,
+  "blend: half same-as-last-year, half boosted": 0.2411,
+  "same as last year": 0.2517,
+  "recent trend": 0.3065
+ },
+ "chosen": "blend: half same-as-last-year, half boosted",
+ "by_group": {
+  "ai": {
+   "same as last year": 0.1635,
+   "recent trend": 0.2543,
+   "damped trend (ETS)": 0.2076,
+   "pooled linear": 0.1555,
+   "pooled boosted trees": 0.1609,
+   "boosted, recent years weighted": 0.1734,
+   "blend: half same-as-last-year, half boosted": 0.1597
+  },
+  "an": {
+   "same as last year": 0.2778,
+   "recent trend": 0.3641,
+   "damped trend (ETS)": 0.3671,
+   "pooled linear": 0.3532,
+   "pooled boosted trees": 0.286,
+   "boosted, recent years weighted": 0.274,
+   "blend: half same-as-last-year, half boosted": 0.2795
+  },
+  "api": {
+   "same as last year": 0.1901,
+   "recent trend": 0.1989,
+   "damped trend (ETS)": 0.2218,
+   "pooled linear": 0.1776,
+   "pooled boosted trees": 0.1903,
+   "boosted, recent years weighted": 0.1849,
+   "blend: half same-as-last-year, half boosted": 0.1859
+  },
+  "black": {
+   "same as last year": 0.2021,
+   "recent trend": 0.1539,
+   "damped trend (ETS)": 0.2053,
+   "pooled linear": 0.1735,
+   "pooled boosted trees": 0.1629,
+   "boosted, recent years weighted": 0.1611,
+   "blend: half same-as-last-year, half boosted": 0.1757
+  },
+  "targets 2020-2021": {
+   "same as last year": 0.3635,
+   "recent trend": 0.3419,
+   "damped trend (ETS)": 0.399,
+   "pooled linear": 0.3307,
+   "pooled boosted trees": 0.3223,
+   "boosted, recent years weighted": 0.3065,
+   "blend: half same-as-last-year, half boosted": 0.34
+  },
+  "targets 2022-2025": {
+   "same as last year": 0.1887,
+   "recent trend": 0.2401,
+   "damped trend (ETS)": 0.2507,
+   "pooled linear": 0.1935,
+   "pooled boosted trees": 0.1959,
+   "boosted, recent years weighted": 0.2007,
+   "blend: half same-as-last-year, half boosted": 0.1852
+  },
+  "targets before 2020": {
+   "same as last year": 0.1627,
+   "recent trend": 0.183,
+   "damped trend (ETS)": 0.1838,
+   "pooled linear": 0.1696,
+   "pooled boosted trees": 0.1531,
+   "boosted, recent years weighted": 0.1518,
+   "blend: half same-as-last-year, half boosted": 0.1548
+  },
+  "white": {
+   "same as last year": 0.1746,
+   "recent trend": 0.1538,
+   "damped trend (ETS)": 0.1858,
+   "pooled linear": 0.1489,
+   "pooled boosted trees": 0.1613,
+   "boosted, recent years weighted": 0.1598,
+   "blend: half same-as-last-year, half boosted": 0.1625
+  }
+ },
+ "bias": {
+  "2011-2019": {
+   "same as last year": 0.0702,
+   "recent trend": 0.064,
+   "damped trend (ETS)": 0.0731,
+   "pooled linear": 0.062,
+   "pooled boosted trees": 0.0362,
+   "boosted, recent years weighted": 0.0355,
+   "blend: half same-as-last-year, half boosted": 0.0527
+  },
+  "2020-2021": {
+   "same as last year": 0.3469,
+   "recent trend": 0.2896,
+   "damped trend (ETS)": 0.3756,
+   "pooled linear": 0.3007,
+   "pooled boosted trees": 0.2901,
+   "boosted, recent years weighted": 0.2702,
+   "blend: half same-as-last-year, half boosted": 0.3174
+  },
+  "2022-2025": {
+   "same as last year": 0.1168,
+   "recent trend": -0.0024,
+   "damped trend (ETS)": 0.1339,
+   "pooled linear": 0.0366,
+   "pooled boosted trees": 0.0232,
+   "boosted, recent years weighted": 0.0068,
+   "blend: half same-as-last-year, half boosted": 0.0679
+  }
+ },
+ "bootstrap_vs_naive": {
+  "pooled linear": {
+   "diff": 0.0037666879253118067,
+   "lo95": -0.010136250272543957,
+   "hi95": 0.01713042771950004
+  },
+  "pooled boosted trees": {
+   "diff": -0.005730212172425938,
+   "lo95": -0.01949899505355017,
+   "hi95": 0.00974496407941733
+  },
+  "boosted, recent years weighted": {
+   "diff": -0.006310342079517018,
+   "lo95": -0.02366840671514456,
+   "hi95": 0.012552069542759824
+  },
+  "blend: half same-as-last-year, half boosted": {
+   "diff": -0.007425235442901557,
+   "lo95": -0.013309131410639658,
+   "hi95": -0.0010799209920636526
+  }
+ },
+ "interval_q": {
+  "1": [
+   -0.12959288235005081,
+   0.17700194990591694
+  ],
+  "2": [
+   -0.18596772749624024,
+   0.2877527196408491
+  ],
+  "3": [
+   -0.24361881124735452,
+   0.34581940892253105
+  ],
+  "4": [
+   -0.2611716828528995,
+   0.4079663197486574
+  ],
+  "5": [
+   -0.2584910460223201,
+   0.4731580147385941
+  ]
+ },
+ "coverage_2018_2024": [
+  {
+   "horizon": 1,
+   "covered": 0.6428571428571429,
+   "n": 140
+  },
+  {
+   "horizon": 2,
+   "covered": 0.5916666666666667,
+   "n": 120
+  },
+  {
+   "horizon": 3,
+   "covered": 0.66,
+   "n": 100
+  },
+  {
+   "horizon": 4,
+   "covered": 0.7625,
+   "n": 80
+  },
+  {
+   "horizon": 5,
+   "covered": 0.8666666666666667,
+   "n": 60
+  }
+ ]
+}

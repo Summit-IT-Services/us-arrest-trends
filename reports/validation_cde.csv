@@ -1,0 +1,41 @@
+state,year,measure,fbi_cde,this_project,difference_pct
+CA,2010,total arrests,1389593,1406184,1.19
+CA,2010,male,1076365,1082036,0.53
+CA,2010,female,313228,324148,3.49
+CA,2010,white,1137732,1148077,0.91
+CA,2010,black,229507,235505,2.61
+CA,2010,american indian / alaska native,7203,7262,0.82
+CA,2010,asian + pacific islander,15151,15340,1.25
+CA,2010,driving under the influence,197361,197361,0.0
+CA,2010,larceny-theft,90294,90294,0.0
+CA,2010,aggravated assault,91640,91640,0.0
+CO,2019,total arrests,218882,221447,1.17
+CO,2019,male,155457,156725,0.82
+CO,2019,female,63425,64722,2.04
+CO,2019,white,186316,187582,0.68
+CO,2019,black,26836,27655,3.05
+CO,2019,american indian / alaska native,3470,3495,0.72
+CO,2019,asian + pacific islander,2260,2329,3.05
+CO,2019,driving under the influence,21295,21296,0.0
+CO,2019,larceny-theft,22154,22134,-0.09
+CO,2019,aggravated assault,6803,6795,-0.12
+NY,2005,total arrests,365184,367022,0.5
+NY,2005,male,283927,284490,0.2
+NY,2005,female,81257,82532,1.57
+NY,2005,white,257873,259088,0.47
+NY,2005,black,102660,103192,0.52
+NY,2005,american indian / alaska native,2186,2189,0.14
+NY,2005,asian + pacific islander,2462,2550,3.57
+NY,2005,driving under the influence,31789,31789,0.0
+NY,2005,larceny-theft,42746,42746,0.0
+NY,2005,aggravated assault,11495,11495,0.0
+TX,2023,total arrests,575804,576100,0.05
+TX,2023,male,425073,425202,0.03
+TX,2023,female,150731,150898,0.11
+TX,2023,white,401805,401146,-0.16
+TX,2023,black,158975,158780,-0.12
+TX,2023,american indian / alaska native,1288,1291,0.23
+TX,2023,asian + pacific islander,10302,10329,0.26
+TX,2023,driving under the influence,60889,60892,0.0
+TX,2023,larceny-theft,49815,49800,-0.03
+TX,2023,aggravated assault,24530,24536,0.02

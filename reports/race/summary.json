@@ -1,0 +1,3755 @@
+{
+ "claims": [
+  {
+   "id": "black_all",
+   "claim": "Black Americans are arrested at higher rates than white Americans for every kind of offense.",
+   "n_above": 27,
+   "n": 27,
+   "below": [],
+   "top": [
+    {
+     "label": "Robbery",
+     "ratio_black": 8.05,
+     "rate_black": 86.2,
+     "rate_white": 10.7
+    },
+    {
+     "label": "Murder and nonnegligent manslaughter",
+     "ratio_black": 7.8,
+     "rate_black": 14.0,
+     "rate_white": 1.8
+    },
+    {
+     "label": "Weapons: carrying, possessing",
+     "ratio_black": 5.99,
+     "rate_black": 189.3,
+     "rate_white": 31.6
+    },
+    {
+     "label": "Aggravated assault",
+     "ratio_black": 4.01,
+     "rate_black": 302.1,
+     "rate_white": 75.4
+    },
+    {
+     "label": "Forgery and counterfeiting",
+     "ratio_black": 3.99,
+     "rate_black": 31.6,
+     "rate_white": 7.9
+    }
+   ]
+  },
+  {
+   "id": "drugs_gap",
+   "claim": "The Black\u2013white arrest gap is mostly a drug-war effect.",
+   "ratios_now": {
+    "ALL": 2.55,
+    "DUI and alcohol": 1.17,
+    "Drug offenses": 2.45,
+    "Family offenses": 2.19,
+    "Fraud and financial": 3.71,
+    "Other offenses": 2.31,
+    "Property crime": 3.08,
+    "Public order": 2.32,
+    "Sex offenses": 2.67,
+    "Simple assault": 3.05,
+    "Vandalism": 2.84,
+    "Violent crime": 4.45,
+    "Weapons": 5.99
+   },
+   "ratios_then": {
+    "ALL": 2.92,
+    "DUI and alcohol": 1.02,
+    "Drug offenses": 3.85,
+    "Family offenses": 3.01,
+    "Fraud and financial": 3.63,
+    "Other offenses": 3.47,
+    "Property crime": 3.22,
+    "Public order": 3.15,
+    "Sex offenses": 3.34,
+    "Simple assault": 3.37,
+    "Vandalism": 2.08,
+    "Violent crime": 4.6,
+    "Weapons": 4.42
+   }
+  },
+  {
+   "id": "marijuana",
+   "claim": "Black people are about 3.6 to 3.7 times as likely as white people to be arrested for marijuana possession (ACLU, 2010 and 2018).",
+   "ratio": {
+    "2000": 2.81,
+    "2001": 2.73,
+    "2002": 2.33,
+    "2003": 2.36,
+    "2004": 2.58,
+    "2005": 2.95,
+    "2006": 3.03,
+    "2007": 2.99,
+    "2008": 3.07,
+    "2009": 3.13,
+    "2010": 3.05,
+    "2011": 3.26,
+    "2012": 3.42,
+    "2013": 2.96,
+    "2014": 3.43,
+    "2015": 3.14,
+    "2016": 3.18,
+    "2017": 3.33,
+    "2018": 3.58,
+    "2019": 3.67,
+    "2020": 3.92,
+    "2021": 4.24,
+    "2022": 4.41,
+    "2023": 4.22,
+    "2024": 4.44,
+    "2025": 4.89
+   },
+   "rate_b": {
+    "2000": 599.1,
+    "2001": 547.6,
+    "2002": 431.0,
+    "2003": 454.3,
+    "2004": 511.2,
+    "2005": 570.3,
+    "2006": 604.7,
+    "2007": 621.4,
+    "2008": 621.1,
+    "2009": 623.7,
+    "2010": 596.3,
+    "2011": 548.3,
+    "2012": 563.7,
+    "2013": 529.3,
+    "2014": 538.1,
+    "2015": 452.9,
+    "2016": 467.6,
+    "2017": 485.0,
+    "2018": 540.6,
+    "2019": 395.2,
+    "2020": 272.9,
+    "2021": 282.8,
+    "2022": 237.1,
+    "2023": 208.0,
+    "2024": 196.3,
+    "2025": 211.0
+   },
+   "rate_w": {
+    "2000": 213.2,
+    "2001": 200.5,
+    "2002": 184.7,
+    "2003": 192.7,
+    "2004": 198.0,
+    "2005": 193.6,
+    "2006": 199.8,
+    "2007": 208.0,
+    "2008": 202.6,
+    "2009": 199.5,
+    "2010": 195.7,
+    "2011": 168.2,
+    "2012": 164.9,
+    "2013": 179.1,
+    "2014": 156.8,
+    "2015": 144.3,
+    "2016": 147.1,
+    "2017": 145.8,
+    "2018": 151.2,
+    "2019": 107.6,
+    "2020": 69.5,
+    "2021": 66.7,
+    "2022": 53.8,
+    "2023": 49.3,
+    "2024": 44.2,
+    "2025": 43.2
+   }
+  },
+  {
+   "id": "legalization",
+   "claim": "Legalizing marijuana closed the racial gap in marijuana arrests.",
+   "states": 20,
+   "median_chg_black": -0.816645565351001,
+   "median_chg_white": -0.7656162177711185,
+   "median_ratio_pre": 3.5987177106983355,
+   "median_ratio_post": 2.8730158747104007,
+   "ctrl_ratio_pre": 3.375208706536373,
+   "ctrl_ratio_post": 3.7831892923799946,
+   "twfe": {
+    "lrate": {
+     "coef": -2.120677321100541,
+     "lo": -2.541184927183662,
+     "hi": -1.7001697150174198,
+     "p": 4.8665146184344736e-23,
+     "n": 1126,
+     "states": 51
+    },
+    "lratio": {
+     "coef": -0.28512261067447364,
+     "lo": -0.44031115797180276,
+     "hi": -0.12993406337714453,
+     "p": 0.00031702630701155885,
+     "n": 1126,
+     "states": 51
+    }
+   }
+  },
+  {
+   "id": "gap_trend",
+   "claim": "The Black\u2013white arrest gap has been shrinking.",
+   "ratio": {
+    "2000": 3.031,
+    "2001": 3.012,
+    "2002": 2.701,
+    "2003": 2.648,
+    "2004": 2.6,
+    "2005": 2.723,
+    "2006": 2.734,
+    "2007": 2.663,
+    "2008": 2.681,
+    "2009": 2.647,
+    "2010": 2.584,
+    "2011": 2.604,
+    "2012": 2.595,
+    "2013": 2.465,
+    "2014": 2.526,
+    "2015": 2.332,
+    "2016": 2.354,
+    "2017": 2.313,
+    "2018": 2.404,
+    "2019": 2.284,
+    "2020": 2.224,
+    "2021": 2.311,
+    "2022": 2.324,
+    "2023": 2.472,
+    "2024": 2.546,
+    "2025": 2.637
+   },
+   "slope_2000_2019": -0.03114744025409372,
+   "p_2000_2019": 4.9582279171726043e-08
+  },
+  {
+   "id": "discretion",
+   "claim": "Racial gaps are widest for offenses where police use the most discretion (drugs, disorderly conduct, vagrancy), not for serious crimes victims report.",
+   "serious_now": 4.038356138437441,
+   "discretion_now": 2.6251140168786065,
+   "serious_then": 4.0998375913437615,
+   "discretion_then": 2.8339925404763893,
+   "serious": [
+    {
+     "label": "Murder and nonnegligent manslaughter",
+     "ratio": 7.8
+    },
+    {
+     "label": "Rape",
+     "ratio": 2.37
+    },
+    {
+     "label": "Robbery",
+     "ratio": 8.05
+    },
+    {
+     "label": "Aggravated assault",
+     "ratio": 4.01
+    },
+    {
+     "label": "Burglary",
+     "ratio": 2.94
+    },
+    {
+     "label": "Motor vehicle theft",
+     "ratio": 3.62
+    }
+   ],
+   "discretionary": [
+    {
+     "label": "Drug abuse violations",
+     "ratio": 2.45
+    },
+    {
+     "label": "Disorderly conduct",
+     "ratio": 2.33
+    },
+    {
+     "label": "Vagrancy",
+     "ratio": 2.06
+    },
+    {
+     "label": "Drunkenness",
+     "ratio": 1.45
+    },
+    {
+     "label": "Liquor law violations",
+     "ratio": 1.18
+    },
+    {
+     "label": "Gambling",
+     "ratio": 3.63
+    },
+    {
+     "label": "Curfew and loitering (under 18)",
+     "ratio": 3.29
+    },
+    {
+     "label": "Prostitution and commercialized vice",
+     "ratio": 3.87
+    },
+    {
+     "label": "Weapons: carrying, possessing",
+     "ratio": 5.99
+    }
+   ]
+  },
+  {
+   "id": "threat",
+   "claim": "States with larger Black populations arrest Black residents at a higher rate compared with white residents (the 'racial threat' idea).",
+   "spearman": {
+    "2005": {
+     "rho": -0.5173387096774195,
+     "p": 0.0028789463367107832,
+     "n": 31
+    },
+    "2015": {
+     "rho": -0.47493315508021394,
+     "p": 0.0052243781430787225,
+     "n": 33
+    },
+    "2025": {
+     "rho": -0.3552631578947369,
+     "p": 0.02646000909676166,
+     "n": 39
+    }
+   },
+   "lowest": [
+    {
+     "state_name": "California",
+     "ratio_black_to_white": 1.9831184929542252,
+     "popshare_black": 0.07198156849464969
+    },
+    {
+     "state_name": "Alabama",
+     "ratio_black_to_white": 2.17130755181899,
+     "popshare_black": 0.27102937955166423
+    },
+    {
+     "state_name": "Mississippi",
+     "ratio_black_to_white": 2.207118735644959,
+     "popshare_black": 0.3801797829095993
+    }
+   ],
+   "highest": [
+    {
+     "state_name": "Nebraska",
+     "ratio_black_to_white": 4.967793731589074,
+     "popshare_black": 0.061110182946498844
+    },
+    {
+     "state_name": "Iowa",
+     "ratio_black_to_white": 6.098405572034735,
+     "popshare_black": 0.050949516197970036
+    },
+    {
+     "state_name": "District of Columbia",
+     "ratio_black_to_white": 7.823495784296639,
+     "popshare_black": 0.4427086531965854
+    }
+   ]
+  },
+  {
+   "id": "native_alcohol",
+   "claim": "Alcohol drives the high arrest rates of American Indians and Alaska Natives.",
+   "alc_share": {
+    "white": 0.14200000000000002,
+    "black": 0.0653,
+    "ai": 0.1328,
+    "an": 0.1055,
+    "api": 0.1466,
+    "hisp": 0.153
+   },
+   "ratios": {
+    "Driving under the influence": {
+     "ai": 2.56,
+     "an": 1.79
+    },
+    "Liquor law violations": {
+     "ai": 8.27,
+     "an": 6.56
+    },
+    "Drunkenness": {
+     "ai": 0.77,
+     "an": NaN
+    },
+    "Murder and nonnegligent manslaughter": {
+     "ai": 3.51,
+     "an": 3.86
+    },
+    "Aggravated assault": {
+     "ai": 3.21,
+     "an": 5.13
+    },
+    "Simple assault": {
+     "ai": 3.25,
+     "an": 6.33
+    },
+    "All offenses": {
+     "ai": 3.36,
+     "an": 3.54
+    }
+   },
+   "rates_all": {
+    "ai": 6719.5,
+    "an": 7725.2,
+    "white_ai_area": 1998.359812981812,
+    "white_an_area": 2179.260832403991
+   }
+  },
+  {
+   "id": "api_lowest",
+   "claim": "Asian and Pacific Islander Americans have the lowest arrest rates.",
+   "n_lowest": 24,
+   "n": 27,
+   "not_lowest": [
+    {
+     "label": "Drunkenness",
+     "lowest": "an",
+     "rate_api": 2.4,
+     "rate_white": 18.6
+    },
+    {
+     "label": "Prostitution and commercialized vice",
+     "lowest": "an",
+     "rate_api": 6.0,
+     "rate_white": 3.1
+    },
+    {
+     "label": "Gambling",
+     "lowest": "white",
+     "rate_api": 2.1,
+     "rate_white": 0.4
+    }
+   ],
+   "ratio_all": 0.31
+  },
+  {
+   "id": "hispanic",
+   "claim": "Hispanic people are arrested at higher rates than non-Hispanic people.",
+   "rates": {
+    "ALL": {
+     "hisp": 2243.3215682587033,
+     "nonhisp": 2210.697411442431
+    },
+    "DUI and alcohol": {
+     "hisp": 343.17360120954277,
+     "nonhisp": 219.1700132872632
+    },
+    "Drug offenses": {
+     "hisp": 247.07869334276816,
+     "nonhisp": 256.72752563969055
+    },
+    "Family offenses": {
+     "hisp": 10.08420633999629,
+     "nonhisp": 13.709420016775445
+    },
+    "Fraud and financial": {
+     "hisp": 59.50794104833527,
+     "nonhisp": 59.26614559539047
+    },
+    "Other offenses": {
+     "hisp": 653.3939772544874,
+     "nonhisp": 779.8594807810814
+    },
+    "Property crime": {
+     "hisp": 245.7800421262477,
+     "nonhisp": 265.79768069653704
+    },
+    "Public order": {
+     "hisp": 82.90556876427776,
+     "nonhisp": 83.18589069767027
+    },
+    "Sex offenses": {
+     "hisp": 13.72538421527576,
+     "nonhisp": 10.231099186623606
+    },
+    "Simple assault": {
+     "hisp": 325.8509777344677,
+     "nonhisp": 302.3760521909506
+    },
+    "Vandalism": {
+     "hisp": 49.76906197943824,
+     "nonhisp": 48.751173062148034
+    },
+    "Violent crime": {
+     "hisp": 155.76506030821392,
+     "nonhisp": 124.40290734444272
+    },
+    "Weapons": {
+     "hisp": 55.94663117597649,
+     "nonhisp": 47.975910901578864
+    }
+   },
+   "hisp_cover": 0.8742063961046056
+  },
+  {
+   "id": "juvenile",
+   "claim": "The Black\u2013white gap is larger among young people than among adults.",
+   "by_year": {
+    "2000": {
+     "juvenile": 1.911,
+     "adult": 3.187
+    },
+    "2001": {
+     "juvenile": 1.989,
+     "adult": 3.173
+    },
+    "2002": {
+     "juvenile": 1.997,
+     "adult": 2.914
+    },
+    "2003": {
+     "juvenile": 2.084,
+     "adult": 2.821
+    },
+    "2004": {
+     "juvenile": 2.147,
+     "adult": 2.707
+    },
+    "2005": {
+     "juvenile": 2.419,
+     "adult": 2.789
+    },
+    "2006": {
+     "juvenile": 2.442,
+     "adult": 2.787
+    },
+    "2007": {
+     "juvenile": 2.411,
+     "adult": 2.766
+    },
+    "2008": {
+     "juvenile": 2.46,
+     "adult": 2.798
+    },
+    "2009": {
+     "juvenile": 2.516,
+     "adult": 2.765
+    },
+    "2010": {
+     "juvenile": 2.429,
+     "adult": 2.689
+    },
+    "2011": {
+     "juvenile": 2.483,
+     "adult": 2.71
+    },
+    "2012": {
+     "juvenile": 2.582,
+     "adult": 2.685
+    },
+    "2013": {
+     "juvenile": 2.685,
+     "adult": 2.555
+    },
+    "2014": {
+     "juvenile": 2.84,
+     "adult": 2.599
+    },
+    "2015": {
+     "juvenile": 2.817,
+     "adult": 2.441
+    },
+    "2016": {
+     "juvenile": 2.775,
+     "adult": 2.422
+    },
+    "2017": {
+     "juvenile": 2.582,
+     "adult": 2.384
+    },
+    "2018": {
+     "juvenile": 2.816,
+     "adult": 2.447
+    },
+    "2019": {
+     "juvenile": 2.572,
+     "adult": 2.352
+    },
+    "2020": {
+     "juvenile": 2.471,
+     "adult": 2.289
+    },
+    "2021": {
+     "juvenile": 2.592,
+     "adult": 2.42
+    },
+    "2022": {
+     "juvenile": 2.696,
+     "adult": 2.397
+    },
+    "2023": {
+     "juvenile": 2.834,
+     "adult": 2.482
+    },
+    "2024": {
+     "juvenile": 2.875,
+     "adult": 2.602
+    },
+    "2025": {
+     "juvenile": 2.942,
+     "adult": 2.704
+    }
+   }
+  },
+  {
+   "id": "trend",
+   "claim": "Arrests in America are rising.",
+   "rate": {
+    "2000": 5175.983561159903,
+    "2010": 4236.015501612886,
+    "2019": 2723.8536476043296,
+    "2020": 2094.895423803042,
+    "2025": 2195.749122462229
+   },
+   "violent": {
+    "2000": 237.4659557844491,
+    "2019": 138.91665115707752,
+    "2020": 132.3992997503037,
+    "2025": 122.85546334689775
+   }
+  },
+  {
+   "id": "native_states",
+   "claim": "American Indian arrest rates are close to the white rate everywhere.",
+   "ai_nonhisp_rate": 6843.9193601173165,
+   "ai_nonhisp_ratio": 3.4247683103201028,
+   "top": [
+    {
+     "state_name": "South Dakota",
+     "ratio": 13.067472998967515,
+     "rate_aian": 38170.55822066453
+    },
+    {
+     "state_name": "North Dakota",
+     "ratio": 6.907853921866703,
+     "rate_aian": 21221.191175213462
+    },
+    {
+     "state_name": "Montana",
+     "ratio": 6.7689450695679,
+     "rate_aian": 13077.455475589999
+    },
+    {
+     "state_name": "Nebraska",
+     "ratio": 6.535730390167201,
+     "rate_aian": 16586.887545355465
+    },
+    {
+     "state_name": "Wyoming",
+     "ratio": 5.455948055593571,
+     "rate_aian": 17650.19364966014
+    },
+    {
+     "state_name": "Wisconsin",
+     "ratio": 4.96431579557071,
+     "rate_aian": 13483.394081066133
+    }
+   ],
+   "bottom": [
+    {
+     "state_name": "Louisiana",
+     "ratio": 0.5402844985897769,
+     "rate_aian": 926.8026607141383
+    },
+    {
+     "state_name": "Virginia",
+     "ratio": 0.4617470505728461,
+     "rate_aian": 950.5729831543755
+    },
+    {
+     "state_name": "Missouri",
+     "ratio": 0.4266861048028496,
+     "rate_aian": 818.9490616842223
+    },
+    {
+     "state_name": "Alabama",
+     "ratio": 0.3978830717880857,
+     "rate_aian": 979.832881220147
+    },
+    {
+     "state_name": "Arkansas",
+     "ratio": 0.38827768173869653,
+     "rate_aian": 1175.2254151425911
+    }
+   ],
+   "n": 39,
+   "n_above2": 15
+  }
+ ],
+ "backtest": {
+  "same as last year": {
+   "1": {
+    "mape": 0.09807708918250974,
+    "n": 300
+   },
+   "2": {
+    "mape": 0.15214593708052654,
+    "n": 280
+   },
+   "3": {
+    "mape": 0.21310277022205995,
+    "n": 260
+   },
+   "4": {
+    "mape": 0.2665110312485488,
+    "n": 240
+   },
+   "5": {
+    "mape": 0.32630589336713267,
+    "n": 220
+   }
+  },
+  "recent trend": {
+   "1": {
+    "mape": 0.13033025514183874,
+    "n": 300
+   },
+   "2": {
+    "mape": 0.18823683907667105,
+    "n": 280
+   },
+   "3": {
+    "mape": 0.2467415018879978,
+    "n": 260
+   },
+   "4": {
+    "mape": 0.3092665862385952,
+    "n": 240
+   },
+   "5": {
+    "mape": 0.3790630191794035,
+    "n": 220
+   }
+  },
+  "damped trend (ETS)": {
+   "1": {
+    "mape": 0.14259773118917066,
+    "n": 300
+   },
+   "2": {
+    "mape": 0.19420155841503992,
+    "n": 280
+   },
+   "3": {
+    "mape": 0.2476270445753989,
+    "n": 260
+   },
+   "4": {
+    "mape": 0.2954930931555448,
+    "n": 240
+   },
+   "5": {
+    "mape": 0.3456697256689387,
+    "n": 220
+   }
+  }
+ },
+ "overall_mape": {
+  "same as last year": 0.21122854422015552,
+  "recent trend": 0.2507276403049013,
+  "damped trend (ETS)": 0.2451178306008186
+ },
+ "best_model": "same as last year",
+ "interval_q": {
+  "1": [
+   -0.10410429507036077,
+   0.18579239476076698
+  ],
+  "2": [
+   -0.1322930233021753,
+   0.28210719089321823
+  ],
+  "3": [
+   -0.18715602199491918,
+   0.3714816650698255
+  ],
+  "4": [
+   -0.19678979785340095,
+   0.438802873003123
+  ],
+  "5": [
+   -0.19353258696963815,
+   0.5172739466286671
+  ]
+ },
+ "profiles": {
+  "white": {
+   "now": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.3451
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1278
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.126
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.115
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0879
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0377
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0361
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.021
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0158
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0148
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0146
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0102
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0081
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.008
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0063
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0054
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.004
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0034
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.003
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0026
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0015
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0013
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0012
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0011
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0009
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0009
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0002
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0002
+    },
+    {
+     "key": "301",
+     "label": "Human trafficking: commercial sex acts",
+     "share": 0.0001
+    },
+    {
+     "key": "302",
+     "label": "Human trafficking: involuntary servitude",
+     "share": 0.0
+    }
+   ],
+   "then": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.2595
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.1231
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.1086
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.0891
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0808
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0628
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0522
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0456
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0314
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0243
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0216
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0205
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0105
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0105
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0094
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0088
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0081
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0075
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0072
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0054
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0053
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.002
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0018
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0013
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0013
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0007
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0006
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0001
+    }
+   ]
+  },
+  "black": {
+   "now": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.3128
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1531
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.1105
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.1057
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0593
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.0578
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0371
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.033
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0234
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0169
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0169
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0137
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0126
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0114
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0069
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0062
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0054
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0027
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0027
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0024
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0024
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0023
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0014
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0011
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.001
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0006
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0003
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0002
+    },
+    {
+     "key": "301",
+     "label": "Human trafficking: commercial sex acts",
+     "share": 0.0002
+    },
+    {
+     "key": "302",
+     "label": "Human trafficking: involuntary servitude",
+     "share": 0.0
+    }
+   ],
+   "then": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.3078
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.1436
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1031
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0876
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0557
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0414
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.0321
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0316
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0283
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0201
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0199
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0162
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0159
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0154
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0144
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0126
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0097
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0091
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0088
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0088
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0057
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0033
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0025
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0022
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0019
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0016
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0009
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0001
+    }
+   ]
+  },
+  "ai": {
+   "now": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.3825
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1237
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.0959
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.0855
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0739
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0646
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0365
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.036
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0204
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0148
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0114
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0108
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0099
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0074
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0066
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0058
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0041
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0018
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0016
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0015
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0012
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.001
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0009
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0008
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0004
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0004
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0002
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0002
+    },
+    {
+     "key": "301",
+     "label": "Human trafficking: commercial sex acts",
+     "share": 0.0
+    },
+    {
+     "key": "302",
+     "label": "Human trafficking: involuntary servitude",
+     "share": 0.0
+    }
+   ],
+   "then": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.2742
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.1121
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.102
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.092
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.085
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0837
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0553
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.0542
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0303
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0208
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0154
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0117
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0096
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0086
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.008
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0068
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0055
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0052
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0041
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0039
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0038
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0035
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0015
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0009
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0009
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0006
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0002
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0001
+    }
+   ]
+  },
+  "an": {
+   "now": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.2761
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.248
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.0977
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0905
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0604
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.053
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0504
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.0214
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0196
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0164
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0109
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0106
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0094
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0077
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0074
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0066
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0037
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0032
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0016
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0016
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0015
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0013
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0003
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0002
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0002
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0001
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0
+    },
+    {
+     "key": "301",
+     "label": "Human trafficking: commercial sex acts",
+     "share": 0.0
+    }
+   ],
+   "then": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.3664
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1819
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.1119
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0643
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0485
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0415
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0361
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.0337
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0251
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.019
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0185
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0127
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0101
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.009
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0051
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0049
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.003
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0015
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0014
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0014
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.001
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.001
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0008
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0004
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0003
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0002
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0001
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0
+    }
+   ]
+  },
+  "api": {
+   "now": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.3074
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1605
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.1322
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0919
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.0758
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0525
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0299
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0224
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.017
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0137
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0122
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0113
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.01
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0095
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0088
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0082
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0077
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.007
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.005
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0039
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0035
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0031
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0015
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0013
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0011
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0011
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0007
+    },
+    {
+     "key": "301",
+     "label": "Human trafficking: commercial sex acts",
+     "share": 0.0006
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0003
+    },
+    {
+     "key": "302",
+     "label": "Human trafficking: involuntary servitude",
+     "share": 0.0001
+    }
+   ],
+   "then": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.311
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.1214
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.0964
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.0813
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.0779
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0409
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0344
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0303
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0214
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0201
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0198
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.019
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0182
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0153
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0137
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0136
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0131
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.0127
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0098
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0091
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0089
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0036
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0023
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0021
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0013
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0011
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.001
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0002
+    }
+   ]
+  },
+  "hisp": {
+   "now": [
+    {
+     "key": "260",
+     "label": "All other offenses (except traffic)",
+     "share": 0.2908
+    },
+    {
+     "key": "080",
+     "label": "Simple assault",
+     "share": 0.1453
+    },
+    {
+     "key": "210",
+     "label": "Driving under the influence",
+     "share": 0.1404
+    },
+    {
+     "key": "18",
+     "label": "Drug abuse violations",
+     "share": 0.1102
+    },
+    {
+     "key": "060",
+     "label": "Larceny-theft",
+     "share": 0.0828
+    },
+    {
+     "key": "040",
+     "label": "Aggravated assault",
+     "share": 0.0531
+    },
+    {
+     "key": "240",
+     "label": "Disorderly conduct",
+     "share": 0.0323
+    },
+    {
+     "key": "150",
+     "label": "Weapons: carrying, possessing",
+     "share": 0.025
+    },
+    {
+     "key": "140",
+     "label": "Vandalism",
+     "share": 0.0222
+    },
+    {
+     "key": "050",
+     "label": "Burglary",
+     "share": 0.0144
+    },
+    {
+     "key": "030",
+     "label": "Robbery",
+     "share": 0.0117
+    },
+    {
+     "key": "070",
+     "label": "Motor vehicle theft",
+     "share": 0.0112
+    },
+    {
+     "key": "220",
+     "label": "Liquor law violations",
+     "share": 0.0112
+    },
+    {
+     "key": "130",
+     "label": "Stolen property: buying, receiving",
+     "share": 0.0098
+    },
+    {
+     "key": "110",
+     "label": "Fraud",
+     "share": 0.0091
+    },
+    {
+     "key": "100",
+     "label": "Forgery and counterfeiting",
+     "share": 0.0067
+    },
+    {
+     "key": "200",
+     "label": "Offenses against the family and children",
+     "share": 0.0045
+    },
+    {
+     "key": "250",
+     "label": "Vagrancy",
+     "share": 0.0038
+    },
+    {
+     "key": "170",
+     "label": "Sex offenses (except rape, prostitution)",
+     "share": 0.0035
+    },
+    {
+     "key": "020",
+     "label": "Rape",
+     "share": 0.0032
+    },
+    {
+     "key": "160",
+     "label": "Prostitution and commercialized vice",
+     "share": 0.0025
+    },
+    {
+     "key": "011",
+     "label": "Murder and nonnegligent manslaughter",
+     "share": 0.0014
+    },
+    {
+     "key": "230",
+     "label": "Drunkenness",
+     "share": 0.0014
+    },
+    {
+     "key": "090",
+     "label": "Arson",
+     "share": 0.0012
+    },
+    {
+     "key": "120",
+     "label": "Embezzlement",
+     "share": 0.0008
+    },
+    {
+     "key": "280",
+     "label": "Curfew and loitering (under 18)",
+     "share": 0.0006
+    },
+    {
+     "key": "19",
+     "label": "Gambling",
+     "share": 0.0004
+    },
+    {
+     "key": "012",
+     "label": "Manslaughter by negligence",
+     "share": 0.0002
+    },
+    {
+     "key": "301",
+     "label": "Human trafficking: commercial sex acts",
+     "share": 0.0001
+    },
+    {
+     "key": "302",
+     "label": "Human trafficking: involuntary servitude",
+     "share": 0.0
+    }
+   ]
+  }
+ },
+ "table": [
+  {
+   "key": "ALL",
+   "label": "All offenses",
+   "level": "all",
+   "rate_white": 1998.7,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 4164.3,
+   "rate_black": 5098.8,
+   "ratio_black": 2.55,
+   "ratio0_black": 2.92,
+   "rate0_black": 12142.1,
+   "rate_ai": 6719.5,
+   "ratio_ai": 3.36,
+   "ratio0_ai": 1.77,
+   "rate0_ai": 7364.2,
+   "rate_an": 7725.2,
+   "ratio_an": 3.54,
+   "ratio0_an": 2.02,
+   "rate0_an": 10123.9,
+   "rate_api": 628.8,
+   "ratio_api": 0.31,
+   "ratio0_api": 0.28,
+   "rate0_api": 1185.1,
+   "rate_hisp": 2243.3,
+   "ratio_hisp": 1.12,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "DUI and alcohol",
+   "label": "DUI and alcohol",
+   "level": "group",
+   "rate_white": 283.9,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 991.5,
+   "rate_black": 332.6,
+   "ratio_black": 1.17,
+   "ratio0_black": 1.02,
+   "rate0_black": 1014.7,
+   "rate_ai": 891.7,
+   "ratio_ai": 3.14,
+   "ratio0_ai": 2.21,
+   "rate0_ai": 2194.4,
+   "rate_an": 811.3,
+   "ratio_an": 1.88,
+   "ratio0_an": 1.69,
+   "rate0_an": 1673.2,
+   "rate_api": 92.2,
+   "ratio_api": 0.32,
+   "ratio0_api": 0.16,
+   "rate0_api": 159.5,
+   "rate_hisp": 343.2,
+   "ratio_hisp": 1.21,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "Drug offenses",
+   "label": "Drug offenses",
+   "level": "group",
+   "rate_white": 230.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 452.1,
+   "rate_black": 563.2,
+   "ratio_black": 2.45,
+   "ratio0_black": 3.85,
+   "rate0_black": 1742.7,
+   "rate_ai": 573.7,
+   "ratio_ai": 2.49,
+   "ratio0_ai": 0.88,
+   "rate0_ai": 398.9,
+   "rate_an": 164.9,
+   "ratio_an": 1.68,
+   "ratio0_an": 1.18,
+   "rate0_an": 341.6,
+   "rate_api": 47.7,
+   "ratio_api": 0.21,
+   "ratio0_api": 0.2,
+   "rate0_api": 92.4,
+   "rate_hisp": 247.1,
+   "ratio_hisp": 1.07,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "Family offenses",
+   "label": "Family offenses",
+   "level": "group",
+   "rate_white": 12.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 39.1,
+   "rate_black": 27.6,
+   "ratio_black": 2.19,
+   "ratio0_black": 3.01,
+   "rate0_black": 117.8,
+   "rate_ai": 76.5,
+   "ratio_ai": 6.06,
+   "ratio0_ai": 1.52,
+   "rate0_ai": 59.3,
+   "rate_an": 83.8,
+   "ratio_an": 13.74,
+   "ratio0_an": 4.26,
+   "rate0_an": 192.7,
+   "rate_api": 2.4,
+   "ratio_api": 0.19,
+   "ratio0_api": 0.42,
+   "rate0_api": 16.3,
+   "rate_hisp": 10.1,
+   "ratio_hisp": 0.8,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "Fraud and financial",
+   "label": "Fraud and financial",
+   "level": "group",
+   "rate_white": 46.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 171.7,
+   "rate_black": 172.8,
+   "ratio_black": 3.71,
+   "ratio0_black": 3.63,
+   "rate0_black": 622.7,
+   "rate_ai": 104.0,
+   "ratio_ai": 2.23,
+   "ratio0_ai": 0.93,
+   "rate0_ai": 160.0,
+   "rate_an": 55.1,
+   "ratio_an": 2.01,
+   "ratio0_an": 0.64,
+   "rate0_an": 36.0,
+   "rate_api": 18.9,
+   "ratio_api": 0.41,
+   "ratio0_api": 0.3,
+   "rate0_api": 52.4,
+   "rate_hisp": 59.5,
+   "ratio_hisp": 1.28,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "Other offenses",
+   "label": "Other offenses",
+   "level": "group",
+   "rate_white": 690.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 1083.8,
+   "rate_black": 1597.0,
+   "ratio_black": 2.31,
+   "ratio0_black": 3.47,
+   "rate0_black": 3763.5,
+   "rate_ai": 2571.0,
+   "ratio_ai": 3.72,
+   "ratio0_ai": 1.87,
+   "rate0_ai": 2022.0,
+   "rate_an": 2130.7,
+   "ratio_an": 2.86,
+   "ratio0_an": 1.89,
+   "rate0_an": 3710.8,
+   "rate_api": 195.6,
+   "ratio_api": 0.28,
+   "ratio0_api": 0.34,
+   "rate0_api": 373.1,
+   "rate_hisp": 653.4,
+   "ratio_hisp": 0.95,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "Property crime",
+   "label": "Property crime",
+   "level": "group",
+   "rate_white": 223.5,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 464.3,
+   "rate_black": 687.8,
+   "ratio_black": 3.08,
+   "ratio0_black": 3.22,
+   "rate0_black": 1493.0,
+   "rate_ai": 620.0,
+   "ratio_ai": 2.77,
+   "ratio0_ai": 1.75,
+   "rate0_ai": 809.5,
+   "rate_an": 702.5,
+   "ratio_an": 3.03,
+   "ratio0_an": 1.45,
+   "rate0_an": 977.6,
+   "rate_api": 71.6,
+   "ratio_api": 0.32,
+   "ratio0_api": 0.41,
+   "rate0_api": 191.9,
+   "rate_hisp": 245.8,
+   "ratio_hisp": 1.1,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "Public order",
+   "label": "Public order",
+   "level": "group",
+   "rate_white": 81.2,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 286.0,
+   "rate_black": 188.7,
+   "ratio_black": 2.32,
+   "ratio0_black": 3.15,
+   "rate0_black": 901.2,
+   "rate_ai": 545.4,
+   "ratio_ai": 6.71,
+   "ratio0_ai": 2.06,
+   "rate0_ai": 590.3,
+   "rate_an": 434.2,
+   "ratio_an": 10.4,
+   "ratio0_an": 4.1,
+   "rate0_an": 438.0,
+   "rate_api": 24.0,
+   "ratio_api": 0.3,
+   "ratio0_api": 0.35,
+   "rate0_api": 100.2,
+   "rate_hisp": 82.9,
+   "ratio_hisp": 1.02,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "Sex offenses",
+   "label": "Sex offenses",
+   "level": "group",
+   "rate_white": 9.2,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 52.5,
+   "rate_black": 24.5,
+   "ratio_black": 2.67,
+   "ratio0_black": 3.34,
+   "rate0_black": 175.4,
+   "rate_ai": 14.9,
+   "ratio_ai": 1.63,
+   "ratio0_ai": 1.22,
+   "rate0_ai": 64.0,
+   "rate_an": 126.9,
+   "ratio_an": 8.88,
+   "ratio0_an": 2.8,
+   "rate0_an": 111.7,
+   "rate_api": 9.5,
+   "ratio_api": 1.04,
+   "ratio0_api": 0.51,
+   "rate0_api": 26.6,
+   "rate_hisp": 13.7,
+   "ratio_hisp": 1.5,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "white"
+  },
+  {
+   "key": "Simple assault",
+   "label": "Simple assault",
+   "level": "group",
+   "rate_white": 255.5,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 371.2,
+   "rate_black": 780.2,
+   "ratio_black": 3.05,
+   "ratio0_black": 3.37,
+   "rate0_black": 1251.4,
+   "rate_ai": 830.5,
+   "ratio_ai": 3.25,
+   "ratio0_ai": 1.83,
+   "rate0_ai": 677.6,
+   "rate_an": 1912.8,
+   "ratio_an": 6.33,
+   "ratio0_an": 3.75,
+   "rate0_an": 1841.7,
+   "rate_api": 101.0,
+   "ratio_api": 0.4,
+   "ratio0_api": 0.31,
+   "rate0_api": 114.2,
+   "rate_hisp": 325.9,
+   "ratio_hisp": 1.28,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "Vandalism",
+   "label": "Vandalism",
+   "level": "group",
+   "rate_white": 42.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 89.9,
+   "rate_black": 119.2,
+   "ratio_black": 2.84,
+   "ratio0_black": 2.08,
+   "rate0_black": 186.6,
+   "rate_ai": 137.1,
+   "ratio_ai": 3.27,
+   "ratio0_ai": 1.71,
+   "rate0_ai": 153.1,
+   "rate_an": 388.9,
+   "ratio_an": 4.62,
+   "ratio0_an": 1.85,
+   "rate0_an": 254.2,
+   "rate_api": 14.1,
+   "ratio_api": 0.34,
+   "ratio0_api": 0.26,
+   "rate0_api": 23.8,
+   "rate_hisp": 49.8,
+   "ratio_hisp": 1.19,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "Violent crime",
+   "label": "Violent crime",
+   "level": "group",
+   "rate_white": 93.1,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 163.5,
+   "rate_black": 414.5,
+   "ratio_black": 4.45,
+   "ratio0_black": 4.6,
+   "rate0_black": 752.2,
+   "rate_ai": 286.5,
+   "ratio_ai": 3.08,
+   "ratio0_ai": 1.65,
+   "rate0_ai": 269.4,
+   "rate_an": 840.7,
+   "ratio_an": 5.05,
+   "ratio0_an": 2.8,
+   "rate0_an": 456.4,
+   "rate_api": 41.4,
+   "ratio_api": 0.44,
+   "ratio0_api": 0.39,
+   "rate0_api": 64.3,
+   "rate_hisp": 155.8,
+   "ratio_hisp": 1.67,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "Weapons",
+   "label": "Weapons",
+   "level": "group",
+   "rate_white": 31.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 43.6,
+   "rate_black": 189.3,
+   "ratio_black": 5.99,
+   "ratio0_black": 4.42,
+   "rate0_black": 192.4,
+   "rate_ai": 66.7,
+   "ratio_ai": 2.11,
+   "ratio0_ai": 1.15,
+   "rate0_ai": 50.0,
+   "rate_an": 57.4,
+   "ratio_an": 1.65,
+   "ratio0_an": 1.43,
+   "rate0_an": 91.5,
+   "rate_api": 10.7,
+   "ratio_api": 0.34,
+   "ratio0_api": 0.35,
+   "rate0_api": 15.1,
+   "rate_hisp": 55.9,
+   "ratio_hisp": 1.77,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "011",
+   "label": "Murder and nonnegligent manslaughter",
+   "level": "offense",
+   "rate_white": 1.8,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 2.9,
+   "rate_black": 14.0,
+   "ratio_black": 7.8,
+   "ratio0_black": 7.69,
+   "rate0_black": 22.6,
+   "rate_ai": 6.3,
+   "ratio_ai": 3.51,
+   "ratio0_ai": 2.2,
+   "rate0_ai": 6.5,
+   "rate_an": 9.9,
+   "ratio_an": 3.86,
+   "ratio0_an": 2.82,
+   "rate0_an": 8.2,
+   "rate_api": 0.7,
+   "ratio_api": 0.38,
+   "ratio0_api": 0.51,
+   "rate0_api": 1.5,
+   "rate_hisp": 3.2,
+   "ratio_hisp": 1.78,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "020",
+   "label": "Rape",
+   "level": "offense",
+   "rate_white": 5.2,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 7.5,
+   "rate_black": 12.3,
+   "ratio_black": 2.37,
+   "ratio0_black": 3.99,
+   "rate0_black": 30.1,
+   "rate_ai": 11.0,
+   "ratio_ai": 2.13,
+   "ratio0_ai": 1.51,
+   "rate0_ai": 11.4,
+   "rate_an": 51.2,
+   "ratio_an": 6.28,
+   "ratio0_an": 8.03,
+   "rate0_an": 52.1,
+   "rate_api": 2.2,
+   "ratio_api": 0.42,
+   "ratio0_api": 0.37,
+   "rate0_api": 2.8,
+   "rate_hisp": 7.2,
+   "ratio_hisp": 1.39,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "030",
+   "label": "Robbery",
+   "level": "offense",
+   "rate_white": 10.7,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 22.2,
+   "rate_black": 86.2,
+   "ratio_black": 8.05,
+   "ratio0_black": 8.86,
+   "rate0_black": 196.5,
+   "rate_ai": 27.5,
+   "ratio_ai": 2.57,
+   "ratio0_ai": 1.27,
+   "rate0_ai": 28.3,
+   "rate_an": 81.6,
+   "ratio_an": 4.14,
+   "ratio0_an": 1.87,
+   "rate0_an": 30.4,
+   "rate_api": 5.5,
+   "ratio_api": 0.52,
+   "ratio0_api": 0.52,
+   "rate0_api": 11.6,
+   "rate_hisp": 26.3,
+   "ratio_hisp": 2.46,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "040",
+   "label": "Aggravated assault",
+   "level": "offense",
+   "rate_white": 75.4,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 130.8,
+   "rate_black": 302.1,
+   "ratio_black": 4.01,
+   "ratio0_black": 3.85,
+   "rate0_black": 503.0,
+   "rate_ai": 241.6,
+   "ratio_ai": 3.21,
+   "ratio0_ai": 1.71,
+   "rate0_ai": 223.3,
+   "rate_an": 698.1,
+   "ratio_an": 5.13,
+   "ratio0_an": 2.66,
+   "rate0_an": 365.6,
+   "rate_api": 33.0,
+   "ratio_api": 0.44,
+   "ratio0_api": 0.37,
+   "rate0_api": 48.5,
+   "rate_hisp": 119.0,
+   "ratio_hisp": 1.58,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "050",
+   "label": "Burglary",
+   "level": "offense",
+   "rate_white": 29.2,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 85.5,
+   "rate_black": 86.0,
+   "ratio_black": 2.94,
+   "ratio0_black": 2.85,
+   "rate0_black": 244.2,
+   "rate_ai": 72.6,
+   "ratio_ai": 2.49,
+   "ratio0_ai": 1.33,
+   "rate0_ai": 113.4,
+   "rate_an": 151.3,
+   "ratio_an": 3.21,
+   "ratio0_an": 2.42,
+   "rate0_an": 187.5,
+   "rate_api": 7.7,
+   "ratio_api": 0.26,
+   "ratio0_api": 0.3,
+   "rate0_api": 25.3,
+   "rate_hisp": 32.4,
+   "ratio_hisp": 1.11,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "060",
+   "label": "Larceny-theft",
+   "level": "offense",
+   "rate_white": 175.7,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 336.7,
+   "rate_black": 538.9,
+   "ratio_black": 3.07,
+   "ratio0_black": 3.16,
+   "rate0_black": 1063.1,
+   "rate_ai": 496.5,
+   "ratio_ai": 2.82,
+   "ratio0_ai": 1.86,
+   "rate0_ai": 626.0,
+   "rate_an": 466.1,
+   "ratio_an": 3.12,
+   "ratio0_an": 1.21,
+   "rate0_an": 650.6,
+   "rate_api": 57.8,
+   "ratio_api": 0.33,
+   "ratio0_api": 0.43,
+   "rate0_api": 143.9,
+   "rate_hisp": 185.6,
+   "ratio_hisp": 1.06,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "070",
+   "label": "Motor vehicle theft",
+   "level": "offense",
+   "rate_white": 16.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 36.6,
+   "rate_black": 58.1,
+   "ratio_black": 3.62,
+   "ratio0_black": 4.77,
+   "rate0_black": 174.7,
+   "rate_ai": 44.3,
+   "ratio_ai": 2.77,
+   "ratio0_ai": 1.74,
+   "rate0_ai": 63.6,
+   "rate_an": 72.8,
+   "ratio_an": 2.24,
+   "ratio0_an": 2.36,
+   "rate0_an": 129.0,
+   "rate_api": 5.2,
+   "ratio_api": 0.32,
+   "ratio0_api": 0.59,
+   "rate0_api": 21.5,
+   "rate_hisp": 25.1,
+   "ratio_hisp": 1.56,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "090",
+   "label": "Arson",
+   "level": "offense",
+   "rate_white": 2.5,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 5.4,
+   "rate_black": 4.9,
+   "ratio_black": 1.95,
+   "ratio0_black": 2.03,
+   "rate0_black": 11.1,
+   "rate_ai": 6.5,
+   "ratio_ai": 2.61,
+   "ratio0_ai": 1.2,
+   "rate0_ai": 6.6,
+   "rate_an": 12.4,
+   "ratio_an": 4.2,
+   "ratio0_an": 4.46,
+   "rate0_an": 10.5,
+   "rate_api": 0.9,
+   "ratio_api": 0.37,
+   "ratio0_api": 0.22,
+   "rate0_api": 1.2,
+   "rate_hisp": 2.8,
+   "ratio_hisp": 1.1,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "080",
+   "label": "Simple assault",
+   "level": "offense",
+   "rate_white": 255.5,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 371.2,
+   "rate_black": 780.2,
+   "ratio_black": 3.05,
+   "ratio0_black": 3.37,
+   "rate0_black": 1251.4,
+   "rate_ai": 830.5,
+   "ratio_ai": 3.25,
+   "ratio0_ai": 1.83,
+   "rate0_ai": 677.6,
+   "rate_an": 1912.8,
+   "ratio_an": 6.33,
+   "ratio0_an": 3.75,
+   "rate0_an": 1841.7,
+   "rate_api": 101.0,
+   "ratio_api": 0.4,
+   "ratio0_api": 0.31,
+   "rate0_api": 114.2,
+   "rate_hisp": 325.9,
+   "ratio_hisp": 1.28,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "18",
+   "label": "Drug abuse violations",
+   "level": "offense",
+   "rate_white": 230.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 452.1,
+   "rate_black": 563.2,
+   "ratio_black": 2.45,
+   "ratio0_black": 3.85,
+   "rate0_black": 1742.7,
+   "rate_ai": 573.7,
+   "ratio_ai": 2.49,
+   "ratio0_ai": 0.88,
+   "rate0_ai": 398.9,
+   "rate_an": 164.9,
+   "ratio_an": 1.68,
+   "ratio0_an": 1.18,
+   "rate0_an": 341.6,
+   "rate_api": 47.7,
+   "ratio_api": 0.21,
+   "ratio0_api": 0.2,
+   "rate0_api": 92.4,
+   "rate_hisp": 247.1,
+   "ratio_hisp": 1.07,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "210",
+   "label": "Driving under the influence",
+   "level": "offense",
+   "rate_white": 251.8,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 514.9,
+   "rate_black": 294.7,
+   "ratio_black": 1.17,
+   "ratio0_black": 0.76,
+   "rate0_black": 391.9,
+   "rate_ai": 644.2,
+   "ratio_ai": 2.56,
+   "ratio0_ai": 1.61,
+   "rate0_ai": 826.2,
+   "rate_an": 753.2,
+   "ratio_an": 1.79,
+   "ratio0_an": 1.41,
+   "rate0_an": 1132.8,
+   "rate_api": 83.2,
+   "ratio_api": 0.33,
+   "ratio0_api": 0.19,
+   "rate0_api": 96.7,
+   "rate_hisp": 314.8,
+   "ratio_hisp": 1.25,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "220",
+   "label": "Liquor law violations",
+   "level": "offense",
+   "rate_white": 29.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 261.4,
+   "rate_black": 35.0,
+   "ratio_black": 1.18,
+   "ratio0_black": 1.47,
+   "rate0_black": 383.5,
+   "rate_ai": 245.1,
+   "ratio_ai": 8.27,
+   "ratio0_ai": 2.87,
+   "rate0_ai": 751.5,
+   "rate_an": 59.4,
+   "ratio_an": 6.56,
+   "ratio0_an": 2.67,
+   "rate0_an": 491.2,
+   "rate_api": 8.6,
+   "ratio_api": 0.29,
+   "ratio0_api": 0.16,
+   "rate0_api": 40.7,
+   "rate_hisp": 25.0,
+   "ratio_hisp": 0.85,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "230",
+   "label": "Drunkenness",
+   "level": "offense",
+   "rate_white": 18.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 272.8,
+   "rate_black": 26.9,
+   "ratio_black": 1.45,
+   "ratio0_black": 1.16,
+   "rate0_black": 316.5,
+   "rate_ai": 14.5,
+   "ratio_ai": 0.77,
+   "ratio0_ai": 3.21,
+   "rate0_ai": 879.4,
+   "rate_an": 1.4,
+   "ratio_an": null,
+   "ratio0_an": 17.29,
+   "rate0_an": 49.1,
+   "rate_api": 2.4,
+   "ratio_api": 0.13,
+   "ratio0_api": 0.11,
+   "rate0_api": 28.7,
+   "rate_hisp": 15.9,
+   "ratio_hisp": 0.86,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "an"
+  },
+  {
+   "key": "150",
+   "label": "Weapons: carrying, possessing",
+   "level": "offense",
+   "rate_white": 31.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 43.6,
+   "rate_black": 189.3,
+   "ratio_black": 5.99,
+   "ratio0_black": 4.42,
+   "rate0_black": 192.4,
+   "rate_ai": 66.7,
+   "ratio_ai": 2.11,
+   "ratio0_ai": 1.15,
+   "rate0_ai": 50.0,
+   "rate_an": 57.4,
+   "ratio_an": 1.65,
+   "ratio0_an": 1.43,
+   "rate0_an": 91.5,
+   "rate_api": 10.7,
+   "ratio_api": 0.34,
+   "ratio0_api": 0.35,
+   "rate0_api": 15.1,
+   "rate_hisp": 55.9,
+   "ratio_hisp": 1.77,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "100",
+   "label": "Forgery and counterfeiting",
+   "level": "offense",
+   "rate_white": 7.9,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 33.6,
+   "rate_black": 31.6,
+   "ratio_black": 3.99,
+   "ratio0_black": 3.19,
+   "rate0_black": 107.1,
+   "rate_ai": 9.8,
+   "ratio_ai": 1.24,
+   "ratio0_ai": 0.85,
+   "rate0_ai": 28.7,
+   "rate_an": 11.4,
+   "ratio_an": 5.04,
+   "ratio0_an": 0.93,
+   "rate0_an": 13.9,
+   "rate_api": 4.8,
+   "ratio_api": 0.61,
+   "ratio0_api": 0.46,
+   "rate0_api": 15.5,
+   "rate_hisp": 15.0,
+   "ratio_hisp": 1.9,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "110",
+   "label": "Fraud",
+   "level": "offense",
+   "rate_white": 20.4,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 101.3,
+   "rate_black": 69.9,
+   "ratio_black": 3.42,
+   "ratio0_black": 3.39,
+   "rate0_black": 343.3,
+   "rate_ai": 49.6,
+   "ratio_ai": 2.43,
+   "ratio0_ai": 0.85,
+   "rate0_ai": 86.5,
+   "rate_an": 28.8,
+   "ratio_an": 1.73,
+   "ratio0_an": 0.43,
+   "rate0_an": 15.4,
+   "rate_api": 7.1,
+   "ratio_api": 0.35,
+   "ratio0_api": 0.23,
+   "rate0_api": 23.5,
+   "rate_hisp": 20.5,
+   "ratio_hisp": 1.0,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "120",
+   "label": "Embezzlement",
+   "level": "offense",
+   "rate_white": 2.1,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 5.7,
+   "rate_black": 7.3,
+   "ratio_black": 3.45,
+   "ratio0_black": 3.39,
+   "rate0_black": 19.2,
+   "rate_ai": 5.3,
+   "ratio_ai": 2.5,
+   "ratio0_ai": 0.82,
+   "rate0_ai": 4.7,
+   "rate_an": 2.5,
+   "ratio_an": 0.73,
+   "ratio0_an": 5.39,
+   "rate0_an": 3.9,
+   "rate_api": 0.8,
+   "ratio_api": 0.38,
+   "ratio0_api": 0.44,
+   "rate0_api": 2.5,
+   "rate_hisp": 1.9,
+   "ratio_hisp": 0.9,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "130",
+   "label": "Stolen property: buying, receiving",
+   "level": "offense",
+   "rate_white": 16.1,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 31.6,
+   "rate_black": 64.1,
+   "ratio_black": 3.98,
+   "ratio0_black": 4.93,
+   "rate0_black": 156.0,
+   "rate_ai": 38.9,
+   "ratio_ai": 2.41,
+   "ratio0_ai": 1.27,
+   "rate0_ai": 40.3,
+   "rate_an": 12.3,
+   "ratio_an": 2.41,
+   "ratio0_an": 0.96,
+   "rate0_an": 4.1,
+   "rate_api": 6.3,
+   "ratio_api": 0.39,
+   "ratio0_api": 0.35,
+   "rate0_api": 10.9,
+   "rate_hisp": 22.0,
+   "ratio_hisp": 1.37,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "api"
+  },
+  {
+   "key": "140",
+   "label": "Vandalism",
+   "level": "offense",
+   "rate_white": 42.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 89.9,
+   "rate_black": 119.2,
+   "ratio_black": 2.84,
+   "ratio0_black": 2.08,
+   "rate0_black": 186.6,
+   "rate_ai": 137.1,
+   "ratio_ai": 3.27,
+   "ratio0_ai": 1.71,
+   "rate0_ai": 153.1,
+   "rate_an": 388.9,
+   "ratio_an": 4.62,
+   "ratio0_an": 1.85,
+   "rate0_an": 254.2,
+   "rate_api": 14.1,
+   "ratio_api": 0.34,
+   "ratio0_api": 0.26,
+   "rate0_api": 23.8,
+   "rate_hisp": 49.8,
+   "ratio_hisp": 1.19,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "160",
+   "label": "Prostitution and commercialized vice",
+   "level": "offense",
+   "rate_white": 3.1,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 22.7,
+   "rate_black": 12.0,
+   "ratio_black": 3.87,
+   "ratio0_black": 4.69,
+   "rate0_black": 106.3,
+   "rate_ai": 2.9,
+   "ratio_ai": 0.94,
+   "ratio0_ai": 1.15,
+   "rate0_ai": 26.2,
+   "rate_an": 0.9,
+   "ratio_an": 1.41,
+   "ratio0_an": 0.72,
+   "rate0_an": 9.7,
+   "rate_api": 6.0,
+   "ratio_api": 1.94,
+   "ratio0_api": 0.71,
+   "rate0_api": 16.1,
+   "rate_hisp": 5.6,
+   "ratio_hisp": 1.82,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "an"
+  },
+  {
+   "key": "170",
+   "label": "Sex offenses (except rape, prostitution)",
+   "level": "offense",
+   "rate_white": 5.9,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 29.9,
+   "rate_black": 11.7,
+   "ratio_black": 1.98,
+   "ratio0_black": 2.31,
+   "rate0_black": 69.0,
+   "rate_ai": 11.8,
+   "ratio_ai": 2.0,
+   "ratio0_ai": 1.28,
+   "rate0_ai": 38.2,
+   "rate_an": 126.3,
+   "ratio_an": 8.97,
+   "ratio0_an": 3.89,
+   "rate0_an": 102.0,
+   "rate_api": 3.1,
+   "ratio_api": 0.53,
+   "ratio0_api": 0.35,
+   "rate0_api": 10.6,
+   "rate_hisp": 7.8,
+   "ratio_hisp": 1.32,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "301",
+   "label": "Human trafficking: commercial sex acts",
+   "level": "offense",
+   "rate_white": 0.2,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": null,
+   "rate_black": 0.8,
+   "ratio_black": 4.7,
+   "ratio0_black": null,
+   "rate0_black": null,
+   "rate_ai": 0.3,
+   "ratio_ai": 1.65,
+   "ratio0_ai": null,
+   "rate0_ai": null,
+   "rate_an": 0.9,
+   "ratio_an": null,
+   "ratio0_an": null,
+   "rate0_an": null,
+   "rate_api": 0.4,
+   "ratio_api": 2.18,
+   "ratio0_api": null,
+   "rate0_api": null,
+   "rate_hisp": 0.3,
+   "ratio_hisp": 1.42,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "white"
+  },
+  {
+   "key": "302",
+   "label": "Human trafficking: involuntary servitude",
+   "level": "offense",
+   "rate_white": 0.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": null,
+   "rate_black": 0.2,
+   "ratio_black": 3.96,
+   "ratio0_black": null,
+   "rate0_black": null,
+   "rate_ai": 0.1,
+   "ratio_ai": 1.98,
+   "ratio0_ai": null,
+   "rate0_ai": null,
+   "rate_an": null,
+   "ratio_an": null,
+   "ratio0_an": null,
+   "rate0_an": null,
+   "rate_api": 0.1,
+   "ratio_api": 1.37,
+   "ratio0_api": null,
+   "rate0_api": null,
+   "rate_hisp": 0.1,
+   "ratio_hisp": 1.79,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "black",
+   "lowest": "white"
+  },
+  {
+   "key": "200",
+   "label": "Offenses against the family and children",
+   "level": "offense",
+   "rate_white": 12.6,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 39.1,
+   "rate_black": 27.6,
+   "ratio_black": 2.19,
+   "ratio0_black": 3.01,
+   "rate0_black": 117.8,
+   "rate_ai": 76.5,
+   "ratio_ai": 6.06,
+   "ratio0_ai": 1.52,
+   "rate0_ai": 59.3,
+   "rate_an": 83.8,
+   "ratio_an": 13.74,
+   "ratio0_an": 4.26,
+   "rate0_an": 192.7,
+   "rate_api": 2.4,
+   "ratio_api": 0.19,
+   "ratio0_api": 0.42,
+   "rate0_api": 16.3,
+   "rate_hisp": 10.1,
+   "ratio_hisp": 0.8,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "an",
+   "lowest": "api"
+  },
+  {
+   "key": "240",
+   "label": "Disorderly conduct",
+   "level": "offense",
+   "rate_white": 72.1,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 189.7,
+   "rate_black": 168.3,
+   "ratio_black": 2.33,
+   "ratio0_black": 3.56,
+   "rate0_black": 675.5,
+   "rate_ai": 433.8,
+   "ratio_ai": 6.01,
+   "ratio0_ai": 2.14,
+   "rate0_ai": 407.0,
+   "rate_an": 408.7,
+   "ratio_an": 11.2,
+   "ratio0_an": 4.05,
+   "rate0_an": 420.0,
+   "rate_api": 18.8,
+   "ratio_api": 0.26,
+   "ratio0_api": 0.19,
+   "rate0_api": 35.9,
+   "rate_hisp": 72.5,
+   "ratio_hisp": 1.01,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "250",
+   "label": "Vagrancy",
+   "level": "offense",
+   "rate_white": 7.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 8.8,
+   "rate_black": 14.3,
+   "ratio_black": 2.06,
+   "ratio0_black": 4.72,
+   "rate0_black": 41.7,
+   "rate_ai": 104.2,
+   "ratio_ai": 14.97,
+   "ratio0_ai": 4.02,
+   "rate0_ai": 35.6,
+   "rate_an": 24.4,
+   "ratio_an": 4.63,
+   "ratio0_an": 23.1,
+   "rate0_an": 1.9,
+   "rate_api": 4.5,
+   "ratio_api": 0.64,
+   "ratio0_api": 0.17,
+   "rate0_api": 1.5,
+   "rate_hisp": 8.7,
+   "ratio_hisp": 1.24,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "280",
+   "label": "Curfew and loitering (under 18)",
+   "level": "offense",
+   "rate_white": 2.0,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 47.5,
+   "rate_black": 6.5,
+   "ratio_black": 3.29,
+   "ratio0_black": 2.62,
+   "rate0_black": 124.3,
+   "rate_ai": 9.4,
+   "ratio_ai": 4.73,
+   "ratio0_ai": 1.54,
+   "rate0_ai": 73.3,
+   "rate_an": 1.9,
+   "ratio_an": null,
+   "ratio0_an": 179.7,
+   "rate0_an": 22.0,
+   "rate_api": 0.8,
+   "ratio_api": 0.41,
+   "ratio0_api": 0.42,
+   "rate0_api": 20.1,
+   "rate_hisp": 1.6,
+   "ratio_hisp": 0.79,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "19",
+   "label": "Gambling",
+   "level": "offense",
+   "rate_white": 0.4,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 2.7,
+   "rate_black": 1.5,
+   "ratio_black": 3.63,
+   "ratio0_black": 9.82,
+   "rate0_black": 26.4,
+   "rate_ai": 1.9,
+   "ratio_ai": 4.6,
+   "ratio0_ai": 0.71,
+   "rate0_ai": 1.9,
+   "rate_an": 0.9,
+   "ratio_an": null,
+   "ratio0_an": 1.54,
+   "rate0_an": 0.6,
+   "rate_api": 2.1,
+   "ratio_api": 5.0,
+   "ratio0_api": 1.62,
+   "rate0_api": 4.4,
+   "rate_hisp": 1.0,
+   "ratio_hisp": 2.35,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "api",
+   "lowest": "white"
+  },
+  {
+   "key": "012",
+   "label": "Manslaughter by negligence",
+   "level": "offense",
+   "rate_white": 0.4,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 0.6,
+   "rate_black": 1.0,
+   "ratio_black": 2.51,
+   "ratio0_black": 1.66,
+   "rate0_black": 1.0,
+   "rate_ai": 1.2,
+   "ratio_ai": 3.08,
+   "ratio0_ai": 1.1,
+   "rate0_ai": 0.6,
+   "rate_an": 1.2,
+   "ratio_an": 5.63,
+   "ratio0_an": 1.54,
+   "rate0_an": 1.5,
+   "rate_api": 0.2,
+   "ratio_api": 0.46,
+   "ratio0_api": 0.41,
+   "rate0_api": 0.2,
+   "rate_hisp": 0.5,
+   "ratio_hisp": 1.31,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  },
+  {
+   "key": "260",
+   "label": "All other offenses (except traffic)",
+   "level": "offense",
+   "rate_white": 689.8,
+   "ratio_white": null,
+   "ratio0_white": null,
+   "rate0_white": 1080.7,
+   "rate_black": 1594.4,
+   "ratio_black": 2.31,
+   "ratio0_black": 3.46,
+   "rate0_black": 3736.3,
+   "rate_ai": 2568.3,
+   "ratio_ai": 3.72,
+   "ratio0_ai": 1.87,
+   "rate0_ai": 2019.7,
+   "rate_an": 2129.1,
+   "ratio_an": 2.85,
+   "ratio0_an": 1.89,
+   "rate0_an": 3708.9,
+   "rate_api": 193.4,
+   "ratio_api": 0.28,
+   "ratio0_api": 0.34,
+   "rate0_api": 368.5,
+   "rate_hisp": 651.9,
+   "ratio_hisp": 0.94,
+   "ratio0_hisp": null,
+   "rate0_hisp": null,
+   "highest": "ai",
+   "lowest": "api"
+  }
+ ],
+ "now": [
+  2023,
+  2024,
+  2025
+ ],
+ "then": [
+  2000,
+  2001,
+  2002
+ ]
+}

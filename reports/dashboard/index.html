@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US arrests by state, 2000 to 2025</title>
+<meta name="description" content="How often people in every US state were arrested from 2000 to 2025, by offense and race, on a 3D map you can play through time, with 13 common claims about race and arrests checked against FBI data.">
+<meta name="claude:search" content="Interactive 3D map of FBI arrest data for every US state from 2000 to 2025: each state is a block whose height and colour show how often residents were arrested (arrests a year for every 1,000, 10,000 or 100,000 residents, by offense), a ratio to the white rate or a share of arrests. Filter by offense and race, split blocks into race layers, turn and tilt the camera, and play a timeline to animate 26 years. Includes a flat choropleth view, state trend chart, full table, thirteen common claims about race and arrests checked against the data, and a tested forecast to 2030, and a full-moon test on daily city data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · checked: 2026-12-15 · genre: editorial (inferred) · scope: app
+ * floor: FAIL count filled in after the sweep · fixed: 20, 33, 34, 40, 48, 7a, 19, 30a, 63 · structural: 0 printed
+ * built: the project · redesign: polish · v2.0.0 */
+:root{color-scheme:light dark;
+ --font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-display:"Space Grotesk",Inter,system-ui,sans-serif;
+ --accent-strong:light-dark(#d4145f,#ff2e7e);--field:light-dark(#6a8590,#6b93a2);--on-accent:light-dark(#fff5f9,#06222e);
+ --bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e8f4f8);--soft:light-dark(#3d5964,#9fbac4);
+ --line:light-dark(#b9dbe6,#18414f);--panel:light-dark(#eef8fb,#0b2c3a);--accent:#ff2e7e;
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
+ --s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--gray:light-dark(#7d97a1,#5f7b86);
+ --hatch:light-dark(#a9c4cd,#2f5361);--mid:light-dark(#e4eef1,#2c4550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
+h1{font-size:clamp(28px,2.7vw,38px)}
+h2{font-size:clamp(19px,2vw,24px);line-height:1.2}
+h3{font-size:16px;line-height:1.3}
+a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;align-items:end;padding-top:24px;padding-bottom:16px}
+@media(max-width:900px){header{grid-template-columns:minmax(0,1fr)}}
+.sub{color:var(--soft);max-width:62ch;margin:12px 0 0;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.fig b{display:block;font:500 clamp(24px,2.6vw,32px)/1 var(--font-display)}
+.fig span{display:block;color:var(--soft);font-size:13px;line-height:1.4;margin-top:4px}
+.bar{background:var(--bg);border-block:1px solid var(--line);padding:12px 0;z-index:5}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+.ctl label,.lab{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+select,button,input{font:inherit;color:inherit}
+select{min-height:44px;padding:8px 12px;border:1px solid var(--field);border-radius:8px;background:var(--panel);font-size:16px;max-width:100%;width:min(300px,100%)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.seg button{min-height:38px;border:0;border-radius:7px;padding:8px 12px;background:none;cursor:pointer;font-size:14px}
+.seg button:hover:not(:disabled):not([aria-pressed=true]){background:var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:disabled,.tog:disabled{opacity:.36;cursor:not-allowed}
+.tog{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:8px 12px;cursor:pointer;font-size:14px}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;padding-top:20px;padding-bottom:8px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.note{color:var(--soft);font-size:14px;margin:4px 0 0;max-width:64ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 12px}
+.tools .grp{display:contents}
+.hs{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);min-height:44px}
+.hs input{width:96px;accent-color:var(--accent)}
+#stage{position:relative;width:100%;aspect-ratio:1.75;min-height:300px;max-height:560px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 45%,var(--panel),var(--bg))}
+#gl{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#gl.drag{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;transform:translate(-50%,-100%);font:600 13px/1.2 var(--font-body);color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 7px var(--bg)}
+#labels span.sel::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:4px;vertical-align:0}
+.wm{position:absolute;right:16px;bottom:4px;font:600 clamp(52px,8vw,96px)/1 var(--font-display);opacity:.13;pointer-events:none;font-variant-numeric:tabular-nums}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:20px;line-height:1;cursor:pointer}
+.hint{position:absolute;left:14px;bottom:10px;margin:0;font-size:13px;color:var(--soft);pointer-events:none;max-width:55%}
+#loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--soft)}
+#map{width:100%;display:block;margin-top:4px;overflow:visible}
+#map .st{stroke:var(--bg);stroke-width:.9;cursor:pointer}
+#map .st:hover,#map .st:focus{stroke:var(--ink);stroke-width:1.8;outline:none}
+#map .sel{stroke:var(--accent)!important;stroke-width:2.8!important}
+#map .yr{font:600 76px/1 var(--font-display);fill:var(--ink);opacity:.13}
+#map .dcl{font-size:15px;fill:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;font-size:13px;color:var(--soft);margin-top:12px}
+.ramp{display:flex}
+.ramp i{display:block;width:clamp(40px,5.4vw,56px);height:12px}
+.ramp i:first-child{border-radius:3px 0 0 3px}.ramp i:last-child{border-radius:0 3px 3px 0}
+.ticks{display:flex;font-size:12px;font-variant-numeric:tabular-nums;height:16px}
+.ticks span{width:clamp(40px,5.4vw,56px);text-align:right;transform:translateX(50%)}
+.nd,.chip{display:inline-flex;gap:8px;align-items:center}
+.legend>div{padding-right:24px}
+.lcap{flex-basis:100%;color:var(--ink);font-size:13px;margin-bottom:-4px}
+.nd .hx{width:24px;height:12px;border-radius:3px;background:repeating-linear-gradient(-45deg,var(--hatch) 0 2px,var(--panel) 2px 5px)}
+.chip i{width:12px;height:12px;border-radius:3px}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"btn svg" "spd rng" ". lab";gap:8px 12px;align-items:center;margin-top:12px}
+@media(max-width:600px){.tl{grid-template-areas:"btn spd" "svg svg" "rng rng" "lab lab"}}
+.tbtn{grid-area:btn;display:flex;gap:8px;align-items:center}
+#speed{grid-area:spd;justify-self:start}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent-strong);color:var(--on-accent);cursor:pointer;display:grid;place-items:center}
+.play:hover{filter:brightness(1.08)}
+.step{width:40px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:grid;place-items:center}
+.play svg,.step svg{display:block;pointer-events:none}
+.step:hover,.zoom button:hover,.tog:hover:not(:disabled):not([aria-pressed=true]){background:var(--line)}
+button{transition:background-color .15s,color .15s,transform .1s}
+button:not(:disabled):active{transform:scale(.96)}
+#tlsvg{grid-area:svg;width:100%;height:58px;display:block;cursor:pointer;touch-action:pan-y}
+#tlsvg text{font-size:11px;fill:var(--soft);font-family:var(--font-body)}
+#yr{grid-area:rng;width:100%;margin:0;accent-color:var(--accent);height:24px}
+.tlab{grid-area:lab;font-size:12px;color:var(--soft)}
+#speed button{min-height:32px;padding:4px 8px;font-size:13px}
+aside h2{font-size:22px}
+.big{font:500 clamp(36px,4vw,48px)/1 var(--font-display);margin:8px 0 4px}
+.meta{color:var(--soft);font-size:14px}
+.chart{width:100%;display:block}
+.chart text{fill:var(--soft);font-size:12px;font-family:var(--font-body)}
+.chart .lbl{fill:var(--ink);font-weight:500}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px;line-height:1.25}
+.row .track{display:flex;align-items:center;gap:8px}
+.row .fill{height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.row .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec{padding-block:24px;border-top:1px solid var(--line)}
+details summary{cursor:pointer;font:500 20px/1.2 var(--font-display);padding:12px 0;min-height:44px}
+.scroll{overflow-x:auto}
+.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th button{all:unset;cursor:pointer;color:var(--soft);font-weight:600}
+th button:focus-visible{outline:3px solid var(--accent)}
+td.dim{color:var(--soft)}
+tr.us td{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 36px}
+.cols p,.cols li{color:var(--soft);font-size:15px}
+.cols h3{margin-bottom:8px}
+.cols ul{padding-left:20px;margin:0}
+.claim{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 28px;padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.claim{grid-template-columns:minmax(0,1fr)}}
+.verdict{font:600 17px/1.25 var(--font-display);display:flex;gap:12px;align-items:center}
+.verdict i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:15px}
+.claim h3{font-size:19px;margin-bottom:8px}
+.claim p{margin:0;max-width:70ch}
+.claim .src{color:var(--soft);font-size:13px;margin-top:8px}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 44px;margin-top:20px}
+.prof h3{font-size:19px}
+.pbig{font:500 36px/1 var(--font-display);margin:8px 0 2px}
+#htab td.hi{font-weight:600;box-shadow:inset 0 -3px 0 var(--accent)}
+#htab tr.grp td{font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:28px 32px;margin-top:8px}
+.fgrid h3{font-size:16px}
+.fgrid .pbig{font-size:26px}
+.fgrid svg{width:100%;height:140px;display:block;margin-top:8px}
+.fgrid text{fill:var(--soft);font-size:11px;font-family:var(--font-body)}
+.jump{display:inline-block;margin-top:12px;font-weight:600}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.4;max-width:270px;opacity:0;transition:opacity .1s}
+#tip b{font-weight:600}
+#tip svg{display:block;margin-top:8px}
+footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div>
+  <h1>Arrests per person in the US fell by more than half from 2000 to 2025</h1>
+  <p class="sub">FBI arrest counts reported by police in every state, joined to Census population. Pick an offense and a group of people, then press play to watch 26 years rise and fall across the map.</p>
+  <a class="jump" href="#race-claims">Check 13 claims about race and arrests</a>
+ </div>
+ <div class="figs" id="figs"></div>
+</header>
+
+<div class="bar">
+ <div class="wrap ctl">
+  <div><label for="off">Offense</label><select id="off"></select></div>
+  <div><span class="lab" id="racel">People</span><div class="seg" id="race" role="group" aria-labelledby="racel"></div></div>
+  <div><span class="lab" id="measl">Show</span><div class="seg" id="meas" role="group" aria-labelledby="measl"></div></div>
+ </div>
+</div>
+
+<main class="wrap">
+ <section aria-labelledby="mt">
+  <h2 id="mt"></h2>
+  <p class="note" id="mnote"></p>
+  <div class="tools">
+   <div class="seg" id="view" role="group" aria-label="Map view"><button type="button" data-k="3d">3D</button><button type="button" data-k="flat">Flat</button></div>
+   <div class="grp" id="tools3d">
+    <div class="seg" id="cam" role="group" aria-label="Camera angle"><button type="button" data-k="tilt">Tilt</button><button type="button" data-k="top">Top</button><button type="button" data-k="low">Low</button></div>
+    <button type="button" class="tog" id="spin" aria-pressed="false">Spin</button>
+    <div class="seg" id="lay" role="group" aria-label="Blocks"><button type="button" data-k="value">Colour by value</button><button type="button" data-k="race">Split by race</button></div>
+    <button type="button" class="tog" id="ghost" aria-pressed="false">2000 level</button>
+    <label class="hs">Height <input type="range" id="hs" min="0.4" max="2" step="0.1" value="1"></label>
+   </div>
+  </div>
+  <div id="stage">
+   <p id="loading">Loading 26 years of arrest data…</p>
+   <canvas id="gl" role="img"></canvas>
+   <div id="labels"></div>
+   <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+   <div class="wm" id="wm"></div>
+   <p class="hint" id="hint"></p>
+  </div>
+  <svg id="map" role="group" aria-labelledby="mt" hidden></svg>
+  <div class="legend" id="legend"></div>
+  <div class="tl">
+   <div class="tbtn">
+    <button class="play" id="play" type="button" aria-label="Play years 2000 to 2025"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+    <button class="step" id="back" type="button" aria-label="Previous year"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="step" id="fwd" type="button" aria-label="Next year"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   </div>
+   <svg id="tlsvg" aria-hidden="true"></svg>
+   <div class="seg" id="speed" role="group" aria-label="Playback speed"><button type="button" data-k="0.5">Slow</button><button type="button" data-k="1">Normal</button><button type="button" data-k="2">Fast</button></div>
+   <input type="range" id="yr" min="2000" max="2025" step="1" value="2025" aria-label="Year">
+   <div class="tlab" id="tlab"></div>
+  </div>
+ </section>
+ <aside aria-live="polite">
+  <label class="lab" for="pick">State</label>
+  <select id="pick"></select>
+  <h2 id="sname" style="margin-top:16px">United States</h2>
+  <div class="big" id="sval"></div>
+  <div class="meta" id="smeta"></div>
+  <h3 style="margin-top:20px" id="ttitle"></h3>
+  <svg class="chart" id="trend" height="200" role="img" aria-label="Trend chart"></svg>
+  <h3 style="margin-top:16px" id="btitle"></h3>
+  <div class="rows" id="bars"></div>
+  <p class="note" id="bnote"></p>
+ </aside>
+</main>
+
+
+<section class="wrap sec" id="race-claims" aria-labelledby="ch">
+ <h2 id="ch">Common claims about race and arrests, checked against the data</h2>
+ <p class="note" id="clead"></p>
+ <div id="clist"></div>
+</section>
+
+<section class="wrap sec" aria-labelledby="ph">
+ <h2 id="ph">What each group is arrested for most</h2>
+ <p class="note" id="plead"></p>
+ <div class="prof" id="prof"></div>
+</section>
+
+<section class="wrap sec" aria-labelledby="hh">
+ <h2 id="hh">Which group is arrested most often for each offense</h2>
+ <p class="note" id="hlead"></p>
+ <div class="seg" id="hmode" role="group" aria-label="Numbers in the table" style="margin:12px 0;width:max-content;max-width:100%"><button type="button" data-k="n">How often</button><button type="button" data-k="x">Times the white rate</button></div>
+ <div class="scroll"><table id="htab"></table></div>
+ <p class="note" id="hnote"></p>
+</section>
+
+<section class="wrap sec" aria-labelledby="fh">
+ <h2 id="fh">Where arrest rates are heading: a tested forecast to 2030</h2>
+ <p class="note" id="flead"></p>
+ <div class="seg" id="fkey" role="group" aria-label="Offense" style="margin:12px 0;width:max-content;max-width:100%"><button type="button" data-k="ALL">All offenses</button><button type="button" data-k="Violent crime">Violent crime</button><button type="button" data-k="Property crime">Property crime</button><button type="button" data-k="Drug offenses">Drugs</button></div>
+ <div class="fgrid" id="fgrid"></div>
+ <p class="note" id="fnote"></p>
+</section>
+
+
+<section class="wrap sec" aria-labelledby="mh">
+ <h2 id="mh">Does the full moon bring more crime? No.</h2>
+ <div class="claim" style="border-top:0"><div class="verdict"><i aria-hidden="true">✗</i>False</div><div><h3>“More crime happens around a full moon.”</h3><p id="mlead"></p><p class="src" id="msrc"></p></div></div>
+ <div class="fgrid" id="mgrid"></div>
+ <div class="scroll" style="margin-top:20px"><table id="mtab"></table></div>
+ <p class="note" id="mnote2"></p>
+</section>
+
+<section class="wrap sec">
+ <details id="tbl"><summary>Table of every state for this selection</summary>
+  <div class="scroll"><table id="table"></table></div>
+ </details>
+</section>
+
+<section class="wrap sec">
+ <h2 style="margin-bottom:16px">How to read these numbers</h2>
+ <div class="cols">
+  <div><h3>What is counted</h3><p>Arrests, not people: someone arrested twice counts twice, under the most serious offense. Police agencies send these counts to the FBI’s Uniform Crime Reporting program voluntarily, so rates here use only agencies that reported all twelve months, divided by the population those agencies serve. “All offenses” leaves out runaways and suspicion, which are not crimes and which the FBI stopped collecting in 2010.</p></div>
+  <div><h3>Where data is thin</h3><ul>
+   <li>States are hatched when the agencies reporting all year serve under 60% of residents.</li>
+   <li>Florida sent no age, sex and race arrest data before 2017, and Illinois mostly only Chicago’s until 2022.</li>
+   <li>DC’s police sent none before 2022. DC’s rate is high partly because its arrests include commuters and visitors.</li>
+   <li>2021 is thin because many large agencies, including those of California, New York and Pennsylvania, were switching to the FBI’s new reporting system.</li></ul></div>
+  <div><h3>Race and ethnicity</h3><p>Officers record race in four groups; Asian includes Pacific Islander. Hispanic origin is a separate question, recorded widely only from 2017, so most Hispanic people also appear as White. Rates use Census single-race populations. For American Indian or Alaska Native, only non-Hispanic residents are counted: the Census now counts about 4.7 million Hispanic people of Indigenous Latin American origin in this group (0.6 million in 2000), and police rarely record them as American Indian, so counting them would make the group’s arrest rate look lower than it is. A state’s rate assumes the reporting agencies serve a population with the state’s racial mix, which is weakest where tribal lands are policed by agencies that do not report. Groups with fewer than 10 arrests are not shown.</p></div>
+  <div><h3>Reading the 3D map</h3><p>Block height and colour show the same number, and heights use one scale for all 26 years, so playing the timeline shows real change. Tall blocks in front can hide short ones behind: turn the map, use the top view, or switch to the flat map and the table for exact values. Arrest rates reflect offending, but also where police patrol and what they prioritise; they are not a measure of crime.</p></div>
+ </div>
+</section>
+
+<footer class="wrap">
+ Sources: <a href="https://cde.ucr.cjis.gov/LATEST/webapp/#/pages/downloads">FBI Crime Data Explorer, Arrest (ASR) master files 2000 to 2025</a>; <a href="https://www.census.gov/programs-surveys/popest.html">U.S. Census Bureau population estimates</a> (intercensal 2000 to 2019, Vintage 2025); state outlines from us-atlas 3.0.1 (Census cartographic boundaries). State totals agree with the FBI’s own published figures within about 1%. <span id="built"></span>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script src="geo.js"></script>
+<script src="data.js"></script>
+<script src="findings.js"></script>
+<script src="forecast.js"></script>
+<script src="moon.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js"></script>
+<script>
+{
+const A = window.ARR, G = window.GEO;
+const Y = A.years, S = A.states, NY = Y.length, Y0 = Y[0], Y1 = Y[NY - 1];
+const RACES = [
+ {k:'all', label:'All people'}, {k:'white', label:'White', c:'--s1'}, {k:'black', label:'Black', c:'--s2'},
+ {k:'aian', label:'American Indian or Alaska Native', short:'Am. Indian / Alaska Native', c:'--s3'},
+ {k:'api', label:'Asian or Pacific Islander', short:'Asian / Pacific Isl.', c:'--s4'},
+ {k:'hisp', label:'Hispanic (any race)', short:'Hispanic', c:'--s5'}];
+const MEAS = [{k:'rate', label:'How often'},{k:'ratio', label:'Times the white rate'}, {k:'share', label:'Share of arrests'}];
+const st = {year:Y1, key:'ALL', race:'all', meas:'rate', sel:'US', view:'3d', lay:'value', ghost:false, spin:false, hs:1, speed:1, cam:'tilt'};
+const fmt = d3.format(',.0f'), pct = d3.format('.0%'), x1 = v => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
+// rates (stored per 100,000) read as "N in B": N arrests a year for every B residents. B is a power of ten fixed
+// per offense, the smallest of 100, 1,000, 10,000 and 100,000 at which the US rate reads 10 or more, so every
+// group, state and year of one offense shares one base and N is a whole number
+const BASES = [100, 1e3, 1e4, 1e5], baseMemo = {};
+const baseOf = (k = st.key) => baseMemo[k] || (baseMemo[k] = BASES.find(b => (A.data[k] ? A.data[k].rate[at('US', Y1)] : 0) * b / 1e5 >= 10) || 1e5);
+const nOf = (v, k = st.key) => v * baseOf(k) / 1e5;
+const whole = (v, k = st.key) => { const n = nOf(v, k); return n >= 0.5 ? fmt(n) : 'under 1'; };
+const inB = (v, k = st.key) => v > 0 ? `${whole(v, k)} in ${fmt(baseOf(k))}` : '–';
+const perTxt = (v, k = st.key, who = 'residents') => { const n = Math.round(nOf(v, k)); return `${n >= 1 ? fmt(n) : 'under 1'} arrest${n === 1 ? '' : 's'} a year for every ${fmt(baseOf(k))} ${who}`; };
+const probe = document.body.appendChild(document.createElement('i')); probe.hidden = true;
+const col = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = matchMedia('(pointer: coarse)').matches;
+const keyOf = k => A.keys.find(d => d.k === k);
+const at = (s, y) => S.indexOf(s) * NY + (y - Y0);
+const raceLabel = k => RACES.find(r => r.k === k).label;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+// value of a state-year under a selection, or {miss: reason}
+function value(s, y, o = st) {
+ const D = A.data[o.key], i = at(s, y), cov = A.quality.cov[i];
+ if (cov == null || cov < A.thresholds.cov) return {miss:'Too little reported'};
+ if (o.race === 'all') return o.meas === 'rate' ? ok(D.rate[i]) : {miss:'Pick a group of people'};
+ const rq = o.race === 'hisp' ? A.quality.eth[i] : A.quality.race[i];
+ const th = o.race === 'hisp' ? A.thresholds.eth : A.thresholds.race;
+ if (rq == null || rq < th) return {miss: o.race === 'hisp' ? 'Ethnicity not recorded' : 'Race not recorded'};
+ const sh = D['share_' + o.race][i];
+ if ((sh || 0) * (D.arrests[i] || 0) < 10) return {miss:'Fewer than 10 arrests'};
+ if (o.meas === 'rate') return ok(D['rate_' + o.race][i]);
+ if (o.meas === 'share') return ok(sh);
+ if (o.race === 'white' || o.race === 'hisp') return {miss:'Not compared'};
+ const w = D.rate_white[i], r = D['rate_' + o.race][i];
+ return w && r != null ? ok(r / w) : {miss:'No white rate'};
+}
+function ok(v) { return v == null || !isFinite(v) ? {miss:'No data'} : {v}; }
+const show = (v, m = st.meas) => m === 'rate' ? inB(v) :m === 'share' ? pct(v) : x1(v) + '×';
+const stackOK = () => st.race === 'all' && st.meas === 'rate';
+
+// ---------- controls
+const off = $('off');
+let opts = '';
+A.keys.forEach((k, j) => {
+ if (k.level === 'all') opts += `<option value="ALL">All offenses</option>`;
+ if (k.level === 'group') opts += `<optgroup label="${esc(k.label)}"><option value="${esc(k.k)}">All ${esc(k.label.toLowerCase())}</option>`;
+ if (k.level === 'offense') { opts += `<option value="${esc(k.k)}">${esc(k.label)}</option>`;
+  const n = A.keys[j + 1]; if (!n || n.level !== 'offense') opts += '</optgroup>'; }
+});
+off.innerHTML = opts;
+off.onchange = () => { st.key = off.value; render(); };
+$('pick').innerHTML = S.map(s => `<option value="${s}">${esc(A.names[s])}</option>`).join('');
+$('pick').onchange = e => { st.sel = e.target.value; aim(); render(); };
+const raceEl = $('race'), measEl = $('meas');
+raceEl.innerHTML = RACES.map(r => `<button type="button" data-k="${r.k}">${r.short || r.label}</button>`).join('');
+measEl.innerHTML = MEAS.map(m => `<button type="button" data-k="${m.k}">${m.label}</button>`).join('');
+const onSeg = (el, f) => el.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) f(b.dataset.k); };
+onSeg(raceEl, k => { st.race = k; if (k === 'all') st.meas = 'rate';
+ if (st.meas === 'ratio' && (k === 'white' || k === 'hisp')) st.meas = 'rate'; render(); });
+onSeg(measEl, k => { st.meas = k; render(); });
+onSeg($('view'), k => { st.view = k; render(); });
+onSeg($('cam'), k => { st.cam = k; preset(); render(); });
+onSeg($('lay'), k => { st.lay = k; render(); });
+onSeg($('speed'), k => { st.speed = +k; render(); });
+$('spin').onclick = () => { st.spin = !st.spin; render(); };
+$('ghost').onclick = () => { st.ghost = !st.ghost; render(); };
+$('hs').oninput = e => { st.hs = +e.target.value; fitCam(); render(); };
+const yr = $('yr');
+function setYear(y) { y = Math.max(Y0, Math.min(Y1, y)); if (y === st.year) return; st.year = y; yr.value = y; render(true); }
+yr.oninput = () => setYear(+yr.value);
+let timer = null;
+const play = $('play');
+const ICON = {play: play.innerHTML, pause: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.5" height="13" rx="1" fill="currentColor"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1" fill="currentColor"/></svg>'};
+function stop() { clearTimeout(timer); timer = null; play.innerHTML = ICON.play; play.setAttribute('aria-label', 'Play years 2000 to 2025'); }
+function tick() { if (st.year >= Y1) return stop(); setYear(st.year + 1); timer = setTimeout(tick, 1000 / st.speed); }
+play.onclick = () => {
+ if (timer) return stop();
+ if (st.year >= Y1) setYear(Y0);
+ play.innerHTML = ICON.pause; play.setAttribute('aria-label', 'Pause');
+ timer = setTimeout(tick, 700 / st.speed);
+};
+$('back').onclick = () => { stop(); setYear(st.year - 1); };
+$('fwd').onclick = () => { stop(); setYear(st.year + 1); };
+
+// ---------- headline figures (US, all offenses)
+{
+ const D = A.data.ALL, u = y => at('US', y);
+ const r0 = D.rate[u(Y0)], r1 = D.rate[u(Y1)], bw = y => D.rate_black[u(y)] / D.rate_white[u(y)];
+ const figs = [
+  [inB(r1, 'ALL'), `arrests a year for every ${fmt(baseOf('ALL'))} residents in ${Y1}, down from ${whole(r0, 'ALL')} in ${Y0}`],
+  [x1(bw(Y1)) + ' times', `the Black arrest rate compared with the white rate (${x1(bw(Y0))} times in ${Y0})`],
+  [pct(D.share_juvenile[u(Y1)]), `of arrests were of people under 18, against ${pct(D.share_juvenile[u(Y0)])} in ${Y0}`],
+  [pct(1 - D.share_male[u(Y1)]), `of arrests were of women, up from ${pct(1 - D.share_male[u(Y0)])} in ${Y0}`]];
+ $('figs').innerHTML = figs.map(f => `<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ $('built').textContent = 'Data built ' + A.built + '.';
+}
+
+// ---------- colour scale, shared by both views
+let scale = null, cls = [], vmax = 1;
+const RAMP = ['#b6d5f8', '#84b9f3', '#519ced', '#257de0', '#1b64be', '#0f4a96', '#0e3d7e'];
+const RAMP_D = ['#143a5c', '#1a4f82', '#1f63b0', '#2b7bd8', '#4f98ea', '#7cb5f2', '#b0d3f8'];
+function buildScale() {
+ const vals = [];
+ for (const s of S) if (s !== 'US') for (const y of Y) { const r = value(s, y); if (r.v != null) vals.push(r.v); }
+ vals.sort(d3.ascending);
+ vmax = vals.length ? vals[vals.length - 1] : 1;
+ if (st.meas === 'ratio') {
+  const t = [0.5, 0.8, 1.25, 2, 3, 5];
+  const cols = isDark() ? ['#338ced', '#25588a', col('--mid'), '#7a3b39', '#a8423f', '#d4504c', '#f0706b']
+                        : ['#257de0', '#9dc8f7', col('--mid'), '#f6b8b0', '#ef8a80', '#e15a55', '#b8302f'];
+  scale = d3.scaleThreshold(t, cols); cls = cols.map((c, i) => [c, t[i - 1]]); return;
+ }
+ const ramp = isDark() ? RAMP_D : RAMP;
+ if (!vals.length) { scale = () => ramp[0]; cls = []; return; }
+ const raw = [1, 2, 3, 4, 5, 6].map(k => d3.quantileSorted(vals, k / 7));
+ // rate breaks fall on whole numbers of arrests per base, so the legend reads in the same units as everything else
+ const niceRate = v => { const b = baseOf(), n = v * b / 1e5, r = n < 100 ? Math.max(1, Math.round(n)) : +d3.format('.2r')(n); return r * 1e5 / b; };
+ const nice = raw.map(v => st.meas === 'share' ? Math.round(v * 100) / 100 : niceRate(v));
+ const t = [...new Set(nice)].filter(v => v > 0);
+ const r = ramp.slice(ramp.length - t.length - 1);
+ scale = d3.scaleThreshold(t, r); cls = r.map((c, i) => [c, t[i - 1]]);
+}
+
+// ---------- flat map
+const svg = d3.select('#map').attr('viewBox', `0 0 ${G.w} ${G.h}`);
+const pat = svg.append('defs').append('pattern').attr('id', 'hatch').attr('width', 7).attr('height', 7)
+ .attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)');
+const hbg = pat.append('rect').attr('width', 7).attr('height', 7);
+const hln = pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 7).attr('stroke-width', 2.4);
+const yrText = svg.append('text').attr('class', 'yr').attr('x', G.w - 6).attr('y', G.h - 8).attr('text-anchor', 'end');
+const codes = Object.keys(G.paths).filter(c => c !== 'DC');
+function hookup(sel, codeOf) {
+ sel.attr('tabindex', 0).attr('role', 'button')
+  .on('click', (e, d) => select(codeOf(d)))
+  .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(codeOf(d)); } })
+  .on('mousemove', (e, d) => tip(e, codeOf(d))).on('mouseleave', hideTip)
+  .on('focus', function (e, d) { const b = this.getBoundingClientRect(); tip({clientX: b.x + b.width / 2, clientY: b.y + b.height / 2}, codeOf(d)); })
+  .on('blur', hideTip);
+}
+const paths = svg.append('g').selectAll('path').data(codes).join('path').attr('class', 'st').attr('d', c => G.paths[c]);
+hookup(paths, c => c);
+const dcPath = svg.append('path').attr('d', G.paths.DC);
+svg.append('line').attr('x1', 830).attr('y1', 268).attr('x2', 896).attr('y2', 300).attr('stroke', 'var(--soft)').attr('stroke-width', 1);
+const dc = svg.append('rect').datum('DC').attr('class', 'st').attr('x', 896).attr('y', 291).attr('width', 20).attr('height', 20).attr('rx', 4);
+hookup(dc, () => 'DC');
+svg.append('text').attr('class', 'dcl').attr('x', 922).attr('y', 306).text('DC');
+function select(c) { st.sel = st.sel === c ? 'US' : c; aim(); render(); }
+
+function drawMap(anim) {
+ hbg.attr('fill', col('--panel')); hln.attr('stroke', col('--hatch')); dcPath.attr('fill', col('--ink'));
+ const fill = c => { const r = value(c, st.year); return r.v != null ? scale(r.v) : 'url(#hatch)'; };
+ const label = c => { const r = value(c, st.year); return `${A.names[c]}: ${r.v != null ? show(r.v) : r.miss}`; };
+ const go = s => (anim && !reduced ? s.transition().duration(420) : s).attr('fill', fill);
+ go(paths); go(dc);
+ paths.attr('aria-label', label).classed('sel', c => c === st.sel);
+ dc.attr('aria-label', label).classed('sel', st.sel === 'DC');
+ yrText.text(st.year);
+}
+
+// ---------- 3D map
+const has3D = (() => { try { const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
+if (!has3D) st.view = 'flat';
+const CX = G.w / 2, CY = G.h / 2, HMAX = 170;
+const PRE = {tilt: {th: 0, ph: 0.9}, top: {th: 0, ph: 0.02}, low: {th: -0.5, ph: 1.16}};
+const cam = {th: -0.4, ph: 0.25, r: 1.3, tx: 0, tz: 0, fit: 0, ox: 0, oy: 0, oz: 0, th0: 0}, camT = {...PRE.tilt, r: 1, tx: 0, tz: 0, fit: 0, ox: 0, oy: 0, oz: 0, th0: 0};
+if (reduced) Object.assign(cam, camT);
+let T = null;
+const ringArea = r => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]); return a / 2; };
+function inside(p, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j];
+ if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+const ringsOf = d => d.split('M').filter(Boolean).map(s => s.replace(/Z/g, '').split('L').map(p => { const q = p.split(','); return [+q[0] - CX, CY - +q[1]]; })).filter(r => r.length > 2);
+const biggest = rs => rs.reduce((a, b) => Math.abs(ringArea(b)) > Math.abs(ringArea(a)) ? b : a);
+function shapesOf(rs) {
+ const V = r => r.map(p => new THREE.Vector2(p[0], p[1])), sg = Math.sign(ringArea(biggest(rs)));
+ const solids = rs.filter(r => Math.sign(ringArea(r)) === sg).map(r => ({r, s: new THREE.Shape(V(r))}));
+ for (const h of rs.filter(r => Math.sign(ringArea(r)) !== sg)) { const o = solids.find(s => inside(h[0], s.r)); if (o) o.s.holes.push(new THREE.Path(V(h))); }
+ return solids.map(s => s.s);
+}
+function centroid(rs) { const r = biggest(rs); let x = 0, y = 0, a = 0;
+ for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const f = r[j][0] * r[i][1] - r[i][0] * r[j][1]; x += (r[j][0] + r[i][0]) * f; y += (r[j][1] + r[i][1]) * f; a += f; }
+ return [x / (3 * a), -y / (3 * a)]; }
+
+function init3D() {
+ const canvas = $('gl');
+ const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1.6, 20, 9000);
+ const hemi = new THREE.HemisphereLight(0xffffff, 0x50606a, 2.2);
+ const sun = new THREE.DirectionalLight(0xffffff, 1.3);
+ sun.position.set(-260, 620, 360); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006;
+ Object.assign(sun.shadow.camera, {left: -700, right: 700, top: 600, bottom: -600, near: 100, far: 2200});
+ const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({opacity: 0.16}));
+ ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+ scene.add(hemi, sun, ground);
+ const hc = document.createElement('canvas'); hc.width = hc.height = 16;
+ const htex = new THREE.CanvasTexture(hc); htex.wrapS = htex.wrapT = THREE.RepeatWrapping; htex.repeat.set(1 / 7, 1 / 7); htex.colorSpace = THREE.SRGBColorSpace;
+ T = {renderer, scene, camera, hemi, ground, hc, htex, units: [], U: {}, pick: [], dirty: true, last: performance.now(), w: 1, h: 1, fit: 1300,
+  raceMats: RACES.slice(1, 5).map(() => new THREE.MeshLambertMaterial()), capMat: new THREE.MeshLambertMaterial(), missMat: new THREE.MeshLambertMaterial({map: htex}),
+  ghostMat: new THREE.LineBasicMaterial({transparent: true, opacity: 0.95}), lab: [], hover: null, stack: false,
+  ray: new THREE.Raycaster(), ndc: new THREE.Vector2(), v3: new THREE.Vector3()};
+ const t0 = performance.now() + 250;
+ const unit = (c, rs) => {
+  const geo = new THREE.ExtrudeGeometry(shapesOf(rs), {depth: 1, bevelEnabled: false}); geo.rotateX(-Math.PI / 2);
+  const pos = []; for (const r of rs) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; pos.push(p[0], 0, -p[1], q[0], 0, -q[1]); });
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const mat = new THREE.MeshLambertMaterial({color: RAMP[0]}), mesh = new THREE.Mesh(geo, mat);
+  const sl = T.raceMats.map(m => new THREE.Mesh(geo, [T.capMat, m]));
+  for (const m of [mesh, ...sl]) { m.castShadow = m.receiveShadow = true; m.userData.c = c; m.scale.y = 0.01; }
+  sl.forEach(m => m.visible = false);
+  const topMat = new THREE.LineBasicMaterial(), top = new THREE.LineSegments(lg, topMat), gh = new THREE.LineSegments(lg, T.ghostMat);
+  gh.visible = false; scene.add(mesh, top, gh, ...sl);
+  const [x, z] = centroid(rs);
+  const u = {c, mesh, mat, sl, top, topMat, gh, x, z, h: 0, ht: 0, g: 0, gt: null, sh: [0, 0, 0, 0], sht: [0, 0, 0, 0],
+   colT: new THREE.Color(RAMP[0]), miss: false, stack: false, start: reduced ? 0 : t0 + (x + CX) / G.w * 900};
+  T.units.push(u); T.U[c] = u; T.pick.push(mesh, ...sl);
+ };
+ T.samp = []; T.f = 1; T.fT = 1;
+ for (const c of codes) { const rs = ringsOf(G.paths[c]); unit(c, rs); for (const r of rs) r.forEach((p, i) => { if (i % 5 === 0) T.samp.push([p[0], -p[1]]); }); }
+ T.samp.push([916 - CX, 311 - CY], [896 - CX, 291 - CY]);
+ unit('DC', [[[896 - CX, CY - 291], [916 - CX, CY - 291], [916 - CX, CY - 311], [896 - CX, CY - 311]]]);
+ const lead = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(830 - CX, 0.6, 268 - CY), new THREE.Vector3(896 - CX, 0.6, 300 - CY)]);
+ T.lead = new THREE.Line(lead, new THREE.LineBasicMaterial()); scene.add(T.lead);
+ const dcl = new THREE.Mesh(new THREE.ExtrudeGeometry(shapesOf(ringsOf(G.paths.DC)), {depth: 0.6, bevelEnabled: false}).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial());
+ T.dcReal = dcl; scene.add(dcl);
+ bind3D(canvas);
+ const ro3 = new ResizeObserver(() => { const b = $('stage').getBoundingClientRect(); if (!b.width) return;
+  T.w = b.width; T.h = b.height; renderer.setSize(b.width, b.height, false); camera.aspect = b.width / b.height; camera.updateProjectionMatrix();
+  fitCam(); if (!cam.fit) for (const p of ['fit', 'ox', 'oy', 'oz', 'th0']) cam[p] = camT[p]; T.dirty = true; });
+ ro3.observe($('stage'));
+ requestAnimationFrame(frame);
+}
+
+function theme3D() {
+ const dk = isDark(), bg = new THREE.Color(col('--bg')), ink = col('--ink'), acc = col('--accent');
+ T.hemi.intensity = dk ? 2.0 : 2.2; T.hemi.groundColor.set(dk ? 0x1a2a33 : 0x50606a);
+ T.ground.material.opacity = dk ? 0.4 : 0.16;
+ T.raceMats.forEach((m, j) => m.color.set(col(RACES[j + 1].c))); T.capMat.color.set(dk ? '#2b4753' : '#f3f8fa');
+ T.ghostMat.color.set(acc); T.lead.material.color.set(col('--soft')); T.dcReal.material.color.set(ink);
+ for (const u of T.units) u.topMat.color.set(u.c === st.sel ? acc : u.c === T.hover ? ink : bg);
+ const g = T.hc.getContext('2d'); g.fillStyle = col('--panel'); g.fillRect(0, 0, 16, 16);
+ g.strokeStyle = col('--hatch'); g.lineWidth = 4; g.beginPath(); for (const o of [-16, 0, 16]) { g.moveTo(o, 16); g.lineTo(o + 16, 0); } g.stroke();
+ T.htex.needsUpdate = true; T.dirty = true;
+}
+
+function update3D() {
+ if (!T) return;
+ theme3D();
+ const stack = st.lay === 'race' && stackOK(), D = A.data[st.key], gray = col('--gray'), white = new THREE.Color(0xffffff);
+ const hOf = v => Math.max(1.5, v / (vmax || 1) * HMAX * st.hs), modeChange = stack !== T.stack;
+ T.stack = stack; T.fT = stack ? 0.8 : 1;
+ for (const u of T.units) {
+  const r = value(u.c, st.year), i = at(u.c, st.year), rq = A.quality.race[i];
+  u.miss = r.v == null;
+  u.ht = u.miss ? 1.2 : hOf(r.v);
+  u.stack = stack && !u.miss && rq != null && rq >= A.thresholds.race;
+  if (u.stack) { const s = RACES.slice(1, 5).map(x => D['share_' + x.k][i] || 0), t = d3.sum(s) || 1; u.sht = s.map(v => v / t); if (modeChange) u.sh = u.sht.slice(); }
+  u.mesh.material = u.miss ? T.missMat : u.mat;
+  if (u.miss) u.colT.copy(white); else u.colT.set(stack ? gray : scale(r.v));
+  u.mesh.visible = !u.stack; u.sl.forEach(m => m.visible = u.stack);
+  const g = value(u.c, Y0), was = u.gt != null;
+  u.gt = g.v != null && !u.miss ? hOf(g.v) : null;
+  if (u.gt != null && !was) u.g = u.gt;
+ }
+ const ranked = T.units.map(u => [u, value(u.c, st.year).v]).filter(d => d[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 3).map(d => d[0]);
+ const sel = T.U[st.sel]; if (sel && !ranked.includes(sel)) ranked.push(sel);
+ T.lab = ranked;
+ $('labels').innerHTML = ranked.map(u => { const v = value(u.c, st.year).v;
+  return `<span${u.c === st.sel ? ' class="sel"' : ''}>${u.c}${v != null ? ' ' + (st.meas === 'rate' ? whole(v) : show(v)) : ''}</span>`; }).join('');
+ $('gl').setAttribute('aria-label', `${title()}. Block height and colour show the value for each state; the table below lists every state.`);
+ T.dirty = true;
+}
+
+function preset() { Object.assign(camT, PRE[st.cam]); fitCam(); aim(); }
+// find the distance and aim point that fit every state outline, blocks included, for the preset angle
+function fitCam() {
+ if (!T || !T.w) return;
+ const {ph, th} = PRE[st.cam], c = T.fc || (T.fc = T.camera.clone()), tan = Math.tan(15 * Math.PI / 180), H = HMAX * st.hs * 0.5;
+ c.aspect = T.w / T.h; c.updateProjectionMatrix();
+ const pts = T.samp.flatMap(p => [new THREE.Vector3(p[0], 0, p[1]), new THREE.Vector3(p[0], H, p[1])]);
+ const v = new THREE.Vector3(), o = new THREE.Vector3();
+ const up = new THREE.Vector3(-Math.cos(ph) * Math.sin(th), Math.sin(ph), -Math.cos(ph) * Math.cos(th)), rt = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
+ const dir = new THREE.Vector3(Math.sin(ph) * Math.sin(th), Math.cos(ph), Math.sin(ph) * Math.cos(th));
+ const put = dd => { c.position.copy(o).addScaledVector(dir, dd); c.lookAt(o); c.updateMatrixWorld(); };
+ let d = 1500;
+ for (let pass = 0; pass < 3; pass++) {
+  let lo = 200, hi = 9000;
+  for (let n = 0; n < 24; n++) { const m = (lo + hi) / 2; put(m);
+   if (pts.every(p => { v.copy(p).project(c); return Math.abs(v.x) < 0.95 && Math.abs(v.y) < 0.86 && v.z < 1; })) hi = m; else lo = m; }
+  d = hi; put(d);
+  let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+  for (const p of pts) { v.copy(p).project(c); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+  o.addScaledVector(up, (y0 + y1) / 2 * d * tan).addScaledVector(rt, (x0 + x1) / 2 * d * tan * c.aspect);
+ }
+ Object.assign(camT, {fit: d, ox: o.x, oy: o.y, oz: o.z, th0: th}); T.dirty = true;
+}
+function aim() { const u = T && T.U[st.sel];
+ if (u) Object.assign(camT, {tx: u.x * 0.55, tz: u.z * 0.55, r: Math.min(camT.r, 0.72)});
+ else Object.assign(camT, {tx: 0, tz: 0, r: 1}); }
+
+function frame(now) {
+ requestAnimationFrame(frame);
+ if (st.view !== '3d' || document.hidden || !cam.fit) { T.last = now; return; }
+ const dt = Math.min(0.05, (now - T.last) / 1000); T.last = now;
+ const k = reduced ? 1 : 1 - Math.exp(-dt * 7), kc = reduced ? 1 : 1 - Math.exp(-dt * 4);
+ let busy = T.dirty; T.dirty = false;
+ if (Math.abs(T.f - T.fT) > 1e-3) { T.f += (T.fT - T.f) * k; busy = true; } else if (T.f !== T.fT) { T.f = T.fT; busy = true; }
+ if (st.spin && !ptrs.size) camT.th += dt * 0.22;
+ for (const p of ['th', 'ph', 'r', 'tx', 'tz', 'fit', 'ox', 'oy', 'oz', 'th0']) { const d = camT[p] - cam[p];
+  if (Math.abs(d) > (p === 'fit' || p[0] === 'o' ? 0.05 : 1e-4)) { cam[p] += d * kc; busy = true; } else cam[p] = camT[p]; }
+ const near = (a, b) => Math.abs(a - b) < 0.02;
+ for (const u of T.units) {
+  if (now < u.start) { busy = true; continue; }
+  let moved = false;
+  if (!near(u.h, u.ht)) { u.h += (u.ht - u.h) * k; moved = true; } else u.h = u.ht;
+  if (u.gt != null) { if (!near(u.g, u.gt)) { u.g += (u.gt - u.g) * k; moved = true; } else u.g = u.gt; }
+  for (let j = 0; j < 4; j++) { if (Math.abs(u.sh[j] - u.sht[j]) > 1e-3) { u.sh[j] += (u.sht[j] - u.sh[j]) * k; moved = true; } else u.sh[j] = u.sht[j]; }
+  const c = u.mat.color, t = u.colT;
+  if (Math.abs(c.r - t.r) + Math.abs(c.g - t.g) + Math.abs(c.b - t.b) > 0.003) { c.lerp(t, k); moved = true; } else c.copy(t);
+  if (!moved && !busy) continue;
+  u.mesh.scale.y = Math.max(u.h, 0.01);
+  let y = 0;
+  u.sl.forEach((m, j) => { const hh = Math.max(u.sh[j] * u.h, 0.01); m.scale.y = hh; m.position.y = y; y += u.sh[j] * u.h; });
+  u.top.position.y = u.h + 0.25;
+  for (const m of [u.mesh, ...u.sl, u.top, u.gh]) { m.scale.x = m.scale.z = T.f; m.position.x = u.x * (1 - T.f); m.position.z = u.z * (1 - T.f); }
+  u.gh.position.y = u.g + 0.25; u.gh.visible = st.ghost && u.gt != null;
+  busy = busy || moved;
+ }
+ if (!busy) return;
+ const d = cam.fit * cam.r, sp = Math.sin(cam.ph), s = Math.sin(cam.th), co = Math.cos(cam.th);
+ const dl = cam.th - cam.th0, cd = Math.cos(dl), sd = Math.sin(dl);
+ const ox = cam.tx + cam.ox * cd + cam.oz * sd, oy = cam.oy, oz = cam.tz + cam.oz * cd - cam.ox * sd;
+ T.camera.position.set(ox + d * sp * s, oy + d * Math.cos(cam.ph), oz + d * sp * co);
+ T.camera.lookAt(ox, oy, oz);
+ T.renderer.render(T.scene, T.camera);
+ // direct labels; a label that would overlap one already placed moves up
+ const L = $('labels').children, v = T.v3, placed = [];
+ T.lab.forEach((u, j) => { const el = L[j]; if (!el) return; v.set(u.x, u.h + 6, u.z).project(T.camera);
+  if (v.z > 1) { el.style.display = 'none'; return; } el.style.display = '';
+  const w = el.offsetWidth || 70, x = Math.max(w / 2 + 4, Math.min(T.w - w / 2 - 4, (v.x + 1) / 2 * T.w)); let y = Math.max(22, (1 - v.y) / 2 * T.h);
+  for (let n = 0; n < 4; n++) { const hit = placed.find(p => Math.abs(p.x - x) < (p.w + w) / 2 + 4 && Math.abs(p.y - y) < 17); if (!hit) break; y = hit.y - 17; }
+  placed.push({x, y, w}); el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px'; });
+}
+
+const ptrs = new Map();
+function bind3D(cv) {
+ let moved = 0, pinch = 0;
+ const dist = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+ const pick = e => { const b = cv.getBoundingClientRect();
+  T.ndc.set((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+  T.ray.setFromCamera(T.ndc, T.camera);
+  const h = T.ray.intersectObjects(T.pick, false).find(x => x.object.visible); return h ? h.object.userData.c : null; };
+ const setHover = c => { if (c !== T.hover) { T.hover = c; theme3D(); } };
+ cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); cv.setPointerCapture(e.pointerId); moved = 0; if (ptrs.size === 2) pinch = dist(); });
+ cv.addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId);
+  if (!p) { const c = pick(e); setHover(c); if (c) tip(e, c); else hideTip(); return; }
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (ptrs.size === 2) { const d = dist(); camT.r = Math.max(0.3, Math.min(2.2, camT.r * pinch / d)); pinch = d; moved += 10; T.dirty = true; return; }
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (moved > 4) { cv.classList.add('drag'); hideTip(); camT.th -= dx * 0.006; camT.ph = Math.max(0.02, Math.min(1.35, camT.ph - dy * 0.005)); T.dirty = true; }
+ });
+ const up = e => { if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); cv.classList.remove('drag');
+  if (e.type === 'pointerup' && moved <= 4 && !ptrs.size) { const c = pick(e); if (c) select(c); } };
+ cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+ cv.addEventListener('pointerleave', () => { if (!ptrs.size) { setHover(null); hideTip(); } });
+ cv.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault();
+  camT.r = Math.max(0.3, Math.min(2.2, camT.r * Math.exp(e.deltaY * 0.0015))); T.dirty = true; }, {passive: false});
+ $('zin').onclick = () => { camT.r = Math.max(0.3, camT.r * 0.8); T.dirty = true; };
+ $('zout').onclick = () => { camT.r = Math.min(2.2, camT.r * 1.25); T.dirty = true; };
+ window.__map3d = {xy: c => { const u = T.U[c], v = T.v3.set(u.x, u.h * 0.6, u.z).project(T.camera), b = cv.getBoundingClientRect();
+  return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height]; }};
+}
+
+// ---------- legend + titles
+function drawLegend() {
+ const hatch = `<span class="nd"><i class="hx"></i>Not enough data</span>`;
+ if (st.view === '3d' && T && T.stack) {
+  $('legend').innerHTML = RACES.slice(1, 5).map(r => `<span class="chip"><i style="background:var(${r.c})"></i>${r.label}</span>`).join('')
+   + `<span class="chip"><i style="background:var(--gray)"></i>Race not recorded</span>` + hatch;
+  return;
+ }
+ $('legend').innerHTML = (cls.length ?
+  `<div><div class="ramp">${cls.map(c => `<i style="background:${c[0]}"></i>`).join('')}</div>
+   <div class="ticks">${cls.map(c => `<span>${c[1] == null ? '' : st.meas === 'rate' ? whole(c[1]) : show(c[1])}</span>`).join('')}</div></div>` : '') + hatch;
+ if (st.meas === 'rate' && cls.length) $('legend').insertAdjacentHTML('afterbegin', `<span class="lcap">Arrests a year for every ${fmt(baseOf())} residents</span>`);
+}
+function title() {
+ const k = keyOf(st.key), o = k.level === 'all' ? 'All' : k.label, y = st.year;
+ const r = st.race === 'all' ? '' : raceLabel(st.race).replace(' (any race)', '');
+ const what = o === 'All' ? '' : ' for ' + o.charAt(0).toLowerCase() + o.slice(1);
+ if (st.meas === 'rate') return `How often ${r ? r + ' ' : ''}residents were arrested${what}, ${y}`;
+ if (st.meas === 'ratio') return `${o} arrests: ${r} rate as a multiple of the white rate, ${y}`;
+ return `${r} share of ${o === 'All' ? 'all' : o.toLowerCase()} arrests, ${y}`;
+}
+function mapNote() {
+ const more = isDark() ? 'Brighter' : 'Darker', b = fmt(baseOf()), eg = `“20 in ${b}” means 20 arrests a year for every ${b} residents.`;
+ const n3 = st.view === '3d' ? (T && T.stack ? 'Block height: how often residents were arrested. Coloured layers on the sides of each block: the race of the people arrested, as a share of those whose race was recorded. Tilt or turn the map to read them.'
+   : `${eg} Taller and ${more.toLowerCase()} means more often; height and colour use one scale for all years.`)
+  : {rate: `${eg} ${more} means more often. Colours mean the same in every year, so play shows real change.`,
+     ratio: 'Blue: below the white rate. Grey: about the same. Red: above it.', share: 'Share of the arrests whose race or ethnicity was recorded.'}[st.meas];
+ const r3 = st.view === '3d' && st.meas === 'ratio' && !(T && T.stack) ? ' Blue: below the white rate, grey: about the same, red: above it.' : '';
+ const g3 = st.view === '3d' && st.ghost ? ' Pink outlines mark each state’s 2000 level.' : '';
+ return n3 + r3 + g3 + (st.race === 'hisp' ? ' Hispanic origin is recorded widely only from 2017.' : '');
+}
+
+// ---------- timeline: the US value for every year, click or drag to change year
+const tl = $('tlsvg');
+let tdrag = false;
+const yearAt = e => { const b = tl.getBoundingClientRect(), th = 16; return Math.round(Y0 + (e.clientX - b.left - th / 2) / (b.width - th) * (Y1 - Y0)); };
+tl.addEventListener('pointerdown', e => { tdrag = true; tl.setPointerCapture(e.pointerId); stop(); setYear(yearAt(e)); });
+tl.addEventListener('pointermove', e => { if (tdrag) setYear(yearAt(e)); });
+tl.addEventListener('pointerup', () => { tdrag = false; });
+tl.addEventListener('pointercancel', () => { tdrag = false; });
+function drawTimeline() {
+ const w = tl.clientWidth || 600, h = 58, th = 16, x = y => th / 2 + (y - Y0) / (Y1 - Y0) * (w - th);
+ const vals = Y.map(y => value(st.sel, y).v), mx = d3.max(vals) || 1, bw = Math.max(3, Math.min(18, (w - th) / NY - 4));
+ const g = d3.select(tl).attr('viewBox', `0 0 ${w} ${h}`); g.selectAll('*').remove();
+ const acc = col('--accent'), gr = col('--gray');
+ Y.forEach((y, j) => { const v = vals[j], bh = v == null ? 0 : Math.max(2, (h - 18) * v / mx);
+  g.append('rect').attr('x', x(y) - bw / 2).attr('y', h - 16 - bh).attr('width', bw).attr('height', bh).attr('rx', 2)
+   .attr('fill', y === st.year ? acc : gr).attr('opacity', y === st.year ? 1 : .55); });
+ for (const y of [Y0, 2005, 2010, 2015, 2020, Y1]) g.append('text').attr('x', x(y)).attr('y', h - 2).attr('text-anchor', y === Y0 ? 'start' : y === Y1 ? 'end' : 'middle').text(y);
+ const cv = vals[st.year - Y0];
+ $('tlab').textContent = `Bars: ${A.names[st.sel]} each year${cv != null ? `, ${show(cv)} in ${st.year}` : ''}. Click or drag the bars, or press play.`;
+}
+
+// ---------- side panel
+function drawSide() {
+ const s = st.sel, r = value(s, st.year), i = at(s, st.year), D = A.data[st.key];
+ $('pick').value = s;
+ $('sname').textContent = A.names[s];
+ $('sval').textContent = r.v != null ? show(r.v) : r.miss;
+ let rank = '';
+ if (s !== 'US' && r.v != null) {
+  const all = S.filter(x => x !== 'US').map(x => [x, value(x, st.year).v]).filter(d => d[1] != null).sort((a, b) => b[1] - a[1]);
+  const k = all.findIndex(d => d[0] === s); if (k >= 0) rank = `Highest ${k + 1} of ${all.length} states with enough data. `;
+ }
+ const cov = A.quality.cov[i];
+ $('smeta').textContent = `${rank}${D.arrests[i] != null ? fmt(D.arrests[i]) : 'No'} arrests counted in ${st.year}; agencies reporting all year serve ${cov != null ? pct(cov) : 'none'} of residents.` + (s === 'US' ? ' Click a state on the map to see it here.' : ' Click it again to go back to the US.');
+ drawTrend(); drawBars();
+}
+
+function drawTrend() {
+ const el = $('trend'), w = el.clientWidth || 360, h = 200, m = {t: 12, r: 40, b: 24, l: 44};
+ const g = d3.select(el).attr('viewBox', `0 0 ${w} ${h}`); g.selectAll('*').remove();
+ const pts = [{s: st.sel, c: col('--s1')}].concat(st.sel !== 'US' ? [{s: 'US', c: col('--gray')}] : [])
+  .map(d => ({...d, v: Y.map(y => ({y, v: value(d.s, y).v}))}));
+ const mx = d3.max(pts.flatMap(p => p.v.map(d => d.v))) || 1;
+ const x = d3.scaleLinear([Y0, Y1], [m.l, w - m.r]), yS = d3.scaleLinear([0, mx * 1.05], [h - m.b, m.t]).nice();
+ const intTick = t => st.meas !== 'rate' || t === 0 || Math.abs(nOf(t) - Math.round(nOf(t))) < 1e-6;  // rate ticks only where the count is whole
+ for (const t of yS.ticks(4).filter(intTick)) { g.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', yS(t)).attr('y2', yS(t)).attr('stroke', col('--line'));
+  g.append('text').attr('x', m.l - 6).attr('y', yS(t) + 4).attr('text-anchor', 'end').text(st.meas === 'share' ? pct(t) : st.meas === 'ratio' ? t + '×' : t > 0 ? whole(t) : '0'); }
+ for (const t of [Y0, 2010, 2020]) g.append('text').attr('x', x(t)).attr('y', h - 6).attr('text-anchor', 'middle').text(t);
+ g.append('line').attr('x1', x(st.year)).attr('x2', x(st.year)).attr('y1', m.t).attr('y2', h - m.b).attr('stroke', col('--accent')).attr('stroke-width', 1.5).attr('stroke-dasharray', '6 4');
+ const line = d3.line().defined(d => d.v != null).x(d => x(d.y)).y(d => yS(d.v));
+ for (const p of [...pts].reverse()) {
+  g.append('path').attr('d', line(p.v)).attr('fill', 'none').attr('stroke', p.c).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+  const last = [...p.v].reverse().find(d => d.v != null);
+  if (last) { g.append('circle').attr('cx', x(last.y)).attr('cy', yS(last.v)).attr('r', 4).attr('fill', p.c).attr('stroke', col('--bg')).attr('stroke-width', 2);
+   const other = pts.find(q => q !== p), ov = other && [...other.v].reverse().find(d => d.v != null);
+   const dy = ov && Math.abs(yS(ov.v) - yS(last.v)) < 14 ? (yS(last.v) < yS(ov.v) ? -6 : 14) : 4;
+   g.append('text').attr('class', 'lbl').attr('x', x(last.y) + 8).attr('y', yS(last.v) + dy).text(p.s); }
+ }
+ const hv = g.append('line').attr('y1', m.t).attr('y2', h - m.b).attr('stroke', col('--soft')).style('display', 'none');
+ g.append('rect').attr('x', m.l).attr('y', 0).attr('width', w - m.l - m.r).attr('height', h - m.b).attr('fill', 'transparent')
+  .on('mousemove', e => { const yy = Math.max(Y0, Math.min(Y1, Math.round(x.invert(d3.pointer(e)[0]))));
+   hv.style('display', null).attr('x1', x(yy)).attr('x2', x(yy));
+   showTip(e, `<b>${yy}</b><br>` + pts.map(p => `${esc(A.names[p.s])}: <b>${p.v[yy - Y0].v != null ? show(p.v[yy - Y0].v) : value(p.s, yy).miss}</b>`).join('<br>')); })
+  .on('mouseleave', () => { hv.style('display', 'none'); hideTip(); });
+ $('ttitle').textContent = (st.sel === 'US' ? 'United States, 2000 to 2025' : `${A.names[st.sel]} and the US, 2000 to 2025`)
+  + (st.meas === 'rate' ? `: arrests a year for every ${fmt(baseOf())} residents` : '');
+ el.setAttribute('aria-label', `${$('ttitle').textContent}. ${pts.map(p => { const a = p.v[0].v, z = p.v[NY - 1].v; return `${A.names[p.s]}: ${a != null ? show(a) : 'no data'} in ${Y0}, ${z != null ? show(z) : 'no data'} in ${Y1}`; }).join('. ')}.`);
+}
+
+function drawBars() {
+ const s = st.sel, meas = st.meas === 'share' ? 'share' : 'rate';
+ const rows = RACES.slice(1).map(r => ({r, res: value(s, st.year, {...st, race: r.k, meas})}));
+ const mx = d3.max(rows, d => d.res.v) || 1;
+ $('btitle').textContent = meas === 'share' ? `Share of arrests by race, ${st.year}` : `How often each group was arrested, ${st.year}`;
+ $('bars').innerHTML = rows.map(d => `<div class="row"><span>${d.r.label}</span><span class="track">${
+  d.res.v != null ? `<i class="fill" style="width:${Math.max(1, 74 * d.res.v / mx)}%;background:var(${d.r.c})"></i><span class="v">${show(d.res.v, meas)}</span>`
+                  : `<span class="v" style="color:var(--soft)">${d.res.miss}</span>`}</span></div>`).join('');
+ const i = at(s, st.year), Q = A.quality, p = k => Q[k][i] != null ? pct(Q[k][i]) : '–';
+ $('bnote').textContent = `Residents: White ${p('popshare_white')}, Black ${p('popshare_black')}, American Indian or Alaska Native ${p('popshare_aian')}, Asian or Pacific Islander ${p('popshare_api')} of single-race residents; Hispanic ${p('pop_hisp_share')} of all residents.`;
+}
+
+// ---------- table
+let sortBy = 'v', sortDir = -1;
+function drawTable() {
+ const races = RACES.slice(1), D = A.data[st.key];
+ const rows = S.map(s => { const i = at(s, st.year), r = value(s, st.year);
+  return {s, name: A.names[s], v: r.v, miss: r.miss, n: D.arrests[i], cov: A.quality.cov[i],
+   r: races.map(x => value(s, st.year, {...st, race: x.k, meas: 'rate'}).v)}; });
+ const us = rows.find(r => r.s === 'US'), rest = rows.filter(r => r.s !== 'US');
+ rest.sort((a, b) => { const p = a[sortBy], q = b[sortBy]; if (p == null) return 1; if (q == null) return -1;
+  return typeof p === 'string' ? p.localeCompare(q) * sortDir : (p - q) * sortDir; });
+ const head = [['name', 'State'], ['v', 'Shown on map'], ['n', 'Arrests counted'], ['cov', 'Residents covered']]
+  .map(h => `<th><button data-s="${h[0]}">${h[1]}${sortBy === h[0] ? (sortDir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('')
+  + races.map(r => `<th>${r.short || r.label}</th>`).join('');
+ const td = (v, f) => v == null ? '<td class="dim">–</td>' : `<td>${f(v)}</td>`;
+ const tr = r => `<tr${r.s === 'US' ? ' class="us"' : ''}><td>${esc(r.name)}</td>${r.v != null ? `<td>${show(r.v)}</td>` : `<td class="dim">${r.miss}</td>`}${td(r.n, fmt)}${td(r.cov, pct)}${r.r.map(v => td(v, x => whole(x))).join('')}</tr>`;
+ const t = $('table');
+ t.innerHTML = `<caption class="note" style="text-align:left;caption-side:top;padding-bottom:8px">${esc(title())}. Group columns: arrests a year for every ${fmt(baseOf())} residents of that group.</caption><thead><tr>${head}</tr></thead><tbody>${tr(us)}${rest.map(tr).join('')}</tbody>`;
+ t.querySelectorAll('th button').forEach(b => b.onclick = () => { const k = b.dataset.s; sortDir = sortBy === k ? -sortDir : (k === 'name' ? 1 : -1); sortBy = k; drawTable(); });
+}
+
+// ---------- tooltip with a 26-year sparkline
+const tipEl = $('tip');
+function showTip(e, h) { tipEl.innerHTML = h; tipEl.style.opacity = 1;
+ const b = tipEl.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
+ if (x + b.width > innerWidth - 8) x = e.clientX - b.width - 14; if (y + b.height > innerHeight - 8) y = e.clientY - b.height - 14;
+ tipEl.style.left = Math.max(8, x) + 'px'; tipEl.style.top = Math.max(8, y) + 'px'; }
+function hideTip() { tipEl.style.opacity = 0; }
+function tip(e, c) {
+ const r = value(c, st.year), i = at(c, st.year), D = A.data[st.key], cov = A.quality.cov[i];
+ const vs = Y.map(y => value(c, y).v), mx = d3.max(vs) || 1, W = 200, H = 34;
+ const xs = j => 3 + j * (W - 6) / (NY - 1), ys = v => H - 3 - (H - 8) * v / mx;
+ let d = '', pen = false; vs.forEach((v, j) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + xs(j).toFixed(1) + ',' + ys(v).toFixed(1); pen = true; });
+ const cv = vs[st.year - Y0];
+ const spark = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".7"/>${cv != null ? `<circle cx="${xs(st.year - Y0)}" cy="${ys(cv)}" r="3.5" fill="${col('--accent')}"/>` : ''}</svg>`;
+ let extra = '';
+ if (st.view === '3d' && T && T.stack && T.U[c] && T.U[c].stack) extra = '<br>' + RACES.slice(1, 5).map((x, j) => `${x.short || x.label} ${pct(T.U[c].sht[j])}`).join(', ');
+ showTip(e, `<b>${esc(A.names[c])}, ${st.year}</b><br>${r.v != null ? `<b>${show(r.v)}</b>` : r.miss}${extra}<br>${D.arrests[i] != null ? fmt(D.arrests[i]) : 0} arrests counted, ${cov != null ? pct(cov) : '0%'} of residents covered${spark}`);
+}
+
+// ---------- render
+function render(anim) {
+ const press = (el, k) => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k)));
+ press(raceEl, st.race); press($('view'), st.view); press($('cam'), st.cam); press($('lay'), st.lay); press($('speed'), st.speed);
+ measEl.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.k === st.meas);
+  b.disabled = (b.dataset.k !== 'rate' && st.race === 'all') || (b.dataset.k === 'ratio' && (st.race === 'white' || st.race === 'hisp')); });
+ $('view').querySelector('[data-k="3d"]').disabled = !has3D;
+ $('lay').querySelector('[data-k="race"]').disabled = !stackOK();
+ $('spin').setAttribute('aria-pressed', st.spin); $('ghost').setAttribute('aria-pressed', st.ghost);
+ const v3 = st.view === '3d';
+ $('tools3d').hidden = !v3; $('stage').hidden = !v3; $('map').toggleAttribute('hidden', v3);
+ off.value = st.key;
+ $('mt').textContent = title();
+ buildScale();
+ if (v3) { if (!T) init3D(); update3D(); $('wm').textContent = st.year; } else drawMap(anim);
+ hbg.attr('fill', col('--panel')); hln.attr('stroke', col('--hatch'));
+ $('mnote').textContent = mapNote();
+ drawLegend(); drawTimeline(); drawSide(); if ($('tbl').open) drawTable();
+}
+
+// ---------- findings: claims, group profiles, offense table, forecast
+const F = window.FIND;
+if (F) {
+ const TB = Object.fromEntries(F.table.map(r => [r.key, r])), C = Object.fromEntries(F.claims.map(c => [c.id, c]));
+ const tm = v => x1(v) + ' times', chg = (a, b) => pct(Math.abs(b / a - 1));
+ const PLAIN = {'011': 'murder', '020': 'rape', '030': 'robbery', '040': 'aggravated assault', '050': 'burglary', '060': 'theft',
+  '070': 'car theft', '090': 'arson', '080': 'simple assault', '18': 'drugs', '210': 'drunk driving (DUI)', '220': 'liquor-law violations',
+  '230': 'drunkenness', '150': 'weapons', '100': 'forgery', '110': 'fraud', '120': 'embezzlement', '130': 'handling stolen property',
+  '140': 'vandalism', '160': 'prostitution', '170': 'other sex offenses', '200': 'offenses against family and children',
+  '240': 'disorderly conduct', '250': 'vagrancy', '280': 'curfew and loitering', '19': 'gambling', '260': 'other offenses',
+  '301': 'sex trafficking', '302': 'forced labor', '012': 'negligent manslaughter', ALL: 'all offenses'};
+ const pl = k => PLAIN[k] || k;
+ const list = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+ const OFF = F.table.filter(r => r.level === 'offense' && !['301', '302', '012'].includes(r.key));
+ const mj = C.marijuana, lg = C.legalization, gt = C.gap_trend, ds = C.discretion, th = C.threat, jv = C.juvenile.by_year,
+  na = C.native_alcohol, ns = C.native_states, ap = C.api_lowest, hs = C.hispanic.rates, tr = C.trend, dg = C.drugs_gap;
+ const byB = [...OFF].sort((a, b) => b.ratio_black - a.ratio_black);
+ const nb = OFF.filter(r => r.ratio_black > 1).length;
+ const thHi = th.highest.filter(x => x.state_name !== 'District of Columbia').reverse(), thLo = th.lowest;
+ const ratioH = k => hs[k].hisp / hs[k].nonhisp;
+ const claims = [
+  ['✗', 'False', 'Arrests in America are rising.',
+   `Arrests per person fell by more than half: from ${perTxt(tr.rate[2000], 'ALL')} in 2000 to ${whole(tr.rate[2025], 'ALL')} in 2025. Violent-crime arrests fell by ${chg(tr.violent[2000], tr.violent[2025])}. Since 2020 total arrests have edged up ${chg(tr.rate[2020], tr.rate[2025])}, while violent-crime arrests ${tr.violent[2025] < tr.violent[2020] ? 'kept falling' : 'rose too'}.`],
+  ['✓', 'True', 'Black Americans are arrested more often than white Americans for every type of offense.',
+   `The Black arrest rate was higher for ${nb} of ${OFF.length} offense types in 2023 to 2025, and ${tm(TB.ALL.ratio_black)} the white rate overall. The widest gaps are for ${list(byB.slice(0, 3).map(r => `${pl(r.key)} (${tm(r.ratio_black)})`))}. The narrowest are ${list(byB.slice(-2).map(r => `${pl(r.key)} (${tm(r.ratio_black)})`))}.`],
+  ['✗', 'False today', 'The racial gap in arrests is mostly about drugs.',
+   `It was closer to true in 2000, when the drug-arrest gap (${tm(dg.ratios_then['Drug offenses'])}) was wider than the overall gap (${tm(dg.ratios_then.ALL)}). By 2023 to 2025 the drug gap had narrowed to ${tm(dg.ratios_now['Drug offenses'])}, ${dg.ratios_now['Drug offenses'] < dg.ratios_now.ALL ? 'slightly below' : 'about the same as'} the overall ${tm(dg.ratios_now.ALL)}. The widest gaps now are for weapons (${tm(dg.ratios_now.Weapons)}) and violent crime (${tm(dg.ratios_now['Violent crime'])}).`],
+  ['✗', 'False', 'The racial gap comes mainly from minor offenses, where police choose whom to stop.',
+   `The gap is wider for serious crimes that victims usually report, such as murder, robbery and assault (${tm(ds.serious_now)} taken together), than for offenses police mostly find themselves, such as drugs, disorderly conduct and vagrancy (${tm(ds.discretion_now)}). Robbery (${tm(TB['030'].ratio_black)}) and murder (${tm(TB['011'].ratio_black)}) have the widest gaps of all. This does not rule out unfair treatment in particular places or for particular offenses.`],
+  ['✓', 'True, and now wider', 'Black people are about 3.6 times as likely as white people to be arrested for marijuana possession.',
+   `We find ${tm(mj.ratio[2018])} in 2018, close to the ACLU’s 3.6. The gap has grown since, to ${tm(mj.ratio[2025])} in 2025, even though marijuana possession arrests fell by ${chg(mj.rate_b[2010], mj.rate_b[2025])} for Black residents and ${chg(mj.rate_w[2010], mj.rate_w[2025])} for white residents after 2010. National drug-use surveys find similar marijuana use among Black and white adults, so this gap reflects enforcement more than use.`,
+   `For 2010 we find ${tm(mj.ratio[2010])} against the ACLU’s 3.7; the methods differ in which agencies are counted.`],
+  ['◐', 'Partly true', 'Legalizing marijuana ended the racial gap in marijuana arrests.',
+   `In the ${lg.states} legalizing states with enough data, marijuana possession arrests fell by about ${pct(-lg.median_chg_black)} for Black residents and ${pct(-lg.median_chg_white)} for white residents within three years. The gap narrowed from ${tm(lg.median_ratio_pre)} to ${tm(lg.median_ratio_post)}; in states that never legalized it widened over the same years, from ${tm(lg.ctrl_ratio_pre)} to ${tm(lg.ctrl_ratio_post)}. Legalization shrank the gap by about ${pct(1 - Math.exp(lg.twfe.lratio.coef))}. It did not close it.`,
+   `Comparing all states and years (fixed-effects regression): legalization cut possession arrests by ${pct(1 - Math.exp(lg.twfe.lrate.coef))} and the gap by ${pct(1 - Math.exp(lg.twfe.lratio.coef))} (95% range ${pct(1 - Math.exp(lg.twfe.lratio.hi))} to ${pct(1 - Math.exp(lg.twfe.lratio.lo))}).`],
+  ['◐', 'True until 2020', 'The gap between Black and white arrest rates is shrinking.',
+   `It shrank steadily, from ${tm(gt.ratio[2000])} in 2000 to ${tm(gt.ratio[2020])} in 2020. It has widened every year since, to ${tm(gt.ratio[2025])} in 2025.`],
+  ['⇄', 'Opposite', 'States with more Black residents have wider racial gaps.',
+   `The widest gaps are in states with few Black residents: ${list(thHi.slice(0, 2).map(x => `${x.state_name} (${tm(x.ratio_black_to_white)}, ${pct(x.popshare_black)} Black)`))}. Some of the narrowest are in states with many: ${list(thLo.filter(x => x.popshare_black > 0.2).map(x => `${x.state_name} (${tm(x.ratio_black_to_white)}, ${pct(x.popshare_black)} Black)`))}. Across states, more Black residents goes with a narrower gap.`,
+   `Rank correlation between Black share of residents and the gap, ${C.threat.spearman[2025].n} states: ${d3.format('.2f')(th.spearman[2025].rho)} in 2025, ${d3.format('.2f')(th.spearman[2005].rho)} in 2005. DC (${tm(th.highest[th.highest.length - 1].ratio_black_to_white)}) is left out of the text: many people arrested there live elsewhere.`],
+  ['◐', 'True since 2013', 'The racial gap is wider among young people than among adults.',
+   `In 2000 the gap was narrower for under-18s (${tm(jv[2000].juvenile)}) than for adults (${tm(jv[2000].adult)}). Every year since 2013 it has been wider for young people: ${tm(jv[2025].juvenile)} against ${tm(jv[2025].adult)} in 2025.`],
+  ['✗', 'False', 'American Indians are arrested about as often as white Americans.',
+   `Outside Alaska, American Indian residents were arrested ${tm(TB.ALL.ratio_ai)} as often as white residents in 2023 to 2025, ${perTxt(TB.ALL.rate_ai, 'ALL', 'people')}, and the gap has widened since 2000 (${tm(TB.ALL.ratio0_ai)}). It is far wider in states with large reservations: ${list(ns.top.slice(0, 3).map(x => `${x.state_name} ${tm(x.ratio)}`))}. In ${ns.top[0].state_name} that is ${perTxt(ns.top[0].rate_aian, 'ALL', 'American Indian residents')}; some people are arrested many times.`,
+   `Many reservations are policed by tribal or federal officers whose arrests often do not reach these files, and Census counts for this group are less certain than for others, so these rates could be off in either direction. We count non-Hispanic American Indian residents: see How to read these numbers.`],
+  ['◐', 'Partly true', 'Alcohol explains the high arrest rates of American Indians and Alaska Natives.',
+   `Alcohol offenses show some of the widest gaps: liquor-law arrests are ${tm(na.ratios['Liquor law violations'].ai)} the white rate for American Indians and ${tm(na.ratios['Liquor law violations'].an)} for Alaska Natives. But alcohol offenses make up only ${pct(na.alc_share.ai)} of American Indian and ${pct(na.alc_share.an)} of Alaska Native arrests, about the same share as for white people (${pct(na.alc_share.white)}). The gaps for violence are as wide: Alaska Natives are arrested for simple assault ${tm(TB['080'].ratio_an)} and aggravated assault ${tm(TB['040'].ratio_an)} as often as white Alaskans.`],
+  ['✓', 'True', 'Asian and Pacific Islander Americans have the lowest arrest rates.',
+   `${perTxt(TB.ALL.rate_api, 'ALL')}, ${pct(TB.ALL.ratio_api)} of the white rate. They have the lowest rate of any group for ${ap.n_lowest} of ${ap.n} offense types. Their rate is above the white rate for ${list(OFF.filter(r => r.ratio_api > 1).map(r => `${pl(r.key)} (${tm(r.ratio_api)})`))}.`],
+  ['≈', 'About the same', 'Hispanic people are arrested more often than non-Hispanic people.',
+   `Overall the rates are almost equal: ${perTxt(hs.ALL.hisp, 'ALL', 'Hispanic residents')}, and ${whole(hs.ALL.nonhisp, 'ALL')} for every ${fmt(baseOf('ALL'))} non-Hispanic residents. Hispanic residents are arrested more often for drunk driving and other alcohol offenses (${tm(ratioH('DUI and alcohol'))}) and violent crime (${tm(ratioH('Violent crime'))}), and less often for drugs, property crime and other offenses.`,
+   `Only states that record ethnicity for most arrests, home to ${pct(C.hispanic.hisp_cover)} of Hispanic residents.`]];
+ $('clead').textContent = 'Each claim is checked against FBI arrest counts for 2023 to 2025 unless a year is named. These numbers count arrests, not crimes: an arrest needs an offense, someone to report or find it, and police to make the arrest. “2 times” means a group was arrested twice as often as white residents of the same area, relative to how many live there.';
+ $('clist').innerHTML = claims.map(c => `<div class="claim"><div class="verdict"><i aria-hidden="true">${c[0]}</i>${c[1]}</div><div><h3>“${esc(c[2])}”</h3><p>${esc(c[3])}</p>${c[4] ? `<p class="src">${esc(c[4])}</p>` : ''}</div></div>`).join('');
+
+ // profiles
+ const G6 = F.groups, cmp = {white: 'white', black: 'black', ai: 'ai', an: 'an', api: 'api', hisp: 'hisp'};
+ $('plead').textContent = 'Share of each group’s arrests, 2023 to 2025. About a third of every group’s arrests are for “other offenses”, a catch-all for state and local laws the FBI does not list separately; it is left out here. American Indian means the FBI’s “American Indian or Alaska Native” code outside Alaska; Alaska Native means the same code in Alaska, where nearly everyone in the group is Alaska Native. Each is compared with white residents of the same area.';
+ $('prof').innerHTML = G6.map(g => {
+  const P = F.profiles[g.k]; if (!P) return '';
+  const rows = P.now.filter(x => x.key !== '260').slice(0, 6), mx = rows[0].share;
+  const then = P.then ? P.then.filter(x => x.key !== '260').slice(0, 3).map(x => pl(x.key)) : null;
+  const r = TB.ALL['rate_' + g.k], ra = g.k === 'hisp' ? null : TB.ALL['ratio_' + g.k];
+  const vs = g.k === 'hisp' ? `, ${tm(hs.ALL.hisp / hs.ALL.nonhisp)} the non-Hispanic rate` : ra != null ? `, ${tm(ra)} the white rate` : '';
+  return `<div><h3>${esc(g.label)}</h3><div class="pbig">${inB(r, 'ALL')}</div><div class="meta">arrests a year for every ${fmt(baseOf('ALL'))} residents${vs}</div>
+   <div class="rows">${rows.map(x => `<div class="row"><span>${pl(x.key).charAt(0).toUpperCase() + pl(x.key).slice(1)}</span><span class="track"><i class="fill" style="width:${Math.max(1, 70 * x.share / mx)}%;background:var(--s1)"></i><span class="v">${pct(x.share)}</span></span></div>`).join('')}</div>
+   <p class="note">Most often arrested for ${list(rows.slice(0, 3).map(x => pl(x.key)))}.${then ? ` In 2000 to 2002: ${list(then)}.` : ''}</p></div>`; }).join('');
+
+ // offense table
+ let hm = 'n';
+ const HR = [TB.ALL, ...OFF];
+ const wins = {}; for (const r of OFF) wins[r.highest] = (wins[r.highest] || 0) + 1;
+ const gl = k => G6.find(g => g.k === k).label;
+ $('hlead').textContent = `Black residents have the highest arrest rate for ${wins.black || 0} of ${OFF.length} offense types, Alaska Natives for ${wins.an || 0}, American Indians for ${wins.ai || 0} and Asian or Pacific Islanders for ${wins.api || 0}. The highest rate in each row is underlined.`;
+ const HNOTE = 'Alaska Natives are compared with white Alaskans and American Indians with white residents of the other states. Police record most Hispanic people as white, so the Hispanic column is compared with a white group that includes many Hispanic people. A dash means almost no arrests. 2023 to 2025.';
+ function drawH() {
+  $('hmode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === hm));
+  const cell = (r, g) => { const v = hm === 'n' ? r['rate_' + g] : r['ratio_' + g];
+   if (g === 'white' && hm === 'x') return '<td class="dim">1</td>';
+   if (v == null || !(v > 0) || (hm === 'n' && v < 0.05)) return '<td class="dim">–</td>';
+   return `<td${r.highest === g ? ' class="hi"' : ''}>${hm === 'n' ? whole(v, r.key) : x1(v)}</td>`; };
+  $('htab').innerHTML = `<thead><tr><th>Offense</th>${hm === 'n' ? '<th>For every</th>' : ''}${G6.map(g => `<th>${esc(g.label)}</th>`).join('')}</tr></thead><tbody>` +
+   HR.map(r => `<tr${r.key === 'ALL' ? ' class="grp"' : ''}><td>${esc(pl(r.key).charAt(0).toUpperCase() + pl(r.key).slice(1))}</td>${hm === 'n' ? `<td class="dim">${fmt(baseOf(r.key))}</td>` : ''}${G6.map(g => cell(r, g.k)).join('')}</tr>`).join('') + '</tbody>';
+  $('hnote').textContent = (hm === 'n' ? 'Numbers are arrests a year for every 1,000, 10,000 or 100,000 residents of each group, as the “For every” column shows; rarer offenses use more residents so that every figure is a whole number. ' : 'Numbers are how many times the white rate each group’s rate is. ') + HNOTE;
+ }
+ onSeg($('hmode'), k => { hm = k; drawH(); }); drawH();
+
+ // forecast
+ let fk = 'ALL';
+ const FM = window.FCM, FROWS = FM ? FM.rows : F.forecast;
+ if (FM) {
+  const p1 = d3.format('.1%'), mp = FM.mape, cv = FM.coverage, naive = 'same as last year';
+  $('flead').textContent = `How it was tested: standing in each year from ${FM.origins[0]} to ${FM.origins[1]} and using only what was known then, we predicted the next one to five years seven ways and checked against what happened. The forecast shown averages “next year looks like this year” with a machine-learning model (boosted trees) trained on ${fmt(FM.series)} state and national series. It missed by ${p1(mp[FM.chosen])} on average, against ${p1(mp[naive])} for “next year looks like this year” alone and ${p1(mp['recent trend'])} for extending the recent trend. The gain is small, but it held up when the test years were resampled; the other models’ gains did not. The shaded band shows where 8 in 10 past forecasts landed. Tested on later years it caught the real value only ${Math.round(d3.min(cv) * 10)} to ${Math.round(d3.max(cv) * 10)} times in 10, so the real range is wider.`;
+ } else {
+  const bt = F.overall;
+  $('flead').textContent = `How it was tested: standing in each year from 2010 to 2024, we predicted the next five years three ways and checked against what happened. The simplest way, “next year looks like this year”, missed by ${pct(bt[F.best])} on average; extending the recent trend missed by ${pct(bt['recent trend'])} and a damped-trend model by ${pct(bt['damped trend (ETS)'])}. So the best forecast is that arrest rates stay near today’s level. The shaded band shows where 8 in 10 past forecasts landed.`;
+ }
+ $('fnote').textContent = 'Each chart has its own scale. Hispanic figures start in 2017, too few years to test a forecast. A forecast assumes no big change in laws, policing or how agencies report; 2020 showed how fast that can change.';
+ function drawF() {
+  $('fkey').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === fk));
+  const grid = $('fgrid'), groups = G6.filter(g => g.k !== 'hisp');
+  grid.innerHTML = groups.map(g => `<div><h3>${esc(g.label)}</h3><div class="pbig" id="fv-${g.k}"></div><div class="meta" id="fr-${g.k}"></div><svg id="fs-${g.k}" role="img"></svg></div>`).join('');
+  for (const g of groups) {
+   const rows = FROWS.filter(r => r.group === g.k && r.key === fk);
+   const act = rows.filter(r => r.actual != null).sort((a, b) => a.year - b.year), fc = rows.filter(r => r.forecast != null).sort((a, b) => a.year - b.year);
+   if (!act.length || !fc.length) continue;
+   const last = fc[fc.length - 1], a0 = act[act.length - 1];
+   $('fv-' + g.k).textContent = `2030: ${inB(last.forecast, fk)}`;
+   $('fr-' + g.k).textContent = `likely between ${whole(last.lo, fk)} and ${whole(last.hi, fk)}; 2000: ${inB(act[0].actual, fk)}`;
+   const el = $('fs-' + g.k), w = el.clientWidth || 220, h = 140, m = {t: 8, r: 6, b: 18, l: 36};
+   const x = d3.scaleLinear([2000, 2030], [m.l, w - m.r]), mx = d3.max([...act.map(d => d.actual), ...fc.map(d => d.hi)]);
+   const y = d3.scaleLinear([0, mx * 1.05], [h - m.b, m.t]);
+   const sv = d3.select(el).attr('viewBox', `0 0 ${w} ${h}`).attr('aria-label', `${g.label}: ${inB(act[0].actual, fk)} in 2000, ${inB(a0.actual, fk)} in 2025, forecast ${inB(last.forecast, fk)} in 2030`);
+   sv.selectAll('*').remove();
+   for (const t of y.ticks(3).filter(t => t > 0 && Math.abs(nOf(t, fk) - Math.round(nOf(t, fk))) < 1e-6)) { sv.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', col('--line'));
+    sv.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(whole(t, fk)); }
+   for (const t of [2000, 2015, 2030]) sv.append('text').attr('x', x(t)).attr('y', h - 4).attr('text-anchor', t === 2000 ? 'start' : t === 2030 ? 'end' : 'middle').text(t);
+   const band = [{year: a0.year, lo: a0.actual, hi: a0.actual}, ...fc];
+   sv.append('path').attr('d', d3.area().x(d => x(d.year)).y0(d => y(d.lo)).y1(d => y(d.hi))(band)).attr('fill', col('--s1')).attr('opacity', 0.18);
+   sv.append('path').attr('d', d3.line().x(d => x(d.year)).y(d => y(d.actual))(act)).attr('fill', 'none').attr('stroke', col('--s1')).attr('stroke-width', 2);
+   sv.append('path').attr('d', d3.line().x(d => x(d.year)).y(d => y(d.v))([{year: a0.year, v: a0.actual}, ...fc.map(d => ({year: d.year, v: d.forecast}))])).attr('fill', 'none').attr('stroke', col('--s1')).attr('stroke-width', 2).attr('stroke-dasharray', '5 4');
+  }
+ }
+ onSeg($('fkey'), k => { fk = k; drawF(); }); drawF();
+ const rof = new ResizeObserver(() => drawF()); rof.observe($('fgrid'));
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawF);
+}
+
+
+// ---------- full moon
+const M = window.MOON;
+if (M) {
+ const R = Object.fromEntries(M.results.map(r => [r.key, r]));
+ const pw = v => (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + Math.abs(Math.round(v * 100)) + '%';
+ const p1 = v => (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
+ const effs = M.results.map(r => r.full.irr - 1), ch = R.chi_crime;
+ $('mlead').textContent = `We checked ${d3.format('.0f')(M.events / 1e6)} million arrests and reported crimes in New York, Los Angeles and Chicago, day by day, against the exact dates of ${R.chi_crime.full_moons} full moons. After allowing for day of the week, season and holidays, the three days around each full moon had no more arrests or crimes than other days: the differences run from ${pw(Math.min(...effs))} to ${pw(Math.max(...effs))}, and most lean slightly lower. Differences this size turn up just as often when the “full moon” is put on random dates. In Chicago the data rule out any rise in crime bigger than ${(Math.max(0.001, ch.full.hi - 1) * 100).toFixed(1)}%.`;
+ $('msrc').textContent = `Daily counts from each city’s open-data portal: New York arrests ${R.nyc_all.first.slice(0, 4)} to ${R.nyc_all.last.slice(0, 4)}, Los Angeles arrests ${R.la_all.first.slice(0, 4)} to ${R.la_all.last.slice(0, 4)}, Chicago crimes ${R.chi_crime.first.slice(0, 4)} to ${R.chi_crime.last.slice(0, 4)}. None of the ${M.tests} tests is significant, even before allowing for running several tests.`;
+ const show3 = ['nyc_all', 'la_all', 'chi_crime'];
+ function drawM() {
+  $('mgrid').innerHTML = show3.map(k => `<div><h3>${R[k].city}: ${R[k].label.toLowerCase()}</h3><div class="meta">Difference from an ordinary day, by day of the moon’s cycle</div><svg id="ms-${k}" role="img"></svg></div>`).join('');
+  for (const k of show3) {
+   const rows = M.profile.filter(r => r.series === k).sort((a, b) => a.lunar_day - b.lunar_day);
+   const el = $('ms-' + k), w = el.clientWidth || 300, h = 140, m = {t: 16, r: 8, b: 20, l: 40};
+   const x = d3.scaleLinear([0, 29], [m.l, w - m.r]), lim = Math.max(0.04, d3.max(rows, r => Math.max(Math.abs(r.lo), Math.abs(r.hi))));
+   const y = d3.scaleLinear([-lim, lim], [h - m.b, m.t]);
+   const sv = d3.select(el).attr('viewBox', `0 0 ${w} ${h}`).attr('aria-label', `${R[k].city}: no rise around the full moon`); sv.selectAll('*').remove();
+   for (const t of [-0.04, 0, 0.04].filter(t => Math.abs(t) <= lim)) { sv.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', t === 0 ? col('--soft') : col('--line'));
+    sv.append('text').attr('x', m.l - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t === 0 ? '0' : pw(t)); }
+   sv.append('rect').attr('x', x(13.8)).attr('width', x(15.8) - x(13.8)).attr('y', m.t).attr('height', h - m.t - m.b).attr('fill', col('--accent')).attr('opacity', 0.12);
+   sv.append('text').attr('x', x(14.8)).attr('y', m.t - 4).attr('text-anchor', 'middle').text('Full moon');
+   sv.append('text').attr('x', x(0)).attr('y', h - 4).attr('text-anchor', 'start').text('New moon');
+   sv.append('text').attr('x', x(29)).attr('y', h - 4).attr('text-anchor', 'end').text('New moon');
+   sv.append('path').attr('d', d3.area().x(r => x(r.lunar_day)).y0(r => y(r.lo)).y1(r => y(r.hi))(rows)).attr('fill', col('--s1')).attr('opacity', 0.18);
+   sv.append('path').attr('d', d3.line().x(r => x(r.lunar_day)).y(r => y(r.pct))(rows)).attr('fill', 'none').attr('stroke', col('--s1')).attr('stroke-width', 2);
+  }
+ }
+ drawM();
+ const rom = new ResizeObserver(() => drawM()); rom.observe($('mgrid'));
+ $('mtab').innerHTML = `<thead><tr><th>City</th><th>What was counted</th><th>Years</th><th>Count</th><th>Full-moon days vs other days</th><th>Likely range</th><th>Random dates give this much</th></tr></thead><tbody>` +
+  M.results.map(r => `<tr><td>${r.city}</td><td>${r.label}</td><td>${r.first.slice(0, 4)} to ${r.last.slice(0, 4)}</td><td>${d3.format('.1f')(r.events / 1e6)} million</td><td>${p1(r.full.irr - 1)}</td><td>${p1(r.full.lo - 1)} to ${p1(r.full.hi - 1)}</td><td>${pct(r.perm_p)} of the time</td></tr>`).join('') + '</tbody>';
+ $('mnote2').textContent = 'Full-moon days: the local date of each full moon and the day either side. Shaded bands are 95% ranges. “Random dates” places a three-day window at random in every lunar month, 1,000 times, and counts how often the difference is at least this large; under about 5% would hint at a real effect.';
+}
+
+$('hint').textContent = coarse ? 'Swipe sideways to turn the map, pinch to zoom.' : 'Drag to turn the map. Use the buttons, or Ctrl and scroll, to zoom.';
+$('loading').remove();
+$('tbl').addEventListener('toggle', e => { if (e.target.open) drawTable(); });
+const ro = new ResizeObserver(() => { drawTrend(); drawTimeline(); }); ro.observe(document.querySelector('main'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());
+new MutationObserver(() => render()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+render();
+}
+</script>
+</body>
+</html>

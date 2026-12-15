@@ -1,0 +1,14 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# raw downloads (about 1.1 GB) and intermediate files: rebuilt by the src/ scripts
+data/raw/
+data/interim/
+
+# local tool output
+.hallmark/
+*.log
+!reports/race/run.log

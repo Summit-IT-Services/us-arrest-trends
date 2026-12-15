@@ -1,0 +1,621 @@
+group,label,key,year,forecast,lo,hi,actual
+white,White,ALL,2026,1959.159934201914,1626.9764955001,2174.1114915298117,
+white,White,ALL,2027,1959.159934201914,1477.584390080561,2236.268882588765,
+white,White,ALL,2028,1959.159934201914,1351.2554338262232,2362.38522775433,
+white,White,ALL,2029,1959.159934201914,1263.2817561962152,2385.253896475092,
+white,White,ALL,2030,1959.159934201914,1167.9403696692025,2377.4972608796816,
+white,White,ALL,2000,,,,4302.940353051669
+white,White,ALL,2001,,,,4132.888561348934
+white,White,ALL,2002,,,,4065.735744045058
+white,White,ALL,2003,,,,4057.707622953737
+white,White,ALL,2004,,,,4129.044291825496
+white,White,ALL,2005,,,,4094.159154519077
+white,White,ALL,2006,,,,4139.122242458741
+white,White,ALL,2007,,,,4107.5995790707375
+white,White,ALL,2008,,,,4021.587067009533
+white,White,ALL,2009,,,,3903.1084947487534
+white,White,ALL,2010,,,,3748.2613725825986
+white,White,ALL,2011,,,,3506.70416241524
+white,White,ALL,2012,,,,3445.366963417103
+white,White,ALL,2013,,,,3361.6573089777826
+white,White,ALL,2014,,,,3168.4678781769935
+white,White,ALL,2015,,,,3176.443410606607
+white,White,ALL,2016,,,,3039.1647020914766
+white,White,ALL,2017,,,,2790.902394768835
+white,White,ALL,2018,,,,2930.967764342092
+white,White,ALL,2019,,,,2529.2325544919063
+white,White,ALL,2020,,,,1960.2980995633516
+white,White,ALL,2021,,,,2052.526463994889
+white,White,ALL,2022,,,,2009.909981052304
+white,White,ALL,2023,,,,2045.6646985882721
+white,White,ALL,2024,,,,1991.9127866965096
+white,White,ALL,2025,,,,1959.1599342019147
+white,White,Violent crime,2026,88.77100053441,73.7195207140383,98.5106162121878,
+white,White,Violent crime,2027,88.77100053441,66.95045278930206,101.32701404606837,
+white,White,Violent crime,2028,88.77100053441,61.226393386396005,107.04143988167571,
+white,White,Violent crime,2029,88.77100053441,57.2402403176376,108.07763634924946,
+white,White,Violent crime,2030,88.77100053441,52.920250853485676,107.7261773945389,
+white,White,Violent crime,2000,,,,167.93675036341472
+white,White,Violent crime,2001,,,,165.38429596050156
+white,White,Violent crime,2002,,,,157.38962112423533
+white,White,Violent crime,2003,,,,152.27496967990103
+white,White,Violent crime,2004,,,,149.31734071745709
+white,White,Violent crime,2005,,,,148.284893162962
+white,White,Violent crime,2006,,,,148.37211058945516
+white,White,Violent crime,2007,,,,146.3263433155144
+white,White,Violent crime,2008,,,,144.15455986066056
+white,White,Violent crime,2009,,,,141.31861179009888
+white,White,Violent crime,2010,,,,135.21538465973757
+white,White,Violent crime,2011,,,,128.66384960788037
+white,White,Violent crime,2012,,,,125.02377208166928
+white,White,Violent crime,2013,,,,122.44362112926494
+white,White,Violent crime,2014,,,,120.57954357401427
+white,White,Violent crime,2015,,,,127.14890768217542
+white,White,Violent crime,2016,,,,123.13867976238073
+white,White,Violent crime,2017,,,,114.36909057822788
+white,White,Violent crime,2018,,,,124.12223051909143
+white,White,Violent crime,2019,,,,109.61625386083809
+white,White,Violent crime,2020,,,,104.8564173471626
+white,White,Violent crime,2021,,,,82.32422518933885
+white,White,Violent crime,2022,,,,99.12521541457735
+white,White,Violent crime,2023,,,,99.86161404112465
+white,White,Violent crime,2024,,,,90.60487244806502
+white,White,Violent crime,2025,,,,88.77100053441004
+white,White,Property crime,2026,214.2824214189112,177.9499758856773,237.79267159700655,
+white,White,Property crime,2027,214.2824214189112,161.61026745691723,244.59111415020243,
+white,White,Property crime,2028,214.2824214189112,147.7930827702926,258.38504457456526,
+white,White,Property crime,2029,214.2824214189112,138.17099304980016,260.88629708721834,
+white,White,Property crime,2030,214.2824214189112,127.74306278755385,260.0379178260705,
+white,White,Property crime,2000,,,,467.9987541615911
+white,White,Property crime,2001,,,,458.0351083482011
+white,White,Property crime,2002,,,,467.06115739635413
+white,White,Property crime,2003,,,,471.62865383481693
+white,White,Property crime,2004,,,,481.80042172490226
+white,White,Property crime,2005,,,,465.9615542492608
+white,White,Property crime,2006,,,,443.09089332830456
+white,White,Property crime,2007,,,,459.4374782635207
+white,White,Property crime,2008,,,,476.9042334894701
+white,White,Property crime,2009,,,,484.15529133542844
+white,White,Property crime,2010,,,,464.79503160333184
+white,White,Property crime,2011,,,,459.5715662530014
+white,White,Property crime,2012,,,,459.7511562965293
+white,White,Property crime,2013,,,,451.940154757559
+white,White,Property crime,2014,,,,441.39319359951844
+white,White,Property crime,2015,,,,430.77001989909985
+white,White,Property crime,2016,,,,383.9503474938137
+white,White,Property crime,2017,,,,324.2001497705197
+white,White,Property crime,2018,,,,325.9637944146131
+white,White,Property crime,2019,,,,277.77269824608055
+white,White,Property crime,2020,,,,221.86176839930374
+white,White,Property crime,2021,,,,205.48733520209532
+white,White,Property crime,2022,,,,210.12412389197578
+white,White,Property crime,2023,,,,226.30039331765582
+white,White,Property crime,2024,,,,230.04482920891112
+white,White,Property crime,2025,,,,214.28242141891127
+white,White,Drug offenses,2026,223.19961350950462,185.3552222282455,247.68822400081547,
+white,White,Drug offenses,2027,223.19961350950462,168.33554986311242,254.76957831953223,
+white,White,Drug offenses,2028,223.19961350950462,153.9433740540897,269.13753215871293,
+white,White,Drug offenses,2029,223.19961350950462,143.9208687428904,271.7428723000885,
+white,White,Drug offenses,2030,223.19961350950462,133.05898847839927,270.8591884125171,
+white,White,Drug offenses,2000,,,,472.9667437704654
+white,White,Drug offenses,2001,,,,451.9947131482091
+white,White,Drug offenses,2002,,,,432.79867526742754
+white,White,Drug offenses,2003,,,,461.5185498547324
+white,White,Drug offenses,2004,,,,480.27808527720896
+white,White,Drug offenses,2005,,,,495.40637931890797
+white,White,Drug offenses,2006,,,,496.6172985693435
+white,White,Drug offenses,2007,,,,485.3695239507369
+white,White,Drug offenses,2008,,,,450.7709901958616
+white,White,Drug offenses,2009,,,,445.02347483171565
+white,White,Drug offenses,2010,,,,446.39340910538544
+white,White,Drug offenses,2011,,,,413.71742774287713
+white,White,Drug offenses,2012,,,,422.27251193292307
+white,White,Drug offenses,2013,,,,449.0766624721792
+white,White,Drug offenses,2014,,,,438.259414043755
+white,White,Drug offenses,2015,,,,436.9824133716332
+white,White,Drug offenses,2016,,,,454.37483440997306
+white,White,Drug offenses,2017,,,,444.09682108031717
+white,White,Drug offenses,2018,,,,474.39478951478213
+white,White,Drug offenses,2019,,,,394.3686990445827
+white,White,Drug offenses,2020,,,,302.6066710974453
+white,White,Drug offenses,2021,,,,271.265320067802
+white,White,Drug offenses,2022,,,,254.60813437719787
+white,White,Drug offenses,2023,,,,243.21702834106978
+white,White,Drug offenses,2024,,,,223.72113586244646
+white,White,Drug offenses,2025,,,,223.19961350950453
+black,Black,ALL,2026,5167.132700607206,4291.024589803326,5734.050797249415,
+black,Black,ALL,2027,5167.132700607206,3897.0144737071573,5897.986105601861,
+black,Black,ALL,2028,5167.132700607206,3563.8316286010104,6230.608205416043,
+black,Black,ALL,2029,5167.132700607206,3331.8078624249897,6290.92254928534,
+black,Black,ALL,2030,5167.132700607206,3080.3523342444173,6270.465023214061,
+black,Black,ALL,2000,,,,13044.221721823504
+black,Black,ALL,2001,,,,12447.429291856824
+black,Black,ALL,2002,,,,10982.746166290815
+black,Black,ALL,2003,,,,10744.484786201952
+black,Black,ALL,2004,,,,10734.08351006722
+black,Black,ALL,2005,,,,11150.157412876175
+black,Black,ALL,2006,,,,11316.236843692303
+black,Black,ALL,2007,,,,10937.667396476962
+black,Black,ALL,2008,,,,10781.284278250321
+black,Black,ALL,2009,,,,10329.749060810409
+black,Black,ALL,2010,,,,9685.618375898535
+black,Black,ALL,2011,,,,9132.13472737619
+black,Black,ALL,2012,,,,8939.794571924022
+black,Black,ALL,2013,,,,8284.948797466295
+black,Black,ALL,2014,,,,8003.992274853324
+black,Black,ALL,2015,,,,7408.979643639191
+black,Black,ALL,2016,,,,7152.826598633209
+black,Black,ALL,2017,,,,6456.265912734285
+black,Black,ALL,2018,,,,7045.005077423132
+black,Black,ALL,2019,,,,5775.9775078535295
+black,Black,ALL,2020,,,,4359.5950445259605
+black,Black,ALL,2021,,,,4742.682785998972
+black,Black,ALL,2022,,,,4672.006583624082
+black,Black,ALL,2023,,,,5057.297462055026
+black,Black,ALL,2024,,,,5070.825282449208
+black,Black,ALL,2025,,,,5167.132700607206
+black,Black,Violent crime,2026,403.459556365164,335.0513674925776,447.72560042084893,
+black,Black,Violent crime,2027,403.459556365164,304.2863076703543,460.5259813308828,
+black,Black,Violent crime,2028,403.459556365164,278.27075694544016,486.49774799607974,
+black,Black,Violent crime,2029,403.459556365164,260.15389964921644,491.2072067674991,
+black,Black,Violent crime,2030,403.459556365164,240.51977338933156,489.6098441930723,
+black,Black,Violent crime,2000,,,,792.7562504570166
+black,Black,Violent crime,2001,,,,764.7324447402817
+black,Black,Violent crime,2002,,,,701.2326175399993
+black,Black,Violent crime,2003,,,,653.8145071952464
+black,Black,Violent crime,2004,,,,623.4212507905478
+black,Black,Violent crime,2005,,,,664.3300583044822
+black,Black,Violent crime,2006,,,,677.6623909096754
+black,Black,Violent crime,2007,,,,644.3973191930834
+black,Black,Violent crime,2008,,,,641.9710173729533
+black,Black,Violent crime,2009,,,,605.6058607625791
+black,Black,Violent crime,2010,,,,556.1234901429401
+black,Black,Violent crime,2011,,,,531.1708048120324
+black,Black,Violent crime,2012,,,,523.8442953058203
+black,Black,Violent crime,2013,,,,486.06060808529855
+black,Black,Violent crime,2014,,,,483.4903220726621
+black,Black,Violent crime,2015,,,,475.4098586534276
+black,Black,Violent crime,2016,,,,476.9654781530753
+black,Black,Violent crime,2017,,,,435.1916855912862
+black,Black,Violent crime,2018,,,,481.27381990562606
+black,Black,Violent crime,2019,,,,401.8887481235089
+black,Black,Violent crime,2020,,,,382.45475090901556
+black,Black,Violent crime,2021,,,,372.73885977645944
+black,Black,Violent crime,2022,,,,382.7569832482768
+black,Black,Violent crime,2023,,,,433.5555611679123
+black,Black,Violent crime,2024,,,,406.79540309108773
+black,Black,Violent crime,2025,,,,403.45955636516396
+black,Black,Property crime,2026,679.4257383831632,564.2263745238889,753.9697396178609,
+black,Black,Property crime,2027,679.4257383831632,512.4180255671034,775.5255761674705,
+black,Black,Property crime,2028,679.4257383831632,468.60784811099796,819.2620212837827,
+black,Black,Property crime,2029,679.4257383831632,438.0990673633969,827.1927480510046,
+black,Black,Property crime,2030,679.4257383831632,405.03520626214487,824.5027900875024,
+black,Black,Property crime,2000,,,,1539.8991038772574
+black,Black,Property crime,2001,,,,1511.4437731736402
+black,Black,Property crime,2002,,,,1430.1471131079602
+black,Black,Property crime,2003,,,,1379.5411751582117
+black,Black,Property crime,2004,,,,1344.7750619620479
+black,Black,Property crime,2005,,,,1319.837036027438
+black,Black,Property crime,2006,,,,1286.5945769241894
+black,Black,Property crime,2007,,,,1333.0382630458046
+black,Black,Property crime,2008,,,,1402.2122690276994
+black,Black,Property crime,2009,,,,1386.3749786216606
+black,Black,Property crime,2010,,,,1260.8735989239472
+black,Black,Property crime,2011,,,,1265.2357616691222
+black,Black,Property crime,2012,,,,1268.1093890260227
+black,Black,Property crime,2013,,,,1200.193282629223
+black,Black,Property crime,2014,,,,1152.886174366019
+black,Black,Property crime,2015,,,,1052.9277730548763
+black,Black,Property crime,2016,,,,955.0899198600678
+black,Black,Property crime,2017,,,,831.6993769421206
+black,Black,Property crime,2018,,,,879.8989560876923
+black,Black,Property crime,2019,,,,729.8817042589798
+black,Black,Property crime,2020,,,,548.9601631625044
+black,Black,Property crime,2021,,,,490.99232375034467
+black,Black,Property crime,2022,,,,541.3481580188767
+black,Black,Property crime,2023,,,,681.7814146728513
+black,Black,Property crime,2024,,,,702.2917999220683
+black,Black,Property crime,2025,,,,679.4257383831634
+black,Black,Drug offenses,2026,579.4034117241272,481.1632352372149,642.9733446821184,
+black,Black,Drug offenses,2027,579.4034117241272,436.98190320114924,661.3558176056979,
+black,Black,Drug offenses,2028,579.4034117241272,399.6212840013041,698.653559044491,
+black,Black,Drug offenses,2029,579.4034117241272,373.6038833435526,705.4167560898593,
+black,Black,Drug offenses,2030,579.4034117241272,345.407550993196,703.1228029270653,
+black,Black,Drug offenses,2000,,,,1899.4936031588916
+black,Black,Drug offenses,2001,,,,1784.9485654877324
+black,Black,Drug offenses,2002,,,,1552.0565466640044
+black,Black,Drug offenses,2003,,,,1569.1083988799935
+black,Black,Drug offenses,2004,,,,1635.6697804075661
+black,Black,Drug offenses,2005,,,,1760.6883728395937
+black,Black,Drug offenses,2006,,,,1865.1277327282487
+black,Black,Drug offenses,2007,,,,1764.7211775320893
+black,Black,Drug offenses,2008,,,,1618.8262941030862
+black,Black,Drug offenses,2009,,,,1491.4300191683485
+black,Black,Drug offenses,2010,,,,1365.3490504938793
+black,Black,Drug offenses,2011,,,,1252.1526126532021
+black,Black,Drug offenses,2012,,,,1249.6767465224732
+black,Black,Drug offenses,2013,,,,1173.6819391358429
+black,Black,Drug offenses,2014,,,,1166.2674584648294
+black,Black,Drug offenses,2015,,,,989.7162745001677
+black,Black,Drug offenses,2016,,,,1042.7033464332671
+black,Black,Drug offenses,2017,,,,985.5869451771127
+black,Black,Drug offenses,2018,,,,1094.119851810041
+black,Black,Drug offenses,2019,,,,860.599558543367
+black,Black,Drug offenses,2020,,,,630.0222175451972
+black,Black,Drug offenses,2021,,,,636.9055555178619
+black,Black,Drug offenses,2022,,,,568.6952053405432
+black,Black,Drug offenses,2023,,,,561.8646918922236
+black,Black,Drug offenses,2024,,,,548.1996800133319
+black,Black,Drug offenses,2025,,,,579.4034117241271
+ai,American Indian,ALL,2026,6344.7787719959,5268.996038034245,7040.903705000449,
+ai,American Indian,ALL,2027,6344.7787719959,4785.186705971834,7242.201663594191,
+ai,American Indian,ALL,2028,6344.7787719959,4376.067845414167,7650.631978873248,
+ai,American Indian,ALL,2029,6344.7787719959,4091.1633245646917,7724.692621554982,
+ai,American Indian,ALL,2030,6344.7787719959,3782.3983305645124,7699.57260148479,
+ai,American Indian,ALL,2000,,,,7589.29589839583
+ai,American Indian,ALL,2001,,,,7118.633138317451
+ai,American Indian,ALL,2002,,,,7387.172758741618
+ai,American Indian,ALL,2003,,,,7271.766494581357
+ai,American Indian,ALL,2004,,,,7396.513375526511
+ai,American Indian,ALL,2005,,,,7459.54065352331
+ai,American Indian,ALL,2006,,,,7260.235574288172
+ai,American Indian,ALL,2007,,,,7379.628804967321
+ai,American Indian,ALL,2008,,,,7178.780154309047
+ai,American Indian,ALL,2009,,,,7427.79504220406
+ai,American Indian,ALL,2010,,,,7158.762001482588
+ai,American Indian,ALL,2011,,,,7202.241478470161
+ai,American Indian,ALL,2012,,,,6942.77355976294
+ai,American Indian,ALL,2013,,,,7038.607848386938
+ai,American Indian,ALL,2014,,,,6711.477642716684
+ai,American Indian,ALL,2015,,,,9480.455573252757
+ai,American Indian,ALL,2016,,,,9324.329816034598
+ai,American Indian,ALL,2017,,,,10372.047005210938
+ai,American Indian,ALL,2018,,,,8538.052586819036
+ai,American Indian,ALL,2019,,,,8448.21558389935
+ai,American Indian,ALL,2020,,,,6440.845153121977
+ai,American Indian,ALL,2021,,,,7147.221140431846
+ai,American Indian,ALL,2022,,,,6842.725743805081
+ai,American Indian,ALL,2023,,,,6988.507263834423
+ai,American Indian,ALL,2024,,,,6824.550754988513
+ai,American Indian,ALL,2025,,,,6344.7787719959
+ai,American Indian,Violent crime,2026,258.5713806442278,214.72956412235985,286.9408465462256,
+ai,American Indian,Violent crime,2027,258.5713806442278,195.01268328924195,295.1444251019007,
+ai,American Indian,Violent crime,2028,258.5713806442278,178.3396939820495,311.7893538399663,
+ai,American Indian,Violent crime,2029,258.5713806442278,166.72886278443832,314.8075776926462,
+ai,American Indian,Violent crime,2030,258.5713806442278,154.1456359041545,313.7838511759662,
+ai,American Indian,Violent crime,2000,,,,287.3760467441558
+ai,American Indian,Violent crime,2001,,,,261.77381678088307
+ai,American Indian,Violent crime,2002,,,,259.94575676416065
+ai,American Indian,Violent crime,2003,,,,245.47744465052432
+ai,American Indian,Violent crime,2004,,,,260.9804440049735
+ai,American Indian,Violent crime,2005,,,,272.5320475473366
+ai,American Indian,Violent crime,2006,,,,265.1090894500368
+ai,American Indian,Violent crime,2007,,,,259.38321409065856
+ai,American Indian,Violent crime,2008,,,,258.5218764178217
+ai,American Indian,Violent crime,2009,,,,264.1913461645163
+ai,American Indian,Violent crime,2010,,,,264.1823204083667
+ai,American Indian,Violent crime,2011,,,,257.93433724459385
+ai,American Indian,Violent crime,2012,,,,261.0860065674127
+ai,American Indian,Violent crime,2013,,,,247.05374337486595
+ai,American Indian,Violent crime,2014,,,,249.08490628447709
+ai,American Indian,Violent crime,2015,,,,338.0660786016281
+ai,American Indian,Violent crime,2016,,,,348.8998618652681
+ai,American Indian,Violent crime,2017,,,,408.1664926958415
+ai,American Indian,Violent crime,2018,,,,360.9935023096257
+ai,American Indian,Violent crime,2019,,,,385.8076149074509
+ai,American Indian,Violent crime,2020,,,,371.27968771488287
+ai,American Indian,Violent crime,2021,,,,294.8865877080362
+ai,American Indian,Violent crime,2022,,,,291.7825815468728
+ai,American Indian,Violent crime,2023,,,,309.8341582321827
+ai,American Indian,Violent crime,2024,,,,291.0571382772925
+ai,American Indian,Violent crime,2025,,,,258.57138064422776
+ai,American Indian,Property crime,2026,583.1237358531528,484.2527634619906,647.101848588271,
+ai,American Indian,Property crime,2027,583.1237358531528,439.78774501279673,665.6023545716926,
+ai,American Indian,Property crime,2028,583.1237358531528,402.1872349005545,703.1395831875113,
+ai,American Indian,Property crime,2029,583.1237358531528,376.0027776437513,709.946206427217,
+ai,American Indian,Property crime,2030,583.1237358531528,347.6253978686291,707.6375238908472,
+ai,American Indian,Property crime,2000,,,,858.4087997141198
+ai,American Indian,Property crime,2001,,,,799.6473699393339
+ai,American Indian,Property crime,2002,,,,773.2105527228797
+ai,American Indian,Property crime,2003,,,,768.0886113524041
+ai,American Indian,Property crime,2004,,,,820.560901348596
+ai,American Indian,Property crime,2005,,,,813.1845281857694
+ai,American Indian,Property crime,2006,,,,724.5259226629274
+ai,American Indian,Property crime,2007,,,,799.0508646545793
+ai,American Indian,Property crime,2008,,,,802.7163514653516
+ai,American Indian,Property crime,2009,,,,899.0634400474514
+ai,American Indian,Property crime,2010,,,,864.4261321176918
+ai,American Indian,Property crime,2011,,,,927.8510183019064
+ai,American Indian,Property crime,2012,,,,921.4180562092524
+ai,American Indian,Property crime,2013,,,,986.3399083073393
+ai,American Indian,Property crime,2014,,,,928.322931023616
+ai,American Indian,Property crime,2015,,,,975.1132964037578
+ai,American Indian,Property crime,2016,,,,901.3993370398654
+ai,American Indian,Property crime,2017,,,,867.3654875305145
+ai,American Indian,Property crime,2018,,,,771.8385786160484
+ai,American Indian,Property crime,2019,,,,756.3250284869507
+ai,American Indian,Property crime,2020,,,,625.3442965467602
+ai,American Indian,Property crime,2021,,,,571.9862726420437
+ai,American Indian,Property crime,2022,,,,597.969781288384
+ai,American Indian,Property crime,2023,,,,655.3863407484661
+ai,American Indian,Property crime,2024,,,,621.3928111165208
+ai,American Indian,Property crime,2025,,,,583.1237358531527
+ai,American Indian,Drug offenses,2026,543.3037338130815,451.18440276363174,602.9129477656712,
+ai,American Indian,Drug offenses,2027,543.3037338130815,409.7557846811082,620.1501023526274,
+ai,American Indian,Drug offenses,2028,543.3037338130815,374.7229155296418,655.1240113363383,
+ai,American Indian,Drug offenses,2029,543.3037338130815,350.32652670030296,661.4658279927644,
+ai,American Indian,Drug offenses,2030,543.3037338130815,323.8869643232052,659.314799377262,
+ai,American Indian,Drug offenses,2000,,,,410.3660390510145
+ai,American Indian,Drug offenses,2001,,,,386.32069588093174
+ai,American Indian,Drug offenses,2002,,,,400.2103895233103
+ai,American Indian,Drug offenses,2003,,,,432.7414658352277
+ai,American Indian,Drug offenses,2004,,,,464.71373207084054
+ai,American Indian,Drug offenses,2005,,,,491.3363041777941
+ai,American Indian,Drug offenses,2006,,,,480.04285285375823
+ai,American Indian,Drug offenses,2007,,,,480.62765977282686
+ai,American Indian,Drug offenses,2008,,,,440.6608413491372
+ai,American Indian,Drug offenses,2009,,,,446.98616611819625
+ai,American Indian,Drug offenses,2010,,,,443.002543242658
+ai,American Indian,Drug offenses,2011,,,,427.07282071542716
+ai,American Indian,Drug offenses,2012,,,,439.6628721212872
+ai,American Indian,Drug offenses,2013,,,,482.5638935174701
+ai,American Indian,Drug offenses,2014,,,,524.0217665866965
+ai,American Indian,Drug offenses,2015,,,,658.0236224731173
+ai,American Indian,Drug offenses,2016,,,,701.3910568151053
+ai,American Indian,Drug offenses,2017,,,,821.1913584863659
+ai,American Indian,Drug offenses,2018,,,,768.4369273841806
+ai,American Indian,Drug offenses,2019,,,,753.9262708753544
+ai,American Indian,Drug offenses,2020,,,,647.256159118873
+ai,American Indian,Drug offenses,2021,,,,662.5324719512906
+ai,American Indian,Drug offenses,2022,,,,604.4544208222077
+ai,American Indian,Drug offenses,2023,,,,597.8599664334868
+ai,American Indian,Drug offenses,2024,,,,580.0193805233453
+ai,American Indian,Drug offenses,2025,,,,543.3037338130813
+an,Alaska Native,ALL,2026,7773.189523506338,6455.214007305764,8626.034237362346,
+an,Alaska Native,ALL,2027,7773.189523506338,5862.483863906438,8872.650745056888,
+an,Alaska Native,ALL,2028,7773.189523506338,5361.259383899027,9373.03166642522,
+an,Alaska Native,ALL,2029,7773.189523506338,5012.213827505249,9463.76570656839,
+an,Alaska Native,ALL,2030,7773.189523506338,4633.936049376716,9432.990373990724,
+an,Alaska Native,ALL,2000,,,,10478.882108729684
+an,Alaska Native,ALL,2001,,,,10566.202102723644
+an,Alaska Native,ALL,2002,,,,9331.537930643079
+an,Alaska Native,ALL,2003,,,,10332.764306116691
+an,Alaska Native,ALL,2004,,,,9732.103344409654
+an,Alaska Native,ALL,2005,,,,10394.90522695592
+an,Alaska Native,ALL,2006,,,,10990.765912235312
+an,Alaska Native,ALL,2007,,,,11110.322382168526
+an,Alaska Native,ALL,2008,,,,10722.629198434692
+an,Alaska Native,ALL,2009,,,,12119.326910695123
+an,Alaska Native,ALL,2010,,,,12885.469886224251
+an,Alaska Native,ALL,2011,,,,12143.768480245435
+an,Alaska Native,ALL,2012,,,,13968.77611128491
+an,Alaska Native,ALL,2013,,,,14797.398825074042
+an,Alaska Native,ALL,2014,,,,13596.94440705731
+an,Alaska Native,ALL,2015,,,,10360.381291431211
+an,Alaska Native,ALL,2016,,,,9987.218278536693
+an,Alaska Native,ALL,2017,,,,10168.500549544251
+an,Alaska Native,ALL,2018,,,,11169.748431938688
+an,Alaska Native,ALL,2019,,,,10652.636992657346
+an,Alaska Native,ALL,2020,,,,9882.30211344969
+an,Alaska Native,ALL,2021,,,,8094.054858043013
+an,Alaska Native,ALL,2022,,,,7823.622824324071
+an,Alaska Native,ALL,2023,,,,7700.358264346986
+an,Alaska Native,ALL,2024,,,,7702.130190206004
+an,Alaska Native,ALL,2025,,,,7773.189523506336
+an,Alaska Native,Violent crime,2026,864.7907689811032,718.1620193916772,959.6723145405788,
+an,Alaska Native,Violent crime,2027,864.7907689811032,652.2190039848736,987.1091445172128,
+an,Alaska Native,Violent crime,2028,864.7907689811032,596.4562695002729,1042.7780305600686,
+an,Alaska Native,Violent crime,2029,864.7907689811032,557.623899054344,1052.872466069571,
+an,Alaska Native,Violent crime,2030,864.7907689811032,515.5393558115755,1049.448617539311,
+an,Alaska Native,Violent crime,2000,,,,465.4041176287264
+an,Alaska Native,Violent crime,2001,,,,448.5997651621011
+an,Alaska Native,Violent crime,2002,,,,454.97831149766904
+an,Alaska Native,Violent crime,2003,,,,495.67926133805213
+an,Alaska Native,Violent crime,2004,,,,520.2228394639617
+an,Alaska Native,Violent crime,2005,,,,557.5572102119856
+an,Alaska Native,Violent crime,2006,,,,638.6071936772812
+an,Alaska Native,Violent crime,2007,,,,671.6280948237121
+an,Alaska Native,Violent crime,2008,,,,700.141349291272
+an,Alaska Native,Violent crime,2009,,,,835.8500023077031
+an,Alaska Native,Violent crime,2010,,,,793.6311486833209
+an,Alaska Native,Violent crime,2011,,,,704.2941916722942
+an,Alaska Native,Violent crime,2012,,,,827.757189608711
+an,Alaska Native,Violent crime,2013,,,,834.4257589419769
+an,Alaska Native,Violent crime,2014,,,,848.0741123344415
+an,Alaska Native,Violent crime,2015,,,,913.5944516408392
+an,Alaska Native,Violent crime,2016,,,,916.1389751170044
+an,Alaska Native,Violent crime,2017,,,,1035.4396354837563
+an,Alaska Native,Violent crime,2018,,,,1172.9032049699947
+an,Alaska Native,Violent crime,2019,,,,1181.393921485492
+an,Alaska Native,Violent crime,2020,,,,1112.772273773977
+an,Alaska Native,Violent crime,2021,,,,748.0508235558459
+an,Alaska Native,Violent crime,2022,,,,977.5752620708539
+an,Alaska Native,Violent crime,2023,,,,814.0368834674172
+an,Alaska Native,Violent crime,2024,,,,843.1979115901312
+an,Alaska Native,Violent crime,2025,,,,864.7907689811033
+an,Alaska Native,Property crime,2026,706.8702778799387,587.0175820774812,784.4253893369277,
+an,Alaska Native,Property crime,2027,706.8702778799387,533.116500686698,806.851946517433,
+an,Alaska Native,Property crime,2028,706.8702778799387,487.53666677274913,852.3550697673992,
+an,Alaska Native,Property crime,2029,706.8702778799387,455.7955225880217,860.6061481664551,
+an,Alaska Native,Property crime,2030,706.8702778799387,421.3960888249676,857.8075327685883,
+an,Alaska Native,Property crime,2000,,,,981.2737419882785
+an,Alaska Native,Property crime,2001,,,,945.9111209857434
+an,Alaska Native,Property crime,2002,,,,1005.2107029886923
+an,Alaska Native,Property crime,2003,,,,1170.5575791006434
+an,Alaska Native,Property crime,2004,,,,1019.1686711788859
+an,Alaska Native,Property crime,2005,,,,1046.4599878232418
+an,Alaska Native,Property crime,2006,,,,1130.1666782841357
+an,Alaska Native,Property crime,2007,,,,1075.2258713741708
+an,Alaska Native,Property crime,2008,,,,922.6826489934324
+an,Alaska Native,Property crime,2009,,,,921.5271181580756
+an,Alaska Native,Property crime,2010,,,,947.6485656713078
+an,Alaska Native,Property crime,2011,,,,969.6104967543229
+an,Alaska Native,Property crime,2012,,,,1400.0153188869353
+an,Alaska Native,Property crime,2013,,,,1636.5890105083415
+an,Alaska Native,Property crime,2014,,,,1462.588745588544
+an,Alaska Native,Property crime,2015,,,,990.374128324847
+an,Alaska Native,Property crime,2016,,,,965.4838589393634
+an,Alaska Native,Property crime,2017,,,,1042.875467695489
+an,Alaska Native,Property crime,2018,,,,1093.9325248707546
+an,Alaska Native,Property crime,2019,,,,1006.0076679205065
+an,Alaska Native,Property crime,2020,,,,799.5747794998445
+an,Alaska Native,Property crime,2021,,,,400.3685148617346
+an,Alaska Native,Property crime,2022,,,,535.8151153070414
+an,Alaska Native,Property crime,2023,,,,717.2599380794602
+an,Alaska Native,Property crime,2024,,,,683.5146570681052
+an,Alaska Native,Property crime,2025,,,,706.8702778799386
+an,Alaska Native,Drug offenses,2026,131.74251530898385,109.40504250006188,146.19680172919703,
+an,Alaska Native,Drug offenses,2027,131.74251530898385,99.35926145294572,150.3765375946543,
+an,Alaska Native,Drug offenses,2028,131.74251530898385,90.86434781023449,158.85715433432637,
+an,Alaska Native,Drug offenses,2029,131.74251530898385,84.94861149405659,160.39494401981642,
+an,Alaska Native,Drug offenses,2030,131.74251530898385,78.53743808506619,159.87335378829155,
+an,Alaska Native,Drug offenses,2000,,,,333.0723444234499
+an,Alaska Native,Drug offenses,2001,,,,330.7856854225594
+an,Alaska Native,Drug offenses,2002,,,,360.84486773953057
+an,Alaska Native,Drug offenses,2003,,,,396.1242299910861
+an,Alaska Native,Drug offenses,2004,,,,300.0058092614257
+an,Alaska Native,Drug offenses,2005,,,,351.5939124097969
+an,Alaska Native,Drug offenses,2006,,,,286.74303268733183
+an,Alaska Native,Drug offenses,2007,,,,346.6801413959069
+an,Alaska Native,Drug offenses,2008,,,,332.28769407582865
+an,Alaska Native,Drug offenses,2009,,,,370.60333832951795
+an,Alaska Native,Drug offenses,2010,,,,483.63430939539825
+an,Alaska Native,Drug offenses,2011,,,,419.68215531157256
+an,Alaska Native,Drug offenses,2012,,,,445.2556723888012
+an,Alaska Native,Drug offenses,2013,,,,468.441531904896
+an,Alaska Native,Drug offenses,2014,,,,411.99682974325185
+an,Alaska Native,Drug offenses,2015,,,,235.3550685182621
+an,Alaska Native,Drug offenses,2016,,,,202.96574855234445
+an,Alaska Native,Drug offenses,2017,,,,193.33163750504607
+an,Alaska Native,Drug offenses,2018,,,,207.88413690533764
+an,Alaska Native,Drug offenses,2019,,,,209.8723146592242
+an,Alaska Native,Drug offenses,2020,,,,163.04693084271022
+an,Alaska Native,Drug offenses,2021,,,,205.5466622322665
+an,Alaska Native,Drug offenses,2022,,,,190.84500560255304
+an,Alaska Native,Drug offenses,2023,,,,210.75125163491148
+an,Alaska Native,Drug offenses,2024,,,,152.47468333213433
+an,Alaska Native,Drug offenses,2025,,,,131.74251530898383
+api,Asian or Pacific Islander,ALL,2026,633.6203630523029,526.1874846252813,703.1387731703834,
+api,Asian or Pacific Islander,ALL,2027,633.6203630523029,477.87193956916207,723.2413630619033,
+api,Asian or Pacific Islander,ALL,2028,633.6203630523029,437.0153470426826,764.0291941192932,
+api,Asian or Pacific Islander,ALL,2029,633.6203630523029,408.56340058039484,771.4252488897143,
+api,Asian or Pacific Islander,ALL,2030,633.6203630523029,377.7286316110281,768.9166419218863,
+api,Asian or Pacific Islander,ALL,2000,,,,1226.1920704238312
+api,Asian or Pacific Islander,ALL,2001,,,,1175.9094947726228
+api,Asian or Pacific Islander,ALL,2002,,,,1156.8884351823017
+api,Asian or Pacific Islander,ALL,2003,,,,1097.8935835706675
+api,Asian or Pacific Islander,ALL,2004,,,,1050.9450219592718
+api,Asian or Pacific Islander,ALL,2005,,,,990.5857281512165
+api,Asian or Pacific Islander,ALL,2006,,,,984.2862250186704
+api,Asian or Pacific Islander,ALL,2007,,,,990.9321060987037
+api,Asian or Pacific Islander,ALL,2008,,,,976.3435085814057
+api,Asian or Pacific Islander,ALL,2009,,,,955.2255636187914
+api,Asian or Pacific Islander,ALL,2010,,,,927.8120867045984
+api,Asian or Pacific Islander,ALL,2011,,,,854.7933820979349
+api,Asian or Pacific Islander,ALL,2012,,,,993.347811951624
+api,Asian or Pacific Islander,ALL,2013,,,,771.6643563603645
+api,Asian or Pacific Islander,ALL,2014,,,,765.019958608312
+api,Asian or Pacific Islander,ALL,2015,,,,839.3360088802849
+api,Asian or Pacific Islander,ALL,2016,,,,777.4812442182152
+api,Asian or Pacific Islander,ALL,2017,,,,678.8729265506087
+api,Asian or Pacific Islander,ALL,2018,,,,706.722307304456
+api,Asian or Pacific Islander,ALL,2019,,,,658.5113839590917
+api,Asian or Pacific Islander,ALL,2020,,,,534.4999268168613
+api,Asian or Pacific Islander,ALL,2021,,,,703.1886984778992
+api,Asian or Pacific Islander,ALL,2022,,,,568.3671878376173
+api,Asian or Pacific Islander,ALL,2023,,,,613.1652468384741
+api,Asian or Pacific Islander,ALL,2024,,,,639.1447387670819
+api,Asian or Pacific Islander,ALL,2025,,,,633.620363052303
+api,Asian or Pacific Islander,Violent crime,2026,39.29606920586093,32.63326278133856,43.60748407567631,
+api,Asian or Pacific Islander,Violent crime,2027,39.29606920586093,29.63681394074561,44.85421288942341,
+api,Asian or Pacific Islander,Violent crime,2028,39.29606920586093,27.102956790539615,47.38380556896905,
+api,Asian or Pacific Islander,Violent crime,2029,39.29606920586093,25.338414925379862,47.84249644611944,
+api,Asian or Pacific Islander,Violent crime,2030,39.29606920586093,23.426094416092585,47.686916861298016,
+api,Asian or Pacific Islander,Violent crime,2000,,,,72.54035220786068
+api,Asian or Pacific Islander,Violent crime,2001,,,,66.80591593940336
+api,Asian or Pacific Islander,Violent crime,2002,,,,54.511473755552835
+api,Asian or Pacific Islander,Violent crime,2003,,,,51.49728136254531
+api,Asian or Pacific Islander,Violent crime,2004,,,,44.69321090549731
+api,Asian or Pacific Islander,Violent crime,2005,,,,43.280464738259305
+api,Asian or Pacific Islander,Violent crime,2006,,,,43.188881298478684
+api,Asian or Pacific Islander,Violent crime,2007,,,,41.72431446729149
+api,Asian or Pacific Islander,Violent crime,2008,,,,41.47387744906381
+api,Asian or Pacific Islander,Violent crime,2009,,,,41.265680028948815
+api,Asian or Pacific Islander,Violent crime,2010,,,,40.14067147612545
+api,Asian or Pacific Islander,Violent crime,2011,,,,36.30887784360073
+api,Asian or Pacific Islander,Violent crime,2012,,,,46.910644273655464
+api,Asian or Pacific Islander,Violent crime,2013,,,,40.006032659691684
+api,Asian or Pacific Islander,Violent crime,2014,,,,41.945662406614275
+api,Asian or Pacific Islander,Violent crime,2015,,,,45.39240365079348
+api,Asian or Pacific Islander,Violent crime,2016,,,,42.34838208880339
+api,Asian or Pacific Islander,Violent crime,2017,,,,41.455701359093055
+api,Asian or Pacific Islander,Violent crime,2018,,,,46.2153025211047
+api,Asian or Pacific Islander,Violent crime,2019,,,,44.16620298397592
+api,Asian or Pacific Islander,Violent crime,2020,,,,37.587180581124215
+api,Asian or Pacific Islander,Violent crime,2021,,,,32.083245319540964
+api,Asian or Pacific Islander,Violent crime,2022,,,,37.099908905588116
+api,Asian or Pacific Islander,Violent crime,2023,,,,43.99834245109954
+api,Asian or Pacific Islander,Violent crime,2024,,,,41.022287060496055
+api,Asian or Pacific Islander,Violent crime,2025,,,,39.29606920586094
+api,Asian or Pacific Islander,Property crime,2026,70.61001949161404,58.63780697743698,78.35708158068155,
+api,Asian or Pacific Islander,Property crime,2027,70.61001949161404,53.25357096310465,80.59729409095242,
+api,Asian or Pacific Islander,Property crime,2028,70.61001949161404,48.700553157997405,85.14264918672168,
+api,Asian or Pacific Islander,Property crime,2029,70.61001949161404,45.529896702768134,85.96685813257177,
+api,Asian or Pacific Islander,Property crime,2030,70.61001949161404,42.093700890723696,85.68730148126429,
+api,Asian or Pacific Islander,Property crime,2000,,,,202.2318826717421
+api,Asian or Pacific Islander,Property crime,2001,,,,185.99299917394188
+api,Asian or Pacific Islander,Property crime,2002,,,,188.41081311288073
+api,Asian or Pacific Islander,Property crime,2003,,,,169.8246535306151
+api,Asian or Pacific Islander,Property crime,2004,,,,159.65082813954598
+api,Asian or Pacific Islander,Property crime,2005,,,,143.4811288924727
+api,Asian or Pacific Islander,Property crime,2006,,,,128.1419192484687
+api,Asian or Pacific Islander,Property crime,2007,,,,134.27390547738486
+api,Asian or Pacific Islander,Property crime,2008,,,,135.29695670304307
+api,Asian or Pacific Islander,Property crime,2009,,,,143.65207737462555
+api,Asian or Pacific Islander,Property crime,2010,,,,132.7950444876758
+api,Asian or Pacific Islander,Property crime,2011,,,,124.75149298266334
+api,Asian or Pacific Islander,Property crime,2012,,,,142.99673151480582
+api,Asian or Pacific Islander,Property crime,2013,,,,115.2499093154423
+api,Asian or Pacific Islander,Property crime,2014,,,,107.96792571993781
+api,Asian or Pacific Islander,Property crime,2015,,,,112.09398965408407
+api,Asian or Pacific Islander,Property crime,2016,,,,96.8458346549478
+api,Asian or Pacific Islander,Property crime,2017,,,,80.31385479000626
+api,Asian or Pacific Islander,Property crime,2018,,,,73.26881844187051
+api,Asian or Pacific Islander,Property crime,2019,,,,69.64254232319296
+api,Asian or Pacific Islander,Property crime,2020,,,,50.01925341745377
+api,Asian or Pacific Islander,Property crime,2021,,,,58.03694997508299
+api,Asian or Pacific Islander,Property crime,2022,,,,54.528705774587955
+api,Asian or Pacific Islander,Property crime,2023,,,,70.0315200052519
+api,Asian or Pacific Islander,Property crime,2024,,,,74.22571104445895
+api,Asian or Pacific Islander,Property crime,2025,,,,70.61001949161401
+api,Asian or Pacific Islander,Drug offenses,2026,47.290865969714794,39.27250963097832,52.47943945476618,
+api,Asian or Pacific Islander,Drug offenses,2027,47.290865969714794,35.66643239808162,53.979815610015365,
+api,Asian or Pacific Islander,Drug offenses,2028,47.290865969714794,32.61706127016933,57.02405465946519,
+api,Asian or Pacific Islander,Drug offenses,2029,47.290865969714794,30.493522846871397,57.5760663296201,
+api,Asian or Pacific Islander,Drug offenses,2030,47.290865969714794,28.192140171111223,57.38883403280003,
+api,Asian or Pacific Islander,Drug offenses,2000,,,,94.24346758848351
+api,Asian or Pacific Islander,Drug offenses,2001,,,,93.98914455755832
+api,Asian or Pacific Islander,Drug offenses,2002,,,,89.06700395381216
+api,Asian or Pacific Islander,Drug offenses,2003,,,,91.31139701147974
+api,Asian or Pacific Islander,Drug offenses,2004,,,,85.20158915095013
+api,Asian or Pacific Islander,Drug offenses,2005,,,,88.67218738041136
+api,Asian or Pacific Islander,Drug offenses,2006,,,,86.26822101573798
+api,Asian or Pacific Islander,Drug offenses,2007,,,,83.23537775651891
+api,Asian or Pacific Islander,Drug offenses,2008,,,,77.03095897973812
+api,Asian or Pacific Islander,Drug offenses,2009,,,,75.172656612848
+api,Asian or Pacific Islander,Drug offenses,2010,,,,80.90973935214394
+api,Asian or Pacific Islander,Drug offenses,2011,,,,76.55402013825605
+api,Asian or Pacific Islander,Drug offenses,2012,,,,97.69275314634544
+api,Asian or Pacific Islander,Drug offenses,2013,,,,94.23473275515941
+api,Asian or Pacific Islander,Drug offenses,2014,,,,98.44098698205386
+api,Asian or Pacific Islander,Drug offenses,2015,,,,94.48389420247933
+api,Asian or Pacific Islander,Drug offenses,2016,,,,95.3089604595031
+api,Asian or Pacific Islander,Drug offenses,2017,,,,91.03464267502952
+api,Asian or Pacific Islander,Drug offenses,2018,,,,95.47675537564756
+api,Asian or Pacific Islander,Drug offenses,2019,,,,84.39216999570509
+api,Asian or Pacific Islander,Drug offenses,2020,,,,64.58980692384978
+api,Asian or Pacific Islander,Drug offenses,2021,,,,60.628135417020474
+api,Asian or Pacific Islander,Drug offenses,2022,,,,50.3547257447313
+api,Asian or Pacific Islander,Drug offenses,2023,,,,49.73497322747936
+api,Asian or Pacific Islander,Drug offenses,2024,,,,46.06352488590399
+api,Asian or Pacific Islander,Drug offenses,2025,,,,47.29086596971479

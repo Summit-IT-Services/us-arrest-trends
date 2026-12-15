@@ -1,0 +1,79 @@
+scope,model,horizon,mape,n
+national,same as last year,1,0.09773136968636836,300
+national,same as last year,2,0.1518044040945358,280
+national,same as last year,3,0.2125301417788335,260
+national,same as last year,4,0.26562015129664246,240
+national,same as last year,5,0.32396670690353263,220
+national,same as last year,all,0.20161845595757588,1300
+national,recent trend,1,0.104162142564402,300
+national,recent trend,2,0.16631247779579247,280
+national,recent trend,3,0.2322432539564621,260
+national,recent trend,4,0.3021520604900695,240
+national,recent trend,5,0.3717374632363041,220
+national,recent trend,all,0.22499855308494324,1300
+national,damped trend (ETS),1,0.14263114857315118,300
+national,damped trend (ETS),2,0.19542850309703494,280
+national,damped trend (ETS),3,0.24818086735673434,260
+national,damped trend (ETS),4,0.29601885971623193,240
+national,damped trend (ETS),5,0.34395241761444506,220
+national,damped trend (ETS),all,0.23750031473764588,1300
+national,pooled linear,1,0.1192914054971998,300
+national,pooled linear,2,0.16401239973190748,280
+national,pooled linear,3,0.21448390218836394,260
+national,pooled linear,4,0.2532899497743447,240
+national,pooled linear,5,0.2908452885046621,220
+national,pooled linear,all,0.20173250735379772,1300
+national,pooled boosted trees,1,0.10377866073552532,300
+national,pooled boosted trees,2,0.1548564271936918,280
+national,pooled boosted trees,3,0.2121789872342507,260
+national,pooled boosted trees,4,0.24601034442639533,240
+national,pooled boosted trees,5,0.27844518093825904,220
+national,pooled boosted trees,all,0.1922771976804218,1300
+national,"boosted, recent years weighted",1,0.10315258913402664,300
+national,"boosted, recent years weighted",2,0.15251107627044488,280
+national,"boosted, recent years weighted",3,0.209096352742051,260
+national,"boosted, recent years weighted",4,0.2440729538217648,240
+national,"boosted, recent years weighted",5,0.27851010714442315,220
+national,"boosted, recent years weighted",all,0.19066435561374034,1300
+national,"blend: half same-as-last-year, half boosted",1,0.09738891318988033,300
+national,"blend: half same-as-last-year, half boosted",2,0.1493172248471955,280
+national,"blend: half same-as-last-year, half boosted",3,0.20745904886333177,260
+national,"blend: half same-as-last-year, half boosted",4,0.2508721726555585,240
+national,"blend: half same-as-last-year, half boosted",5,0.29676958374223056,220
+national,"blend: half same-as-last-year, half boosted",all,0.19266421498405376,1300
+state,same as last year,1,0.13465913882469036,7859
+state,same as last year,2,0.19874510746909657,7260
+state,same as last year,3,0.264700239655531,6633
+state,same as last year,4,0.32368226767016445,6148
+state,same as last year,5,0.3872222989790855,5717
+state,same as last year,all,0.25167863898574006,33617
+state,recent trend,1,0.14949127047077868,7859
+state,recent trend,2,0.2679916437728723,7260
+state,recent trend,3,0.31186786634685126,6633
+state,recent trend,4,0.3878134031744812,6148
+state,recent trend,5,0.4772722951789602,5717
+state,recent trend,all,0.3064501085806108,33617
+state,pooled linear,1,0.13940697383026798,7859
+state,pooled linear,2,0.19651973050648022,7260
+state,pooled linear,3,0.2506082587919329,6633
+state,pooled linear,4,0.2933523854749863,6148
+state,pooled linear,5,0.3336220233165245,5717
+state,pooled linear,all,0.23486524093693073,33617
+state,pooled boosted trees,1,0.13334290298812487,7859
+state,pooled boosted trees,2,0.195604861675051,7260
+state,pooled boosted trees,3,0.25668190033170774,6633
+state,pooled boosted trees,4,0.3023775640804317,6148
+state,pooled boosted trees,5,0.3450411899319772,5717
+state,pooled boosted trees,all,0.2380409305426531,33617
+state,"boosted, recent years weighted",1,0.13360728285544218,7859
+state,"boosted, recent years weighted",2,0.1945879506303899,7260
+state,"boosted, recent years weighted",3,0.2544356640710886,6633
+state,"boosted, recent years weighted",4,0.30029717457990385,6148
+state,"boosted, recent years weighted",5,0.3442655707738744,5717
+state,"boosted, recent years weighted",all,0.23692754305121125,33617
+state,"blend: half same-as-last-year, half boosted",1,0.13188968851694965,7859
+state,"blend: half same-as-last-year, half boosted",2,0.19413463204245057,7260
+state,"blend: half same-as-last-year, half boosted",3,0.2559729518565814,6633
+state,"blend: half same-as-last-year, half boosted",4,0.30849400773673574,6148
+state,"blend: half same-as-last-year, half boosted",5,0.36110491880823026,5717
+state,"blend: half same-as-last-year, half boosted",all,0.24109423984114306,33617

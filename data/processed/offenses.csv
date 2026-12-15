@@ -1,0 +1,33 @@
+offense,offense_name,offense_group
+011,Murder and nonnegligent manslaughter,Violent crime
+020,Rape,Violent crime
+030,Robbery,Violent crime
+040,Aggravated assault,Violent crime
+050,Burglary,Property crime
+060,Larceny-theft,Property crime
+070,Motor vehicle theft,Property crime
+090,Arson,Property crime
+080,Simple assault,Simple assault
+18,Drug abuse violations,Drug offenses
+210,Driving under the influence,DUI and alcohol
+220,Liquor law violations,DUI and alcohol
+230,Drunkenness,DUI and alcohol
+150,"Weapons: carrying, possessing",Weapons
+100,Forgery and counterfeiting,Fraud and financial
+110,Fraud,Fraud and financial
+120,Embezzlement,Fraud and financial
+130,"Stolen property: buying, receiving",Fraud and financial
+140,Vandalism,Vandalism
+160,Prostitution and commercialized vice,Sex offenses
+170,"Sex offenses (except rape, prostitution)",Sex offenses
+301,Human trafficking: commercial sex acts,Sex offenses
+302,Human trafficking: involuntary servitude,Other offenses
+200,Offenses against the family and children,Family offenses
+240,Disorderly conduct,Public order
+250,Vagrancy,Public order
+270,Suspicion,Public order
+280,Curfew and loitering (under 18),Public order
+290,Runaways (under 18),Public order
+19,Gambling,Other offenses
+012,Manslaughter by negligence,Other offenses
+260,All other offenses (except traffic),Other offenses
